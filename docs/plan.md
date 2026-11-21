@@ -12,10 +12,10 @@ Asumsi kapasitas: Sabtu dan Minggu dipakai sehari penuh. Senin sampai Jumat ada 
 | --- | --- | --- | --- |
 | Sab 21 malam | B0 Fondasi | F0 Fondasi | G0: `docs/api/openapi.json` v0 ada, `npm run gen:api` hijau, `/actuator/health` UP dengan PostGIS lokal |
 | Min 22 | B1 Data dan skor (pagi: wawancara lapangan) | F1 Landing dan `/peta` | G1: `/peta` memakai `/api/v1/map/heat` asli, deploy pertama hidup di VPS |
-| Sen 23 malam | B2 Perencana rute, kontrak v1 dibekukan | F2 Mode lansia `/p` (dengan mock) | G2: tag `contract-v1` ada, `/p` pindah dari mock ke API asli tanpa mengubah komponen |
+| Sen 23 malam | B2 Perencana rute, kontrak v1 dibekukan | F2 Mode lansia `/p`, alasan Sepi, riwayat (dengan mock) | G2: tag `contract-v1` ada, `/p` pindah dari mock ke API asli tanpa mengubah komponen |
 | Sel 24 malam | B3 Auth dan passkey, API pengguna, percakapan, simulator | F3 Simulator `/coba` | G3: satu hari simulasi penuh di `/coba` terhadap backend asli |
 | Rab 25 malam | B4 WhatsApp, outbox, penjadwal, TTS | F4 Masuk (passkey), daftar, pendamping | G4: tautan masuk dari WhatsApp membuka `/p`, passkey bisa didaftarkan dan dipakai masuk; pilot 5 pedagang dimulai |
-| Kam 26 malam | B5 Laporan, cuaca, acara, admin | F5 Admin, tentang data, privasi | G5: laporan dari `/p` dan WhatsApp mengubah skor dan jadwal berikutnya |
+| Kam 26 malam | B5 Laporan dan alasan, riwayat, analisis, cuaca, acara, admin | F5 Admin dan analisis, tentang data, privasi | G5: laporan dari `/p` dan WhatsApp mengubah skor dan jadwal berikutnya, alasan Sepi tersimpan, riwayat tampil, dan `/admin/analisis` berisi data |
 | Jum 27 malam | B6 Freeze dan pengerasan | F6 Aksesibilitas, performa, uji lansia | G6: CI hijau di `main`, smoke test produksi hijau, laporan evaluasi ada |
 | Sab 28 pagi | B7 Submit | F7 Submit | G7: checklist pengumpulan PRD bagian 21 tercentang semua |
 
@@ -69,6 +69,7 @@ Profil `dev` memuat seed dari `data/seed` bila `SEED_ON_START=true`. Untuk menge
 4. Laporan dari `/p` tersimpan dan tidak ganda
 5. Admin menambah zona larangan, lalu titik di dalamnya hilang dari jadwal berikutnya
 6. Pedagang mendaftarkan passkey, keluar, lalu masuk lagi dengan passkey (authenticator virtual)
+7. Laporan Sepi dengan alasan Banyak saingan muncul di `/p/riwayat` dan di `/admin/analisis`
 
 ## Cara kerja
 

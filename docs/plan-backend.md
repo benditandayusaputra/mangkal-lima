@@ -79,8 +79,10 @@ Jalur backend memegang `apps/api`, migrasi basis data, `data/` (pipeline dan see
 - **B5.6 API admin (API-50 sampai API-57).** Zona dengan unggahan GeoJSON maksimal 2 MB yang divalidasi utuh sebelum disimpan (EC-26), titik singgah, acara, moderasi laporan, picu job, dan riwayat evaluasi. Setiap aksi admin tercatat di `audit_logs`.
 - **B5.7 STT (opsional).** Chirp untuk pendaftaran suara. Dilewati bila D-03 belum beres.
 - **B5.8 Ekstraksi profil (opsional).** `LlmProfileExtractor` memakai `LLM_BASE_URL`, `LLM_MODEL`, dan `LLM_API_KEY`, dengan fallback pengurai berbasis aturan. Nama penyedia tidak muncul di kode.
+- **B5.9 Alasan dan riwayat kunjungan (FR-52 sampai FR-56).** Migrasi `V4`, `PATCH` alasan di API-12, tombol `REASON`, `VISIT_HERE`, dan `DAY` di `ConversationService`, aturan `counts_for_quality` dan `competition_feedback` (PRD bagian 14), `VisitCloseJob` pukul 23.30, API-18, API-19, API-24, dan pekerjaan outbox `ASK_DAY_OUTCOME`. Test: EC-37 sampai EC-40, EC-42.
+- **B5.10 Analisis rekomendasi (FR-57 sampai FR-59).** `AnalysisJob` Senin 03.30 dan picu manual, kueri kalibrasi dan titik meleset dengan `JdbcClient`, snapshot `analysis_reports`, ekspor CSV tanpa identitas pedagang, API-58, API-59, dan `analysis_actions` yang dibaca mesin skor. Test: EC-41, ditambah satu uji integrasi dengan data pilot buatan yang sengaja berisi titik meleset.
 
-**Selesai bila:** laporan dari WhatsApp mengubah `q̂` dan jadwal berikutnya, zona baru dari admin langsung membuang titik di dalamnya, dan audit log terisi.
+**Selesai bila:** laporan dari WhatsApp mengubah `q̂` dan jadwal berikutnya, zona baru dari admin langsung membuang titik di dalamnya, audit log terisi, alasan Sepi diperlakukan sesuai PRD bagian 14, dan API-58 menemukan titik meleset di data uji.
 
 ## B6. Freeze dan pengerasan (Jumat 27 November malam)
 
@@ -88,7 +90,7 @@ Fitur dibekukan sejak awal malam. Mulai saat ini yang boleh masuk hanya perbaika
 
 - **B6.1 Keamanan.** Telusuri tabel secure coding PRD bagian 18 satu per satu: header dan CSP, actuator hanya `health`, masking nomor telepon dan token di log, OWASP Dependency-Check tanpa temuan tinggi, container berjalan sebagai non-root, `.env.example` tanpa nilai.
 - **B6.2 Performa.** Jalankan k6 untuk `/api/v1/map/heat` dan `/api/v1/me/plan`. Cek N+1 lewat statistik Hibernate di test (maksimal 3 kueri per endpoint daftar). Jalankan `EXPLAIN ANALYZE` untuk kueri spasial utama dan tambahkan indeks bila perlu.
-- **B6.3 Evaluasi.** `./gradlew :api:evaluate` menulis `docs/eval/report-2026-11-27.md` berisi M1, M2, dan M6 beserta dua pembanding. Angkanya dipakai di proposal.
+- **B6.3 Evaluasi.** `./gradlew :api:evaluate` menulis `docs/eval/report-2026-11-27.md` berisi M1, M2, M6, dan M13 sampai M15 beserta dua pembanding, ditambah snapshot laporan analisis dari data pilot. Angkanya dipakai di proposal.
 - **B6.4 Deploy produksi.** Tag `v1.0.0`, build image, deploy ke VPS, jalankan smoke test `@smoke` terhadap URL produksi.
 - **B6.5 Cadangan.** `pg_dump` manual, lalu satu kali uji pulih ke basis data kosong di laptop.
 - **B6.6 README.** Cara menjalankan, akun demo pendamping, atribusi data (OSM, Overture, Foursquare OS Places, Open-Meteo), dan lisensi.

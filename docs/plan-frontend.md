@@ -38,6 +38,8 @@ Jalur frontend memegang `apps/app`. Rujukan utamanya PRD bagian 8 (rute), 9 (kon
 - **F2.3 `/p/jadwal` dan `/p/atur`.** Seluruh jadwal hari ini termasuk rute cadangan, serta pengaturan jam kerja, jenis dagangan, kendaraan, dan lokasi rumah lewat tombol "pakai lokasi sekarang", tanpa peta interaktif karena pin cukup dibuka di aplikasi peta bawaan HP (PRD bagian 19).
 - **F2.4 Luring.** Jadwal terakhir disimpan untuk dibaca saat luring. Antrean laporan di IndexedDB dikirim ulang saat event `online`, idempoten per `planStopId` (EC-25).
 - **F2.5 Semua state.** Belum ada jadwal (sebelum 04.30), jadwal dibatalkan karena `NO_FEASIBLE_PLAN`, Libur, Habis, galat jaringan, dan sesi habis.
+- **F2.6 Alasan Sepi.** Setelah Sepi, layar alasan sesuai microcopy PRD bagian 9: tiga tombol, lalu layar "Alasan lain" dengan tiga tombol berikutnya, dan tombol lewati. Alasan ikut antrean luring yang sama dengan laporan (EC-25).
+- **F2.7 `/p/riwayat`.** 14 hari terakhir, satu kartu per hari: tempat, hasil (ikon dan kata, bukan warna saja), alasan, dan hasil harian. Tombol "Saya jualan di sini" meminta lokasi hanya saat ditekan. Pertanyaan hasil akhir hari tampil bila hari itu belum diisi.
 
 **Selesai bila:** semua bagian jalan dengan mock, lalu pindah ke API asli setelah `contract-v1` tanpa mengubah komponen; axe nol pelanggaran serius; bisa dipakai penuh dengan keyboard dan pembaca layar.
 
@@ -55,7 +57,7 @@ Jalur frontend memegang `apps/app`. Rujukan utamanya PRD bagian 8 (rute), 9 (kon
 - **F4.1 `/masuk` dan `/daftar`.** Tombol utama "Masuk dengan sidik jari" (passkey). Cadangannya: pedagang meminta tautan masuk lewat WhatsApp, pendamping masuk dengan email dan kata sandi. Admin hanya bisa memakai passkey setelah passkey pertamanya terdaftar. Pesan galat tidak membocorkan apakah sebuah akun ada.
 - **F4.2 `/m/[token]`.** Menukar token menjadi sesi, menawarkan passkey sekali bila HP mendukung, lalu mengarahkan ke `/p`. Halaman `LINK_EXPIRED` menawarkan tautan baru (EC-18).
 - **F4.3 Penjaga rute.** `+layout.ts` per grup memanggil endpoint profil sesi, lalu mengarahkan sesuai peran.
-- **F4.4 Pendamping.** `/pendamping` (daftar pedagang dampingan), `/pendamping/baru` (pendaftaran berbantuan dengan persetujuan eksplisit dan teks UU PDP), `/pendamping/[id]` (jadwal, laporan, kirim ulang tautan masuk, cabut passkey bila HP hilang).
+- **F4.4 Pendamping.** `/pendamping` (daftar pedagang dampingan), `/pendamping/baru` (pendaftaran berbantuan dengan persetujuan eksplisit dan teks UU PDP), `/pendamping/[id]` (jadwal, laporan, riwayat kunjungan 30 hari, kirim ulang tautan masuk, cabut passkey bila HP hilang).
 - **F4.5 Passkey.** `src/lib/auth/passkey.ts` memakai `@simplewebauthn/browser`: ambil opsi dari `/webauthn/register/options` atau `/webauthn/authenticate/options`, jalankan `startRegistration` atau `startAuthentication`, kirim hasilnya ke `/webauthn/register` (dibungkus `{ publicKey: { credential, label } }`) atau `/login/webauthn`, selalu dengan header CSRF. Tombol hanya tampil bila `PublicKeyCredential` ada dan `isUserVerifyingPlatformAuthenticatorAvailable()` bernilai benar. Kelola passkey di `/p/atur` dan `/akun`. Galat dan pembatalan memakai microcopy PRD bagian 9 (EC-31, EC-35, EC-36).
 
 **Selesai bila:** tautan masuk dari WhatsApp membuka `/p` (G4) dan pendamping bisa mendaftarkan pedagang pilot dari ponsel, dan pedagang pilot bisa masuk lagi dengan sidik jari tanpa tautan baru.
@@ -66,8 +68,9 @@ Jalur frontend memegang `apps/app`. Rujukan utamanya PRD bagian 8 (rute), 9 (kon
 - **F5.2 `/admin/titik`, `/admin/acara`, `/admin/laporan`.** Tabel dengan paginasi server, formulir tambah dan ubah, dan moderasi laporan `LAPORAN_BERTUAN` berstatus `PENDING`.
 - **F5.3 `/admin` dan `/admin/evaluasi`.** Ringkasan (pedagang aktif, laporan hari ini, status job) dan riwayat evaluasi M1 dan M2 dalam bentuk tabel serta grafik sederhana.
 - **F5.4 `/tentang-data` dan `/privasi`.** Sumber data dan atribusinya, metode skor dalam bahasa awam, batasan, serta kebijakan privasi sesuai UU PDP. Keduanya di-prerender.
+- **F5.5 `/admin/analisis`.** Filter minggu, wilayah, dagangan, dan jam; kartu ringkasan (M13 sampai M15); grafik kalibrasi per desil skor beserta tabel angkanya; tabel titik meleset dengan alasan terbanyak dan tombol tindak lanjut (turunkan prioritas, tandai saingan, usulkan zona, abaikan); tombol buat snapshot dan unduh CSV. Semua tabel memakai paginasi server.
 
-**Selesai bila:** admin menambah zona larangan dan titik di dalamnya hilang dari jadwal berikutnya (smoke test nomor 5).
+**Selesai bila:** admin menambah zona larangan dan titik di dalamnya hilang dari jadwal berikutnya (smoke test nomor 5), dan `/admin/analisis` menampilkan titik meleset dari data uji.
 
 ## F6. Aksesibilitas, performa, uji lansia (Jumat 27 November malam)
 
