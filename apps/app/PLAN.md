@@ -14,15 +14,15 @@ Jalur frontend memegang `apps/app`. Rujukan utamanya PRD bagian 8 (rute), 9 (kon
 
 ## F0. Fondasi (Sabtu 21 November malam)
 
-- [ ] **F0.1 Proyek.** `npx sv create apps/app` (nama paket `mangkal-lima-app`) dengan SvelteKit 2, Svelte 5, dan TypeScript strict. `adapter-static` dengan fallback `index.html`. Halaman `/`, `/tentang-data`, dan `/privasi` di-prerender, sisanya SPA. Grup rute `(public)`, `(vendor)`, `(companion)`, `(admin)` sesuai PRD bagian 8. Fitur di `src/lib/features/` (peta, coba, pedagang, pendamping, admin) sesuai PRD bagian 11.
-- [ ] **F0.2 Token desain.** Tailwind dengan token warna (kontras 7:1 untuk mode lansia), skala tipografi (dasar 20 px di `/p`), jarak, dan radius di `src/lib/styles/tokens.css`, nilainya diambil dari `referensi_desain/index.html`. Memakai font sistem, tanpa unduh font (PRD bagian 19).
-- [ ] **F0.3 PWA.** `@vite-pwa/sveltekit` dengan manifest, ikon, halaman luring, dan strategi cache PRD bagian 19.
-- [ ] **F0.4 Klien API.** `npm run gen:api` menjalankan openapi-typescript dari `../../docs/api/openapi.json` ke `src/lib/api/schema.d.ts`. `src/lib/api/client.ts` memakai `openapi-fetch` dengan middleware CSRF (cookie `XSRF-TOKEN` ke header `X-XSRF-TOKEN`) dan pengubah problem+json menjadi `ApiError` berisi `code`. `src/lib/api/errors.ts` memetakan semua kode galat PRD bagian 13 ke kunci pesan di `src/lib/i18n/id.json`.
-- [ ] **F0.5 Mock.** MSW memakai `docs/api/examples/*.json`, aktif bila `VITE_API_MOCK=1`. Proxy Vite untuk `/api`, `/media`, `/webhooks`, `/webauthn`, dan `/login/webauthn` ke `localhost:8080`.
-- [ ] **F0.6 Alat mutu.** ESLint flat config (typescript-eslint strict dan eslint-plugin-svelte, melarang `any` dan non-null assertion, aturan ukuran dan kompleksitas PRD bagian 11), Prettier dengan plugin Svelte, svelte-check, Vitest, Playwright dengan `@axe-core/playwright`, dan job `app` di CI.
-- [ ] **F0.7 Kerangka tata letak.** Satu layout per grup rute, skip link, fokus pindah ke judul halaman setiap navigasi, dan wilayah `aria-live` untuk status.
+- [x] **F0.1 Proyek.** `npx sv create apps/app` (nama paket `mangkal-lima-app`) dengan SvelteKit 2, Svelte 5, dan TypeScript strict. `adapter-static` dengan fallback `index.html`. Halaman `/`, `/tentang-data`, dan `/privasi` di-prerender, sisanya SPA. Grup rute `(public)`, `(vendor)`, `(companion)`, `(admin)` sesuai PRD bagian 8. Fitur di `src/lib/features/` (peta, coba, pedagang, pendamping, admin) sesuai PRD bagian 11.
+- [x] **F0.2 Token desain.** Tailwind dengan token warna (kontras 7:1 untuk mode lansia), skala tipografi (dasar 20 px di `/p`), jarak, dan radius di `src/lib/styles/tokens.css`, nilainya diambil dari `referensi_desain/index.html`. Memakai font sistem, tanpa unduh font (PRD bagian 19).
+- [x] **F0.3 PWA.** `@vite-pwa/sveltekit` dengan manifest, ikon, halaman luring, dan strategi cache PRD bagian 19.
+- [x] **F0.4 Klien API.** `npm run gen:api` menjalankan openapi-typescript dari `../../docs/api/openapi.json` ke `src/lib/api/schema.d.ts`. `src/lib/api/client.ts` memakai `openapi-fetch` dengan middleware CSRF (cookie `XSRF-TOKEN` ke header `X-XSRF-TOKEN`) dan pengubah problem+json menjadi `ApiError` berisi `code`. `src/lib/api/errors.ts` memetakan semua kode galat PRD bagian 13 ke kunci pesan di `src/lib/i18n/id.json`.
+- [x] **F0.5 Mock.** MSW memakai `docs/api/examples/*.json`, aktif bila `VITE_API_MOCK=1`. Proxy Vite untuk `/api`, `/media`, `/webhooks`, `/webauthn`, dan `/login/webauthn` ke `localhost:8080`.
+- [x] **F0.6 Alat mutu.** ESLint flat config (typescript-eslint strict dan eslint-plugin-svelte, melarang `any` dan non-null assertion, aturan ukuran dan kompleksitas PRD bagian 11), Prettier dengan plugin Svelte, svelte-check, Vitest, Playwright dengan `@axe-core/playwright`, dan job `app` di CI.
+- [x] **F0.7 Kerangka tata letak.** Satu layout per grup rute, skip link, fokus pindah ke judul halaman setiap navigasi, dan wilayah `aria-live` untuk status.
 
-- [ ] **Selesai bila:** aplikasi jalan dengan mock, `gen:api` berhasil terhadap kontrak v0, dan semua perintah mutu hijau.
+- [x] **Selesai bila:** aplikasi jalan dengan mock, `gen:api` berhasil terhadap kontrak v0, dan semua perintah mutu hijau.
 
 ## F1. Landing dan peta publik (Minggu 22 November)
 

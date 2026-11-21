@@ -1,0 +1,43 @@
+@theme {
+	--color-brand: #075a4f;
+	--color-brand-strong: #043d36;
+	--color-brand-bright: #0e8c7a;
+	--color-brand-soft: #e3f3ef;
+	--color-on-brand: #ffffff;
+	--color-on-brand-muted: #cdebe4;
+	--color-accent: #ffb020;
+	--color-accent-soft: #fff4db;
+	--color-accent-text: #8a5a00;
+	--color-canvas: #f4f6f5;
+	--color-surface: #ffffff;
+	--color-ink: #13201d;
+	--color-ink-muted: #55625f;
+	--color-ink-subtle: #4e5b58;
+	--color-line: #cbd4d1;
+	--color-line-soft: #e3e8e6;
+	--color-success: #0d6447;
+	--color-success-soft: #e2f4ea;
+	--color-danger: #9a3412;
+	--color-danger-soft: #fdede4;
+	--color-info: #1d4f91;
+	--color-info-soft: #e5eefa;
+	--color-focus: #ffb020;
+
+	--font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+	--text-body: 1rem;
+	--text-lansia: 1.25rem;
+	--text-lansia-title: 1.75rem;
+	--text-lansia-display: 2.5rem;
+
+	--spacing-tap: 3.5rem;
+	--spacing-tap-gap: 0.75rem;
+
+	--radius-button: 1rem;
+	--radius-card: 1.25rem;
+	--radius-sheet: 1.625rem;
+	--radius-pill: 999px;
+
+	--shadow-card: 0 1px 2px rgb(19 32 29 / 0.05), 0 4px 14px rgb(19 32 29 / 0.06);
+	--shadow-raised: 0 2px 4px rgb(19 32 29 / 0.05), 0 14px 34px rgb(19 32 29 / 0.11);
+}

@@ -1,0 +1,7 @@
+package-lock.json
+/static/
+/build/
+/.svelte-kit/
+src/lib/api/schema.d.ts
+playwright-report/
+test-results/
