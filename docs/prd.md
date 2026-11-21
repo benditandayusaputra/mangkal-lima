@@ -439,7 +439,7 @@ Satu repo publik bernama `mangkal-lima` berbentuk monorepo: `apps/api` untuk Spr
 |   +-- prep/                        skrip Python (DuckDB, osmium) untuk OSM, Foursquare, Overture
 |   +-- seed/                        CSV hasil: cells, pois, stop_points, zones_osm
 |   +-- eval/                        interviews.csv
-+-- docs/                            prd.md, plan*.md (lokal), api/ dan eval/ (di-commit)
++-- docs/                            prd.md, plan.md, api/, eval/ (checklist ada di apps/*/PLAN.md)
 +-- deploy/                          Dockerfile, docker-compose.prod.yml, Caddyfile, backup.sh
 +-- docker-compose.yml               PostgreSQL + PostGIS untuk pengembangan
 +-- .github/workflows/ci.yml

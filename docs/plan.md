@@ -1,6 +1,6 @@
 # Mangkal: Rencana Implementasi (ringkasan dan integrasi)
 
-Dokumen ini berpasangan dengan `docs/plan-backend.md` dan `docs/plan-frontend.md`. Spesifikasi lengkap ada di `docs/prd.md`.
+Dokumen ini berpasangan dengan checklist per jalur: `apps/api/PLAN.md` dan `apps/app/PLAN.md`. Spesifikasi lengkap ada di `docs/prd.md`.
 
 ## Jadwal bersama dan gerbang integrasi
 
@@ -75,6 +75,6 @@ Profil `dev` memuat seed dari `data/seed` bila `SEED_ON_START=true`. Untuk menge
 
 - Dua jalur berjalan paralel: satu di `apps/api`, satu di `apps/app`. Masing-masing mengikuti `RULES.md` di root dan `RULES.md` di foldernya.
 - Satu milestone sama dengan satu cabang (`be/b2-planner`, `fe/f2-lansia`). Cabang digabung ke `main` setelah CI hijau.
-- Setiap tugas dikerjakan dengan urutan yang sama: baca bagian PRD yang dirujuk, tulis test edge case dulu, implementasi, lalu jalankan `./gradlew check` atau `npm run check && npm run lint && npm run test`.
+- Setiap tugas dikerjakan dengan urutan yang sama: baca bagian PRD yang dirujuk, tulis test edge case dulu, implementasi, lalu jalankan `./gradlew check` atau `npm run check && npm run lint && npm run test`, lalu centang tugasnya di `PLAN.md`.
 - Pesan commit memakai Gitmoji dalam bahasa Inggris dan menyebut pekerjaan nyata, misalnya `✨ add time window planner`, `🗃️ add initial PostGIS schema`, `✅ cover overnight shift edge cases`, `🔒️ verify webhook signatures`, `⚡️ cache base scores per model version`, `🐛 fix duplicate report on double tap`.
 - Identitas commit memakai nama dan email pemilik repo, tanpa trailer tambahan.

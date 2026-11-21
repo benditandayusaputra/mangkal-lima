@@ -11,8 +11,8 @@ Nama teknis aplikasi adalah `mangkal-lima`: nama repo, `rootProject.name` di Gra
 | `SECURITY.md` | Aturan keamanan lengkap, checklist review, dan cara melaporkan celah |
 | `docs/prd.md` | PRD dan spesifikasi teknis. Sumber kebenaran untuk FR, NFR, rute (bagian 8), konten (9), arsitektur (10), struktur repo dan clean code (11), skema basis data (12), API (13), skor (14), perencana (15), WhatsApp dan simulator (16), data (17), keamanan (18), aksesibilitas dan performa (19), uji dan edge case (20), deploy (21) |
 | `docs/plan.md` | Jadwal bersama, gerbang integrasi harian, cara backend dan frontend tersambung |
-| `docs/plan-backend.md` | Milestone B0 sampai B7 |
-| `docs/plan-frontend.md` | Milestone F0 sampai F7 |
+| `apps/api/PLAN.md` | Checklist milestone backend B0 sampai B7, dicentang saat tugas selesai |
+| `apps/app/PLAN.md` | Checklist milestone frontend F0 sampai F7, dicentang saat tugas selesai |
 | `docs/api/openapi.json`, `docs/api/examples/`, `docs/api/CHANGELOG.md` | Kontrak API, contoh respons, catatan perubahan kontrak |
 | `docs/eval/` | Laporan evaluasi model |
 | `apps/api/RULES.md`, `apps/app/RULES.md` | Aturan khusus tiap jalur |
@@ -23,6 +23,7 @@ Folder yang tidak tercantum di struktur repo PRD bagian 11 bukan bagian proyek d
 
 - Satu sesi kerja mengerjakan satu tugas milestone (misalnya B2.3). Baca bagian PRD yang dirujuk tugas itu sebelum menulis kode.
 - Urutan: test untuk perilaku dan edge case PRD bagian 20 dulu, lalu implementasi, lalu jalankan semua pemeriksaan.
+- Setelah tugas selesai dan semua pemeriksaan hijau, centang tugas itu di `PLAN.md` foldernya pada commit yang sama. Jangan mencentang tugas yang baru sebagian.
 - Bila PRD, rencana, dan kode tidak cocok, PRD yang berlaku. Laporkan ketidakcocokannya, jangan diam-diam menyimpang.
 - Bila waktu tidak cukup, ikuti urutan cut line PRD bagian 4. Jangan menggeser tanggal submit.
 - Kontrak API dibekukan di tag `contract-v1`. Setelah itu hanya perubahan tambahan; perubahan yang memecah dicatat di `docs/api/CHANGELOG.md`.
