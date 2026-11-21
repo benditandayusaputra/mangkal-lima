@@ -1,0 +1,21 @@
+name: mangkal-lima
+
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_DB: mangkal
+      POSTGRES_USER: ${DB_USER:-mangkal}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-mangkal}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d mangkal"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  pgdata:

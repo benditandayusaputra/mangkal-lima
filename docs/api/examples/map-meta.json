@@ -1,0 +1,18 @@
+{
+  "method": "GET",
+  "path": "/api/v1/map/meta",
+  "status": 200,
+  "body": {
+    "products": ["KOPI", "MINUMAN", "JAJANAN", "MAKANAN_BERAT", "BUAH", "LAINNYA"],
+    "dayTypes": ["WEEKDAY", "SATURDAY", "SUNDAY", "HOLIDAY", "RAMADAN"],
+    "bounds": { "west": 106.7458, "south": -6.3697, "east": 106.8812, "north": -6.2006 },
+    "modelVersion": "2026-11-22.1",
+    "tileStyleUrl": "https://tiles.openfreemap.org/styles/liberty",
+    "attributions": [
+      "© OpenStreetMap contributors",
+      "Foursquare Open Source Places",
+      "Overture Maps Foundation",
+      "Open-Meteo"
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/mangkal}
+    username: ${DB_USER:mangkal}
+    password: ${DB_PASSWORD:mangkal}
+
+mangkal:
+  app-base-url: ${APP_BASE_URL:http://localhost:5173}

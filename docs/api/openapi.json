@@ -1,0 +1,4320 @@
+{
+  "openapi" : "3.1.0",
+  "info" : {
+    "title" : "Mangkal API",
+    "version" : "v0"
+  },
+  "servers" : [ {
+    "url" : "/"
+  } ],
+  "paths" : {
+    "/api/v1/admin/analysis" : {
+      "get" : {
+        "operationId" : "analysis",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "from",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        }, {
+          "in" : "query",
+          "name" : "to",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        }, {
+          "in" : "query",
+          "name" : "product",
+          "required" : false,
+          "schema" : {
+            "$ref" : "#/components/schemas/ProductType"
+          }
+        }, {
+          "in" : "query",
+          "name" : "area",
+          "required" : false,
+          "schema" : {
+            "type" : [ "string", "null" ],
+            "maxLength" : 80,
+            "minLength" : 0
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AnalysisView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "analysis-controller" ]
+      }
+    },
+    "/api/v1/admin/analysis/actions" : {
+      "get" : {
+        "operationId" : "listAnalysisActions",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "page",
+          "required" : false,
+          "schema" : {
+            "type" : [ "integer", "null" ],
+            "format" : "int32",
+            "minimum" : 0
+          }
+        }, {
+          "in" : "query",
+          "name" : "size",
+          "required" : false,
+          "schema" : {
+            "type" : [ "integer", "null" ],
+            "format" : "int32",
+            "maximum" : 100,
+            "minimum" : 1
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PageViewAnalysisActionView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "analysis-controller" ]
+      },
+      "post" : {
+        "operationId" : "createAnalysisAction",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AnalysisActionRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AnalysisActionView"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "tags" : [ "analysis-controller" ]
+      }
+    },
+    "/api/v1/admin/analysis/actions/{id}" : {
+      "delete" : {
+        "operationId" : "revokeAnalysisAction",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "analysis-controller" ]
+      }
+    },
+    "/api/v1/admin/analysis/reports" : {
+      "get" : {
+        "operationId" : "listAnalysisReports",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "page",
+          "required" : false,
+          "schema" : {
+            "type" : [ "integer", "null" ],
+            "format" : "int32",
+            "minimum" : 0
+          }
+        }, {
+          "in" : "query",
+          "name" : "size",
+          "required" : false,
+          "schema" : {
+            "type" : [ "integer", "null" ],
+            "format" : "int32",
+            "maximum" : 100,
+            "minimum" : 1
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PageViewAnalysisReportView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "analysis-controller" ]
+      }
+    },
+    "/api/v1/admin/analysis/reports/{id}.csv" : {
+      "get" : {
+        "operationId" : "analysisReportCsv",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "text/csv" : {
+                "schema" : {
+                  "type" : "string"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "analysis-controller" ]
+      }
+    },
+    "/api/v1/admin/analysis/run" : {
+      "post" : {
+        "operationId" : "runAnalysis",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AnalysisRunRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AnalysisReportView"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "tags" : [ "analysis-controller" ]
+      }
+    },
+    "/api/v1/admin/evaluation/interviews" : {
+      "post" : {
+        "operationId" : "importInterviews",
+        "requestBody" : {
+          "content" : {
+            "multipart/form-data" : {
+              "schema" : {
+                "type" : "object",
+                "properties" : {
+                  "file" : {
+                    "type" : "string",
+                    "format" : "binary"
+                  }
+                },
+                "required" : [ "file" ]
+              }
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ImportResult"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "evaluation-controller" ]
+      }
+    },
+    "/api/v1/admin/evaluation/run" : {
+      "post" : {
+        "operationId" : "runEvaluation",
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/EvalRunView"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "tags" : [ "evaluation-controller" ]
+      }
+    },
+    "/api/v1/admin/events" : {
+      "get" : {
+        "operationId" : "listEvents",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "page",
+          "required" : false,
+          "schema" : {
+            "type" : [ "integer", "null" ],
+            "format" : "int32",
+            "minimum" : 0
+          }
+        }, {
+          "in" : "query",
+          "name" : "size",
+          "required" : false,
+          "schema" : {
+            "type" : [ "integer", "null" ],
+            "format" : "int32",
+            "maximum" : 100,
+            "minimum" : 1
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PageViewEventView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "admin-event-controller" ]
+      },
+      "post" : {
+        "operationId" : "createEvent",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/EventRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/EventView"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "tags" : [ "admin-event-controller" ]
+      }
+    },
+    "/api/v1/admin/events/{id}" : {
+      "delete" : {
+        "operationId" : "deleteEvent",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "admin-event-controller" ]
+      },
+      "put" : {
+        "operationId" : "updateEvent",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/EventRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/EventView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "admin-event-controller" ]
+      }
+    },
+    "/api/v1/admin/metrics" : {
+      "get" : {
+        "operationId" : "metrics",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AdminMetrics"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "admin-operations-controller" ]
+      }
+    },
+    "/api/v1/admin/moderation" : {
+      "get" : {
+        "operationId" : "listModeration",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "page",
+          "required" : false,
+          "schema" : {
+            "type" : [ "integer", "null" ],
+            "format" : "int32",
+            "minimum" : 0
+          }
+        }, {
+          "in" : "query",
+          "name" : "size",
+          "required" : false,
+          "schema" : {
+            "type" : [ "integer", "null" ],
+            "format" : "int32",
+            "maximum" : 100,
+            "minimum" : 1
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PageViewModerationItem"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "admin-moderation-controller" ]
+      }
+    },
+    "/api/v1/admin/moderation/{id}/approve" : {
+      "post" : {
+        "operationId" : "approve",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "admin-moderation-controller" ]
+      }
+    },
+    "/api/v1/admin/moderation/{id}/reject" : {
+      "post" : {
+        "operationId" : "reject",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "admin-moderation-controller" ]
+      }
+    },
+    "/api/v1/admin/partners" : {
+      "get" : {
+        "operationId" : "listPartners",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "page",
+          "required" : false,
+          "schema" : {
+            "type" : [ "integer", "null" ],
+            "format" : "int32",
+            "minimum" : 0
+          }
+        }, {
+          "in" : "query",
+          "name" : "size",
+          "required" : false,
+          "schema" : {
+            "type" : [ "integer", "null" ],
+            "format" : "int32",
+            "maximum" : 100,
+            "minimum" : 1
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PageViewPartnerView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "admin-partner-controller" ]
+      },
+      "post" : {
+        "operationId" : "createPartner",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/PartnerRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PartnerView"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "tags" : [ "admin-partner-controller" ]
+      }
+    },
+    "/api/v1/admin/partners/{id}" : {
+      "delete" : {
+        "operationId" : "deletePartner",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "admin-partner-controller" ]
+      },
+      "put" : {
+        "operationId" : "updatePartner",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/PartnerRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PartnerView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "admin-partner-controller" ]
+      }
+    },
+    "/api/v1/admin/replan" : {
+      "post" : {
+        "operationId" : "replan",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ReplanRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "202" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ReplanResult"
+                }
+              }
+            },
+            "description" : "Accepted"
+          }
+        },
+        "tags" : [ "admin-operations-controller" ]
+      }
+    },
+    "/api/v1/admin/stop-points" : {
+      "get" : {
+        "operationId" : "listStopPoints",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "page",
+          "required" : false,
+          "schema" : {
+            "type" : [ "integer", "null" ],
+            "format" : "int32",
+            "minimum" : 0
+          }
+        }, {
+          "in" : "query",
+          "name" : "size",
+          "required" : false,
+          "schema" : {
+            "type" : [ "integer", "null" ],
+            "format" : "int32",
+            "maximum" : 100,
+            "minimum" : 1
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PageViewStopPointView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "admin-stop-point-controller" ]
+      },
+      "post" : {
+        "operationId" : "createStopPoint",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/StopPointRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/StopPointView"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "tags" : [ "admin-stop-point-controller" ]
+      }
+    },
+    "/api/v1/admin/stop-points/{id}" : {
+      "delete" : {
+        "operationId" : "deleteStopPoint",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "admin-stop-point-controller" ]
+      },
+      "put" : {
+        "operationId" : "updateStopPoint",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/StopPointRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/StopPointView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "admin-stop-point-controller" ]
+      }
+    },
+    "/api/v1/admin/users" : {
+      "get" : {
+        "operationId" : "listAdminUsers",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "page",
+          "required" : false,
+          "schema" : {
+            "type" : [ "integer", "null" ],
+            "format" : "int32",
+            "minimum" : 0
+          }
+        }, {
+          "in" : "query",
+          "name" : "size",
+          "required" : false,
+          "schema" : {
+            "type" : [ "integer", "null" ],
+            "format" : "int32",
+            "maximum" : 100,
+            "minimum" : 1
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PageViewAdminUserView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "admin-user-controller" ]
+      },
+      "post" : {
+        "operationId" : "createAdminUser",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AdminUserRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AdminUserView"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "tags" : [ "admin-user-controller" ]
+      }
+    },
+    "/api/v1/admin/users/{id}" : {
+      "delete" : {
+        "operationId" : "deleteAdminUser",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "admin-user-controller" ]
+      },
+      "patch" : {
+        "operationId" : "updateAdminUser",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AdminUserUpdateRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AdminUserView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "admin-user-controller" ]
+      }
+    },
+    "/api/v1/admin/users/{id}/passkeys" : {
+      "delete" : {
+        "operationId" : "resetAdminPasskeys",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "admin-user-controller" ]
+      }
+    },
+    "/api/v1/admin/zones" : {
+      "get" : {
+        "operationId" : "listZones",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "page",
+          "required" : false,
+          "schema" : {
+            "type" : [ "integer", "null" ],
+            "format" : "int32",
+            "minimum" : 0
+          }
+        }, {
+          "in" : "query",
+          "name" : "size",
+          "required" : false,
+          "schema" : {
+            "type" : [ "integer", "null" ],
+            "format" : "int32",
+            "maximum" : 100,
+            "minimum" : 1
+          }
+        }, {
+          "in" : "query",
+          "name" : "kind",
+          "required" : false,
+          "schema" : {
+            "$ref" : "#/components/schemas/ZoneType"
+          }
+        }, {
+          "in" : "query",
+          "name" : "status",
+          "required" : false,
+          "schema" : {
+            "$ref" : "#/components/schemas/ZoneStatus"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PageViewAdminZoneView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "admin-zone-controller" ]
+      },
+      "post" : {
+        "operationId" : "createZone",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ZoneRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AdminZoneView"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "tags" : [ "admin-zone-controller" ]
+      }
+    },
+    "/api/v1/admin/zones/import" : {
+      "post" : {
+        "operationId" : "importZones",
+        "requestBody" : {
+          "content" : {
+            "multipart/form-data" : {
+              "schema" : {
+                "type" : "object",
+                "properties" : {
+                  "file" : {
+                    "type" : "string",
+                    "format" : "binary"
+                  }
+                },
+                "required" : [ "file" ]
+              }
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ImportResult"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "admin-zone-controller" ]
+      }
+    },
+    "/api/v1/admin/zones/{id}" : {
+      "delete" : {
+        "operationId" : "deleteZone",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "admin-zone-controller" ]
+      },
+      "patch" : {
+        "operationId" : "updateZone",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ZoneUpdateRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AdminZoneView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "admin-zone-controller" ]
+      }
+    },
+    "/api/v1/auth/link/consume" : {
+      "post" : {
+        "operationId" : "consumeLoginLink",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/LinkConsumeRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SessionUser"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "auth-controller" ]
+      }
+    },
+    "/api/v1/auth/login" : {
+      "post" : {
+        "operationId" : "login",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/LoginRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SessionUser"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "auth-controller" ]
+      }
+    },
+    "/api/v1/auth/logout" : {
+      "post" : {
+        "operationId" : "logout",
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "auth-controller" ]
+      }
+    },
+    "/api/v1/auth/me" : {
+      "get" : {
+        "operationId" : "me",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SessionUser"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "auth-controller" ]
+      }
+    },
+    "/api/v1/auth/passkeys" : {
+      "get" : {
+        "operationId" : "listPasskeys",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/PasskeyView"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "auth-controller" ]
+      }
+    },
+    "/api/v1/auth/passkeys/{id}" : {
+      "delete" : {
+        "operationId" : "deletePasskey",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "auth-controller" ]
+      },
+      "patch" : {
+        "operationId" : "renamePasskey",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/PasskeyLabelRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PasskeyView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "auth-controller" ]
+      }
+    },
+    "/api/v1/auth/register" : {
+      "post" : {
+        "operationId" : "register",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/RegisterRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SessionUser"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "tags" : [ "auth-controller" ]
+      }
+    },
+    "/api/v1/companion/vendors" : {
+      "get" : {
+        "operationId" : "listVendors",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "page",
+          "required" : false,
+          "schema" : {
+            "type" : [ "integer", "null" ],
+            "format" : "int32",
+            "minimum" : 0
+          }
+        }, {
+          "in" : "query",
+          "name" : "size",
+          "required" : false,
+          "schema" : {
+            "type" : [ "integer", "null" ],
+            "format" : "int32",
+            "maximum" : 100,
+            "minimum" : 1
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PageViewVendorSummary"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "companion-controller" ]
+      },
+      "post" : {
+        "operationId" : "registerVendor",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/VendorRegistrationRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/VendorDetail"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "tags" : [ "companion-controller" ]
+      }
+    },
+    "/api/v1/companion/vendors/{id}" : {
+      "delete" : {
+        "operationId" : "deleteVendor",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "responses" : {
+          "202" : {
+            "description" : "Accepted"
+          }
+        },
+        "tags" : [ "companion-controller" ]
+      },
+      "get" : {
+        "operationId" : "vendor",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/VendorDetail"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "companion-controller" ]
+      },
+      "patch" : {
+        "operationId" : "updateVendor",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/VendorUpdateRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/VendorDetail"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "companion-controller" ]
+      }
+    },
+    "/api/v1/companion/vendors/{id}/history" : {
+      "get" : {
+        "operationId" : "vendorHistory",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        }, {
+          "in" : "query",
+          "name" : "days",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32",
+            "default" : 30,
+            "maximum" : 30,
+            "minimum" : 1
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/HistoryView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "companion-controller" ]
+      }
+    },
+    "/api/v1/companion/vendors/{id}/login-link" : {
+      "post" : {
+        "operationId" : "createLoginLink",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/LoginLinkView"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "tags" : [ "companion-controller" ]
+      }
+    },
+    "/api/v1/companion/vendors/{id}/passkeys" : {
+      "delete" : {
+        "operationId" : "revokeVendorPasskeys",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "companion-controller" ]
+      }
+    },
+    "/api/v1/companion/vendors/{id}/plan" : {
+      "get" : {
+        "operationId" : "vendorPlan",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        }, {
+          "in" : "query",
+          "name" : "date",
+          "required" : false,
+          "schema" : {
+            "type" : [ "string", "null" ],
+            "format" : "date"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PlanView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "companion-controller" ]
+      }
+    },
+    "/api/v1/map/cells/{cell}" : {
+      "get" : {
+        "operationId" : "cell",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "cell",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "pattern" : "^[0-9a-f]{15}$"
+          }
+        }, {
+          "in" : "query",
+          "name" : "product",
+          "required" : true,
+          "schema" : {
+            "$ref" : "#/components/schemas/ProductType"
+          }
+        }, {
+          "in" : "query",
+          "name" : "dayType",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "enum" : [ "WEEKDAY", "SATURDAY", "SUNDAY", "HOLIDAY", "RAMADAN" ]
+          }
+        }, {
+          "in" : "query",
+          "name" : "hour",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32",
+            "maximum" : 23,
+            "minimum" : 0
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CellExplanation"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "map-controller" ]
+      }
+    },
+    "/api/v1/map/heat" : {
+      "get" : {
+        "operationId" : "heat",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "product",
+          "required" : true,
+          "schema" : {
+            "$ref" : "#/components/schemas/ProductType"
+          }
+        }, {
+          "in" : "query",
+          "name" : "dayType",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "enum" : [ "WEEKDAY", "SATURDAY", "SUNDAY", "HOLIDAY", "RAMADAN" ]
+          }
+        }, {
+          "in" : "query",
+          "name" : "hour",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32",
+            "maximum" : 23,
+            "minimum" : 0
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/HeatMapView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "map-controller" ]
+      }
+    },
+    "/api/v1/map/meta" : {
+      "get" : {
+        "operationId" : "meta",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/MapMeta"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "map-controller" ]
+      }
+    },
+    "/api/v1/map/zones" : {
+      "get" : {
+        "operationId" : "zones",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "bbox",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "pattern" : "^-?\\d+(\\.\\d+)?(,-?\\d+(\\.\\d+)?){3}$"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/ZoneView"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "map-controller" ]
+      }
+    },
+    "/api/v1/me" : {
+      "delete" : {
+        "operationId" : "revokeConsent",
+        "responses" : {
+          "202" : {
+            "description" : "Accepted"
+          }
+        },
+        "tags" : [ "me-controller" ]
+      }
+    },
+    "/api/v1/me/day-off" : {
+      "post" : {
+        "operationId" : "dayOff",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PlanView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "me-controller" ]
+      }
+    },
+    "/api/v1/me/days/{date}/outcome" : {
+      "put" : {
+        "operationId" : "recordDayOutcome",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "date",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/DayOutcomeRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "me-controller" ]
+      }
+    },
+    "/api/v1/me/flags" : {
+      "post" : {
+        "operationId" : "flagSpot",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/FlagRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "202" : {
+            "description" : "Accepted"
+          }
+        },
+        "tags" : [ "me-controller" ]
+      }
+    },
+    "/api/v1/me/history" : {
+      "get" : {
+        "operationId" : "history",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "days",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32",
+            "default" : 14,
+            "maximum" : 14,
+            "minimum" : 1
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/HistoryView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "me-controller" ]
+      }
+    },
+    "/api/v1/me/plan" : {
+      "get" : {
+        "operationId" : "plan",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "date",
+          "required" : false,
+          "schema" : {
+            "type" : [ "string", "null" ],
+            "format" : "date"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PlanView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "me-controller" ]
+      }
+    },
+    "/api/v1/me/plan/audio" : {
+      "get" : {
+        "operationId" : "planAudio",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AudioLinkView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "me-controller" ]
+      }
+    },
+    "/api/v1/me/reports" : {
+      "post" : {
+        "operationId" : "createReport",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ReportRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ReportView"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "tags" : [ "me-controller" ]
+      }
+    },
+    "/api/v1/me/reports/{id}" : {
+      "patch" : {
+        "operationId" : "addReportReason",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ReportReasonRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ReportView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "me-controller" ]
+      }
+    },
+    "/api/v1/me/settings" : {
+      "get" : {
+        "operationId" : "settings",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/VendorSettings"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "me-controller" ]
+      },
+      "patch" : {
+        "operationId" : "updateSettings",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/VendorSettingsUpdate"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/VendorSettings"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "me-controller" ]
+      }
+    },
+    "/api/v1/me/sold-out" : {
+      "post" : {
+        "operationId" : "soldOut",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PlanView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "me-controller" ]
+      }
+    },
+    "/api/v1/me/visits" : {
+      "post" : {
+        "operationId" : "recordVisit",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/VisitRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/VisitView"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "tags" : [ "me-controller" ]
+      }
+    },
+    "/api/v1/sim/sessions" : {
+      "post" : {
+        "operationId" : "createSession",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/SimSessionRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SimSessionView"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "tags" : [ "simulator-controller" ]
+      }
+    },
+    "/api/v1/sim/sessions/{id}" : {
+      "get" : {
+        "operationId" : "transcript",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        }, {
+          "in" : "header",
+          "name" : "X-Sim-Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SimTranscript"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "simulator-controller" ]
+      }
+    },
+    "/api/v1/sim/sessions/{id}/clock" : {
+      "post" : {
+        "operationId" : "advanceClock",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        }, {
+          "in" : "header",
+          "name" : "X-Sim-Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/SimClockRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SimTurn"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "simulator-controller" ]
+      }
+    },
+    "/api/v1/sim/sessions/{id}/inputs" : {
+      "post" : {
+        "operationId" : "sendInput",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        }, {
+          "in" : "header",
+          "name" : "X-Sim-Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/SimInputRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SimTurn"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "simulator-controller" ]
+      }
+    },
+    "/api/v1/sim/sessions/{id}/web-login" : {
+      "post" : {
+        "operationId" : "webLogin",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        }, {
+          "in" : "header",
+          "name" : "X-Sim-Token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SessionUser"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "simulator-controller" ]
+      }
+    },
+    "/media/audio/{id}.ogg" : {
+      "get" : {
+        "operationId" : "audio",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        }, {
+          "in" : "query",
+          "name" : "exp",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }, {
+          "in" : "query",
+          "name" : "sig",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "audio/ogg" : {
+                "schema" : {
+                  "type" : "string",
+                  "format" : "byte"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "media-controller" ]
+      }
+    },
+    "/webhooks/whatsapp" : {
+      "get" : {
+        "operationId" : "verify",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "hub.mode",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "hub.verify_token",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "hub.challenge",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "string"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "whats-app-webhook-controller" ]
+      },
+      "post" : {
+        "operationId" : "receive",
+        "parameters" : [ {
+          "in" : "header",
+          "name" : "X-Hub-Signature-256",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "type" : "string"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "whats-app-webhook-controller" ]
+      }
+    }
+  },
+  "components" : {
+    "schemas" : {
+      "AdminMetrics" : {
+        "type" : "object",
+        "properties" : {
+          "activeVendors" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "jobs" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/JobStatusView"
+            }
+          },
+          "latestM1" : {
+            "type" : "number",
+            "format" : "double"
+          },
+          "latestM2" : {
+            "type" : "number",
+            "format" : "double"
+          },
+          "messagesSentToday" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "reportsToday" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        },
+        "required" : [ "activeVendors", "jobs", "messagesSentToday", "reportsToday" ]
+      },
+      "AdminUserRequest" : {
+        "type" : "object",
+        "properties" : {
+          "displayName" : {
+            "type" : "string",
+            "maxLength" : 80,
+            "minLength" : 0
+          },
+          "email" : {
+            "type" : "string",
+            "format" : "email",
+            "maxLength" : 254,
+            "minLength" : 0
+          },
+          "password" : {
+            "type" : "string",
+            "maxLength" : 128,
+            "minLength" : 10
+          },
+          "role" : {
+            "$ref" : "#/components/schemas/Role"
+          }
+        },
+        "required" : [ "displayName", "email", "password", "role" ]
+      },
+      "AdminUserUpdateRequest" : {
+        "type" : "object",
+        "properties" : {
+          "disabled" : {
+            "type" : "boolean"
+          },
+          "displayName" : {
+            "type" : "string",
+            "maxLength" : 80,
+            "minLength" : 1
+          }
+        }
+      },
+      "AdminUserView" : {
+        "type" : "object",
+        "properties" : {
+          "disabled" : {
+            "type" : "boolean"
+          },
+          "displayName" : {
+            "type" : "string"
+          },
+          "email" : {
+            "type" : "string"
+          },
+          "hasPasskey" : {
+            "type" : "boolean"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "role" : {
+            "$ref" : "#/components/schemas/Role"
+          }
+        },
+        "required" : [ "disabled", "displayName", "email", "hasPasskey", "id", "role" ]
+      },
+      "AdminZoneView" : {
+        "type" : "object",
+        "properties" : {
+          "bufferM" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "geometry" : {
+            "type" : "object",
+            "additionalProperties" : { }
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "kind" : {
+            "$ref" : "#/components/schemas/ZoneType"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "note" : {
+            "type" : "string"
+          },
+          "source" : {
+            "$ref" : "#/components/schemas/ZoneSource"
+          },
+          "status" : {
+            "$ref" : "#/components/schemas/ZoneStatus"
+          },
+          "validFrom" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "validTo" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        },
+        "required" : [ "bufferM", "geometry", "id", "kind", "name", "source", "status", "validFrom" ]
+      },
+      "AgeGroup" : {
+        "type" : "string",
+        "enum" : [ "UNDER_60", "AGE_60_PLUS" ]
+      },
+      "AnalysisActionRequest" : {
+        "type" : "object",
+        "properties" : {
+          "action" : {
+            "$ref" : "#/components/schemas/AnalysisActionType"
+          },
+          "note" : {
+            "type" : "string",
+            "maxLength" : 280,
+            "minLength" : 0
+          },
+          "product" : {
+            "$ref" : "#/components/schemas/ProductType"
+          },
+          "stopPointId" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        },
+        "required" : [ "action", "stopPointId" ]
+      },
+      "AnalysisActionType" : {
+        "type" : "string",
+        "enum" : [ "TURUNKAN_PRIORITAS", "TANDAI_SAINGAN", "USULKAN_ZONA", "ABAIKAN" ]
+      },
+      "AnalysisActionView" : {
+        "type" : "object",
+        "properties" : {
+          "action" : {
+            "$ref" : "#/components/schemas/AnalysisActionType"
+          },
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "note" : {
+            "type" : "string"
+          },
+          "product" : {
+            "$ref" : "#/components/schemas/ProductType"
+          },
+          "revokedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "stopPointId" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        },
+        "required" : [ "action", "createdAt", "id", "stopPointId" ]
+      },
+      "AnalysisReportView" : {
+        "type" : "object",
+        "properties" : {
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "modelVersion" : {
+            "type" : "string"
+          },
+          "periodEnd" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "periodStart" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        },
+        "required" : [ "createdAt", "id", "modelVersion", "periodEnd", "periodStart" ]
+      },
+      "AnalysisRunRequest" : {
+        "type" : "object",
+        "properties" : {
+          "from" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "to" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        },
+        "required" : [ "from", "to" ]
+      },
+      "AnalysisSummary" : {
+        "type" : "object",
+        "properties" : {
+          "m13" : {
+            "type" : "number",
+            "format" : "double"
+          },
+          "m14" : {
+            "type" : "number",
+            "format" : "double"
+          },
+          "m15" : {
+            "type" : "number",
+            "format" : "double"
+          },
+          "reportsCounted" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "visitRate" : {
+            "type" : "number",
+            "format" : "double"
+          }
+        },
+        "required" : [ "reportsCounted", "visitRate" ]
+      },
+      "AnalysisView" : {
+        "type" : "object",
+        "properties" : {
+          "calibration" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/CalibrationBucket"
+            }
+          },
+          "from" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "missedStops" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/MissedStop"
+            }
+          },
+          "modelVersion" : {
+            "type" : "string"
+          },
+          "reasons" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/ReasonCount"
+            }
+          },
+          "summary" : {
+            "$ref" : "#/components/schemas/AnalysisSummary"
+          },
+          "to" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        },
+        "required" : [ "calibration", "from", "missedStops", "modelVersion", "reasons", "summary", "to" ]
+      },
+      "AudioLinkView" : {
+        "type" : "object",
+        "properties" : {
+          "durationMs" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "expiresAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "url" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "durationMs", "expiresAt", "url" ]
+      },
+      "BackupStopView" : {
+        "type" : "object",
+        "properties" : {
+          "label" : {
+            "type" : "string"
+          },
+          "lat" : {
+            "type" : "number",
+            "format" : "double"
+          },
+          "lng" : {
+            "type" : "number",
+            "format" : "double"
+          }
+        },
+        "required" : [ "label", "lat", "lng" ]
+      },
+      "BoundingBox" : {
+        "type" : "object",
+        "properties" : {
+          "east" : {
+            "type" : "number",
+            "format" : "double"
+          },
+          "north" : {
+            "type" : "number",
+            "format" : "double"
+          },
+          "south" : {
+            "type" : "number",
+            "format" : "double"
+          },
+          "west" : {
+            "type" : "number",
+            "format" : "double"
+          }
+        },
+        "required" : [ "east", "north", "south", "west" ]
+      },
+      "CalibrationBucket" : {
+        "type" : "object",
+        "properties" : {
+          "decile" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "meanScore" : {
+            "type" : "number",
+            "format" : "double"
+          },
+          "ramaiShare" : {
+            "type" : "number",
+            "format" : "double"
+          },
+          "reports" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "sepiShare" : {
+            "type" : "number",
+            "format" : "double"
+          }
+        },
+        "required" : [ "decile", "meanScore", "ramaiShare", "reports", "sepiShare" ]
+      },
+      "CellExplanation" : {
+        "type" : "object",
+        "properties" : {
+          "cell" : {
+            "type" : "string"
+          },
+          "components" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/ScoreComponent"
+            }
+          },
+          "confidence" : {
+            "$ref" : "#/components/schemas/Confidence"
+          },
+          "reasons" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "score" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        },
+        "required" : [ "cell", "components", "confidence", "reasons", "score" ]
+      },
+      "ChatButton" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string"
+          },
+          "title" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "id", "title" ]
+      },
+      "ChatMessage" : {
+        "type" : "object",
+        "properties" : {
+          "buttons" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/ChatButton"
+            }
+          },
+          "durationMs" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "kind" : {
+            "$ref" : "#/components/schemas/ChatMessageKind"
+          },
+          "label" : {
+            "type" : "string"
+          },
+          "location" : {
+            "$ref" : "#/components/schemas/GeoPoint"
+          },
+          "text" : {
+            "type" : "string"
+          },
+          "url" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "buttons", "kind" ]
+      },
+      "ChatMessageKind" : {
+        "type" : "string",
+        "enum" : [ "TEXT", "BUTTONS", "AUDIO", "LOCATION", "LOCATION_REQUEST", "TEMPLATE" ]
+      },
+      "Confidence" : {
+        "type" : "string",
+        "enum" : [ "PERKIRAAN", "DIDUKUNG_LAPORAN" ]
+      },
+      "DayOutcome" : {
+        "type" : "string",
+        "enum" : [ "LEBIH_LAKU", "SAMA", "KURANG_LAKU" ]
+      },
+      "DayOutcomeRequest" : {
+        "type" : "object",
+        "properties" : {
+          "outcome" : {
+            "$ref" : "#/components/schemas/DayOutcome"
+          }
+        },
+        "required" : [ "outcome" ]
+      },
+      "EvalRunView" : {
+        "type" : "object",
+        "properties" : {
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "metrics" : {
+            "type" : "object",
+            "additionalProperties" : {
+              "type" : "number",
+              "format" : "double"
+            }
+          },
+          "modelVersion" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "createdAt", "id", "metrics", "modelVersion" ]
+      },
+      "EventRequest" : {
+        "type" : "object",
+        "properties" : {
+          "center" : {
+            "$ref" : "#/components/schemas/GeoPoint"
+          },
+          "demandMultiplier" : {
+            "type" : "number",
+            "format" : "double",
+            "maximum" : 3,
+            "minimum" : 0
+          },
+          "endsAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "name" : {
+            "type" : "string",
+            "maxLength" : 120,
+            "minLength" : 0
+          },
+          "radiusM" : {
+            "type" : "integer",
+            "format" : "int32",
+            "maximum" : 3000,
+            "minimum" : 50
+          },
+          "startsAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        },
+        "required" : [ "center", "demandMultiplier", "endsAt", "name", "radiusM", "startsAt" ]
+      },
+      "EventView" : {
+        "type" : "object",
+        "properties" : {
+          "center" : {
+            "$ref" : "#/components/schemas/GeoPoint"
+          },
+          "demandMultiplier" : {
+            "type" : "number",
+            "format" : "double"
+          },
+          "endsAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "radiusM" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "startsAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        },
+        "required" : [ "center", "demandMultiplier", "endsAt", "id", "name", "radiusM", "startsAt" ]
+      },
+      "FlagKind" : {
+        "type" : "string",
+        "enum" : [ "DILARANG", "PUNGUTAN" ]
+      },
+      "FlagRequest" : {
+        "type" : "object",
+        "properties" : {
+          "kind" : {
+            "$ref" : "#/components/schemas/FlagKind"
+          },
+          "location" : {
+            "$ref" : "#/components/schemas/GeoPoint"
+          }
+        },
+        "required" : [ "kind", "location" ]
+      },
+      "GeoPoint" : {
+        "type" : "object",
+        "properties" : {
+          "lat" : {
+            "type" : "number",
+            "format" : "double",
+            "maximum" : 90,
+            "minimum" : -90
+          },
+          "lng" : {
+            "type" : "number",
+            "format" : "double",
+            "maximum" : 180,
+            "minimum" : -180
+          }
+        },
+        "required" : [ "lat", "lng" ]
+      },
+      "HeatCell" : {
+        "type" : "object",
+        "properties" : {
+          "cell" : {
+            "type" : "string"
+          },
+          "score" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        },
+        "required" : [ "cell", "score" ]
+      },
+      "HeatMapView" : {
+        "type" : "object",
+        "properties" : {
+          "cells" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/HeatCell"
+            }
+          },
+          "dayType" : {
+            "type" : "string",
+            "enum" : [ "WEEKDAY", "SATURDAY", "SUNDAY", "HOLIDAY", "RAMADAN" ]
+          },
+          "hour" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "modelVersion" : {
+            "type" : "string"
+          },
+          "product" : {
+            "$ref" : "#/components/schemas/ProductType"
+          }
+        },
+        "required" : [ "cells", "dayType", "hour", "modelVersion", "product" ]
+      },
+      "HistoryDay" : {
+        "type" : "object",
+        "properties" : {
+          "date" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "outcome" : {
+            "$ref" : "#/components/schemas/DayOutcome"
+          },
+          "visits" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/HistoryVisit"
+            }
+          }
+        },
+        "required" : [ "date", "visits" ]
+      },
+      "HistoryView" : {
+        "type" : "object",
+        "properties" : {
+          "days" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/HistoryDay"
+            }
+          }
+        },
+        "required" : [ "days" ]
+      },
+      "HistoryVisit" : {
+        "type" : "object",
+        "properties" : {
+          "end" : {
+            "type" : "string"
+          },
+          "label" : {
+            "type" : "string"
+          },
+          "planStopId" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "reason" : {
+            "$ref" : "#/components/schemas/ReportReason"
+          },
+          "result" : {
+            "$ref" : "#/components/schemas/ReportValue"
+          },
+          "start" : {
+            "type" : "string"
+          },
+          "status" : {
+            "$ref" : "#/components/schemas/VisitStatus"
+          }
+        },
+        "required" : [ "label", "status" ]
+      },
+      "ImportProblem" : {
+        "type" : "object",
+        "properties" : {
+          "index" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "message" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "index", "message" ]
+      },
+      "ImportResult" : {
+        "type" : "object",
+        "properties" : {
+          "imported" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "problems" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/ImportProblem"
+            }
+          }
+        },
+        "required" : [ "imported", "problems" ]
+      },
+      "JobStatusView" : {
+        "type" : "object",
+        "properties" : {
+          "lastRunAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "name", "status" ]
+      },
+      "LinkConsumeRequest" : {
+        "type" : "object",
+        "properties" : {
+          "token" : {
+            "type" : "string",
+            "minLength" : 1,
+            "pattern" : "^[A-Za-z0-9_-]{43}$"
+          }
+        },
+        "required" : [ "token" ]
+      },
+      "LoginLinkView" : {
+        "type" : "object",
+        "properties" : {
+          "expiresAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "qrSvg" : {
+            "type" : "string"
+          },
+          "sentToWhatsapp" : {
+            "type" : "boolean"
+          },
+          "url" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "expiresAt", "qrSvg", "sentToWhatsapp", "url" ]
+      },
+      "LoginRequest" : {
+        "type" : "object",
+        "properties" : {
+          "email" : {
+            "type" : "string",
+            "format" : "email",
+            "maxLength" : 254,
+            "minLength" : 0
+          },
+          "password" : {
+            "type" : "string",
+            "maxLength" : 128,
+            "minLength" : 0
+          }
+        },
+        "required" : [ "email", "password" ]
+      },
+      "MapMeta" : {
+        "type" : "object",
+        "properties" : {
+          "attributions" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "bounds" : {
+            "$ref" : "#/components/schemas/BoundingBox"
+          },
+          "dayTypes" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string",
+              "enum" : [ "WEEKDAY", "SATURDAY", "SUNDAY", "HOLIDAY", "RAMADAN" ]
+            }
+          },
+          "modelVersion" : {
+            "type" : "string"
+          },
+          "products" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/ProductType"
+            }
+          },
+          "tileStyleUrl" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "attributions", "bounds", "dayTypes", "modelVersion", "products", "tileStyleUrl" ]
+      },
+      "MessageDirection" : {
+        "type" : "string",
+        "enum" : [ "IN", "OUT" ]
+      },
+      "MissedStop" : {
+        "type" : "object",
+        "properties" : {
+          "countedReports" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "label" : {
+            "type" : "string"
+          },
+          "score" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "sepiShare" : {
+            "type" : "number",
+            "format" : "double"
+          },
+          "stopPointId" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "topReason" : {
+            "$ref" : "#/components/schemas/ReportReason"
+          }
+        },
+        "required" : [ "countedReports", "label", "score", "sepiShare", "stopPointId" ]
+      },
+      "ModerationItem" : {
+        "type" : "object",
+        "properties" : {
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "kind" : {
+            "$ref" : "#/components/schemas/ModerationKind"
+          },
+          "location" : {
+            "$ref" : "#/components/schemas/GeoPoint"
+          },
+          "summary" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "createdAt", "id", "kind", "summary" ]
+      },
+      "ModerationKind" : {
+        "type" : "string",
+        "enum" : [ "ZONE_REPORT", "FLAGGED_REPORT" ]
+      },
+      "PageViewAdminUserView" : {
+        "type" : "object",
+        "properties" : {
+          "items" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/AdminUserView"
+            }
+          },
+          "total" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        },
+        "required" : [ "items", "total" ]
+      },
+      "PageViewAdminZoneView" : {
+        "type" : "object",
+        "properties" : {
+          "items" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/AdminZoneView"
+            }
+          },
+          "total" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        },
+        "required" : [ "items", "total" ]
+      },
+      "PageViewAnalysisActionView" : {
+        "type" : "object",
+        "properties" : {
+          "items" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/AnalysisActionView"
+            }
+          },
+          "total" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        },
+        "required" : [ "items", "total" ]
+      },
+      "PageViewAnalysisReportView" : {
+        "type" : "object",
+        "properties" : {
+          "items" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/AnalysisReportView"
+            }
+          },
+          "total" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        },
+        "required" : [ "items", "total" ]
+      },
+      "PageViewEventView" : {
+        "type" : "object",
+        "properties" : {
+          "items" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/EventView"
+            }
+          },
+          "total" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        },
+        "required" : [ "items", "total" ]
+      },
+      "PageViewModerationItem" : {
+        "type" : "object",
+        "properties" : {
+          "items" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/ModerationItem"
+            }
+          },
+          "total" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        },
+        "required" : [ "items", "total" ]
+      },
+      "PageViewPartnerView" : {
+        "type" : "object",
+        "properties" : {
+          "items" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/PartnerView"
+            }
+          },
+          "total" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        },
+        "required" : [ "items", "total" ]
+      },
+      "PageViewStopPointView" : {
+        "type" : "object",
+        "properties" : {
+          "items" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/StopPointView"
+            }
+          },
+          "total" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        },
+        "required" : [ "items", "total" ]
+      },
+      "PageViewVendorSummary" : {
+        "type" : "object",
+        "properties" : {
+          "items" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/VendorSummary"
+            }
+          },
+          "total" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        },
+        "required" : [ "items", "total" ]
+      },
+      "PartnerRequest" : {
+        "type" : "object",
+        "properties" : {
+          "active" : {
+            "type" : "boolean"
+          },
+          "capacity" : {
+            "type" : "integer",
+            "format" : "int32",
+            "maximum" : 100,
+            "minimum" : 1
+          },
+          "contact" : {
+            "type" : "string",
+            "maxLength" : 80,
+            "minLength" : 0
+          },
+          "feePerDay" : {
+            "type" : "integer",
+            "format" : "int32",
+            "maximum" : 1000000,
+            "minimum" : 0
+          },
+          "label" : {
+            "type" : "string",
+            "maxLength" : 120,
+            "minLength" : 0
+          },
+          "location" : {
+            "$ref" : "#/components/schemas/GeoPoint"
+          },
+          "note" : {
+            "type" : "string",
+            "maxLength" : 280,
+            "minLength" : 0
+          },
+          "openFrom" : {
+            "type" : "string",
+            "pattern" : "^([01]\\d|2[0-3]):[0-5]\\d$"
+          },
+          "openTo" : {
+            "type" : "string",
+            "pattern" : "^([01]\\d|2[0-3]):[0-5]\\d$"
+          },
+          "ownerName" : {
+            "type" : "string",
+            "maxLength" : 80,
+            "minLength" : 0
+          },
+          "sheltered" : {
+            "type" : "boolean"
+          }
+        },
+        "required" : [ "active", "label", "location", "ownerName", "sheltered" ]
+      },
+      "PartnerView" : {
+        "type" : "object",
+        "properties" : {
+          "active" : {
+            "type" : "boolean"
+          },
+          "contact" : {
+            "type" : "string"
+          },
+          "feePerDay" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "label" : {
+            "type" : "string"
+          },
+          "location" : {
+            "$ref" : "#/components/schemas/GeoPoint"
+          },
+          "note" : {
+            "type" : "string"
+          },
+          "openFrom" : {
+            "type" : "string"
+          },
+          "openTo" : {
+            "type" : "string"
+          },
+          "ownerName" : {
+            "type" : "string"
+          },
+          "stopPointId" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        },
+        "required" : [ "active", "label", "location", "ownerName", "stopPointId" ]
+      },
+      "PasskeyLabelRequest" : {
+        "type" : "object",
+        "properties" : {
+          "label" : {
+            "type" : "string",
+            "maxLength" : 40,
+            "minLength" : 0
+          }
+        },
+        "required" : [ "label" ]
+      },
+      "PasskeyView" : {
+        "type" : "object",
+        "properties" : {
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "id" : {
+            "type" : "string"
+          },
+          "label" : {
+            "type" : "string"
+          },
+          "lastUsedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        },
+        "required" : [ "createdAt", "id", "label" ]
+      },
+      "PlanStatus" : {
+        "type" : "string",
+        "enum" : [ "ACTIVE", "SUPERSEDED", "DAY_OFF", "SOLD_OUT", "CANCELLED" ]
+      },
+      "PlanStopView" : {
+        "type" : "object",
+        "properties" : {
+          "confidence" : {
+            "$ref" : "#/components/schemas/Confidence"
+          },
+          "end" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "isTrial" : {
+            "type" : "boolean"
+          },
+          "label" : {
+            "type" : "string"
+          },
+          "lat" : {
+            "type" : "number",
+            "format" : "double"
+          },
+          "lng" : {
+            "type" : "number",
+            "format" : "double"
+          },
+          "mapsUrl" : {
+            "type" : "string"
+          },
+          "reasons" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "reportId" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "reported" : {
+            "$ref" : "#/components/schemas/ReportValue"
+          },
+          "route" : {
+            "$ref" : "#/components/schemas/StopRoute"
+          },
+          "seq" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "start" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "confidence", "end", "id", "isTrial", "label", "lat", "lng", "mapsUrl", "reasons", "route", "seq", "start" ]
+      },
+      "PlanView" : {
+        "type" : "object",
+        "properties" : {
+          "audioAvailable" : {
+            "type" : "boolean"
+          },
+          "backupFirstStop" : {
+            "$ref" : "#/components/schemas/BackupStopView"
+          },
+          "changeReason" : {
+            "type" : "string"
+          },
+          "date" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "planId" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "status" : {
+            "$ref" : "#/components/schemas/PlanStatus"
+          },
+          "stops" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/PlanStopView"
+            }
+          },
+          "version" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        },
+        "required" : [ "audioAvailable", "date", "planId", "status", "stops", "version" ]
+      },
+      "ProductType" : {
+        "type" : "string",
+        "enum" : [ "KOPI", "MINUMAN", "JAJANAN", "MAKANAN_BERAT", "BUAH", "LAINNYA" ]
+      },
+      "ReasonCount" : {
+        "type" : "object",
+        "properties" : {
+          "count" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "reason" : {
+            "$ref" : "#/components/schemas/ReportReason"
+          }
+        },
+        "required" : [ "count", "reason" ]
+      },
+      "RegisterRequest" : {
+        "type" : "object",
+        "properties" : {
+          "displayName" : {
+            "type" : "string",
+            "maxLength" : 80,
+            "minLength" : 0
+          },
+          "email" : {
+            "type" : "string",
+            "format" : "email",
+            "maxLength" : 254,
+            "minLength" : 0
+          },
+          "password" : {
+            "type" : "string",
+            "maxLength" : 128,
+            "minLength" : 10
+          }
+        },
+        "required" : [ "displayName", "email", "password" ]
+      },
+      "ReplanRequest" : {
+        "type" : "object",
+        "properties" : {
+          "area" : {
+            "type" : "string",
+            "maxLength" : 80,
+            "minLength" : 0
+          },
+          "scope" : {
+            "$ref" : "#/components/schemas/ReplanScope"
+          },
+          "vendorId" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        },
+        "required" : [ "scope" ]
+      },
+      "ReplanResult" : {
+        "type" : "object",
+        "properties" : {
+          "queued" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        },
+        "required" : [ "queued" ]
+      },
+      "ReplanScope" : {
+        "type" : "string",
+        "enum" : [ "VENDOR", "AREA", "ALL" ]
+      },
+      "ReportReason" : {
+        "type" : "string",
+        "enum" : [ "SEPI_ORANG", "BANYAK_SAINGAN", "HUJAN", "DILARANG_ATAU_PUNGUTAN", "TIDAK_SAMPAI", "LAINNYA" ]
+      },
+      "ReportReasonRequest" : {
+        "type" : "object",
+        "properties" : {
+          "note" : {
+            "type" : "string",
+            "maxLength" : 280,
+            "minLength" : 0
+          },
+          "reason" : {
+            "$ref" : "#/components/schemas/ReportReason"
+          }
+        },
+        "required" : [ "reason" ]
+      },
+      "ReportRequest" : {
+        "type" : "object",
+        "properties" : {
+          "planStopId" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "value" : {
+            "$ref" : "#/components/schemas/ReportValue"
+          }
+        },
+        "required" : [ "planStopId", "value" ]
+      },
+      "ReportValue" : {
+        "type" : "string",
+        "enum" : [ "RAMAI", "BIASA", "SEPI" ]
+      },
+      "ReportView" : {
+        "type" : "object",
+        "properties" : {
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "planStopId" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "reason" : {
+            "$ref" : "#/components/schemas/ReportReason"
+          },
+          "value" : {
+            "$ref" : "#/components/schemas/ReportValue"
+          }
+        },
+        "required" : [ "createdAt", "id", "planStopId", "value" ]
+      },
+      "Role" : {
+        "type" : "string",
+        "enum" : [ "VENDOR", "COMPANION", "ADMIN", "SUPERADMIN" ]
+      },
+      "ScoreComponent" : {
+        "type" : "object",
+        "properties" : {
+          "name" : {
+            "type" : "string"
+          },
+          "value" : {
+            "type" : "number",
+            "format" : "double"
+          }
+        },
+        "required" : [ "name", "value" ]
+      },
+      "SessionUser" : {
+        "type" : "object",
+        "properties" : {
+          "displayName" : {
+            "type" : "string"
+          },
+          "hasPasskey" : {
+            "type" : "boolean"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "passkeyRequired" : {
+            "type" : "boolean"
+          },
+          "role" : {
+            "$ref" : "#/components/schemas/Role"
+          },
+          "vendorId" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        },
+        "required" : [ "displayName", "hasPasskey", "id", "passkeyRequired", "role" ]
+      },
+      "SimClockRequest" : {
+        "type" : "object",
+        "properties" : {
+          "target" : {
+            "$ref" : "#/components/schemas/SimClockTarget"
+          }
+        },
+        "required" : [ "target" ]
+      },
+      "SimClockTarget" : {
+        "type" : "string",
+        "enum" : [ "MORNING", "NEXT_MOVE", "STOP_END" ]
+      },
+      "SimInputRequest" : {
+        "type" : "object",
+        "properties" : {
+          "location" : {
+            "$ref" : "#/components/schemas/GeoPoint"
+          },
+          "payload" : {
+            "type" : "string",
+            "maxLength" : 500,
+            "minLength" : 0
+          },
+          "type" : {
+            "$ref" : "#/components/schemas/SimInputType"
+          }
+        },
+        "required" : [ "type" ]
+      },
+      "SimInputType" : {
+        "type" : "string",
+        "enum" : [ "BUTTON", "TEXT", "LOCATION", "VOICE_SAMPLE" ]
+      },
+      "SimPersona" : {
+        "type" : "string",
+        "enum" : [ "PAK_DARTO", "BU_NARTI", "MAS_RIAN" ]
+      },
+      "SimSessionRequest" : {
+        "type" : "object",
+        "properties" : {
+          "persona" : {
+            "$ref" : "#/components/schemas/SimPersona"
+          }
+        },
+        "required" : [ "persona" ]
+      },
+      "SimSessionView" : {
+        "type" : "object",
+        "properties" : {
+          "expiresAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "messages" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/ChatMessage"
+            }
+          },
+          "persona" : {
+            "$ref" : "#/components/schemas/SimPersona"
+          },
+          "simClock" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "token" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "expiresAt", "id", "messages", "persona", "simClock", "token" ]
+      },
+      "SimTranscript" : {
+        "type" : "object",
+        "properties" : {
+          "dayFinished" : {
+            "type" : "boolean"
+          },
+          "entries" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/TranscriptEntry"
+            }
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "persona" : {
+            "$ref" : "#/components/schemas/SimPersona"
+          },
+          "simClock" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        },
+        "required" : [ "dayFinished", "entries", "id", "persona", "simClock" ]
+      },
+      "SimTurn" : {
+        "type" : "object",
+        "properties" : {
+          "dayFinished" : {
+            "type" : "boolean"
+          },
+          "messages" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/ChatMessage"
+            }
+          },
+          "simClock" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        },
+        "required" : [ "dayFinished", "messages", "simClock" ]
+      },
+      "StopPointKind" : {
+        "type" : "string",
+        "enum" : [ "JALAN_LINGKUNGAN", "LOKBIN", "LOKSEM", "TITIK_MITRA" ]
+      },
+      "StopPointRequest" : {
+        "type" : "object",
+        "properties" : {
+          "active" : {
+            "type" : "boolean"
+          },
+          "capacity" : {
+            "type" : "integer",
+            "format" : "int32",
+            "maximum" : 100,
+            "minimum" : 1
+          },
+          "kind" : {
+            "$ref" : "#/components/schemas/StopPointKind"
+          },
+          "label" : {
+            "type" : "string",
+            "maxLength" : 120,
+            "minLength" : 0
+          },
+          "location" : {
+            "$ref" : "#/components/schemas/GeoPoint"
+          },
+          "sheltered" : {
+            "type" : "boolean"
+          }
+        },
+        "required" : [ "active", "kind", "label", "location", "sheltered" ]
+      },
+      "StopPointSource" : {
+        "type" : "string",
+        "enum" : [ "OSM", "ADMIN" ]
+      },
+      "StopPointView" : {
+        "type" : "object",
+        "properties" : {
+          "active" : {
+            "type" : "boolean"
+          },
+          "capacity" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "kind" : {
+            "$ref" : "#/components/schemas/StopPointKind"
+          },
+          "label" : {
+            "type" : "string"
+          },
+          "location" : {
+            "$ref" : "#/components/schemas/GeoPoint"
+          },
+          "sheltered" : {
+            "type" : "boolean"
+          },
+          "source" : {
+            "$ref" : "#/components/schemas/StopPointSource"
+          }
+        },
+        "required" : [ "active", "id", "kind", "label", "location", "sheltered", "source" ]
+      },
+      "StopRoute" : {
+        "type" : "string",
+        "enum" : [ "MAIN", "BACKUP" ]
+      },
+      "TranscriptEntry" : {
+        "type" : "object",
+        "properties" : {
+          "at" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "direction" : {
+            "$ref" : "#/components/schemas/MessageDirection"
+          },
+          "message" : {
+            "$ref" : "#/components/schemas/ChatMessage"
+          }
+        },
+        "required" : [ "at", "direction", "message" ]
+      },
+      "VehicleType" : {
+        "type" : "string",
+        "enum" : [ "GEROBAK", "SEPEDA", "MOTOR" ]
+      },
+      "VendorDetail" : {
+        "type" : "object",
+        "properties" : {
+          "ageGroup" : {
+            "$ref" : "#/components/schemas/AgeGroup"
+          },
+          "hasPasskey" : {
+            "type" : "boolean"
+          },
+          "home" : {
+            "$ref" : "#/components/schemas/GeoPoint"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "nickname" : {
+            "type" : "string"
+          },
+          "product" : {
+            "$ref" : "#/components/schemas/ProductType"
+          },
+          "remindersEnabled" : {
+            "type" : "boolean"
+          },
+          "sendToCompanion" : {
+            "type" : "boolean"
+          },
+          "status" : {
+            "$ref" : "#/components/schemas/VendorStatus"
+          },
+          "trialOptIn" : {
+            "type" : "boolean"
+          },
+          "vehicle" : {
+            "$ref" : "#/components/schemas/VehicleType"
+          },
+          "waPhone" : {
+            "type" : "string"
+          },
+          "workDays" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string",
+              "enum" : [ "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY", "SUNDAY" ]
+            }
+          },
+          "workEnd" : {
+            "type" : "string"
+          },
+          "workStart" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "ageGroup", "hasPasskey", "home", "id", "nickname", "product", "remindersEnabled", "sendToCompanion", "status", "trialOptIn", "vehicle", "workDays", "workEnd", "workStart" ]
+      },
+      "VendorRegistrationRequest" : {
+        "type" : "object",
+        "properties" : {
+          "ageGroup" : {
+            "$ref" : "#/components/schemas/AgeGroup"
+          },
+          "consentDataProcessing" : {
+            "type" : "boolean"
+          },
+          "consentPilotStudy" : {
+            "type" : "boolean"
+          },
+          "consentWhatsapp" : {
+            "type" : "boolean"
+          },
+          "home" : {
+            "$ref" : "#/components/schemas/GeoPoint"
+          },
+          "nickname" : {
+            "type" : "string",
+            "maxLength" : 40,
+            "minLength" : 0
+          },
+          "product" : {
+            "$ref" : "#/components/schemas/ProductType"
+          },
+          "sendToCompanion" : {
+            "type" : "boolean"
+          },
+          "vehicle" : {
+            "$ref" : "#/components/schemas/VehicleType"
+          },
+          "waPhone" : {
+            "type" : "string",
+            "pattern" : "^\\+[1-9]\\d{7,14}$"
+          },
+          "workDays" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string",
+              "enum" : [ "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY", "SUNDAY" ]
+            },
+            "maxItems" : 7,
+            "minItems" : 0
+          },
+          "workEnd" : {
+            "type" : "string",
+            "minLength" : 1,
+            "pattern" : "^([01]\\d|2[0-3]):[0-5]\\d$"
+          },
+          "workStart" : {
+            "type" : "string",
+            "minLength" : 1,
+            "pattern" : "^([01]\\d|2[0-3]):[0-5]\\d$"
+          }
+        },
+        "required" : [ "ageGroup", "consentDataProcessing", "consentPilotStudy", "consentWhatsapp", "home", "nickname", "product", "sendToCompanion", "vehicle", "workDays", "workEnd", "workStart" ]
+      },
+      "VendorSettings" : {
+        "type" : "object",
+        "properties" : {
+          "home" : {
+            "$ref" : "#/components/schemas/GeoPoint"
+          },
+          "product" : {
+            "$ref" : "#/components/schemas/ProductType"
+          },
+          "remindersEnabled" : {
+            "type" : "boolean"
+          },
+          "trialOptIn" : {
+            "type" : "boolean"
+          },
+          "vehicle" : {
+            "$ref" : "#/components/schemas/VehicleType"
+          },
+          "workDays" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string",
+              "enum" : [ "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY", "SUNDAY" ]
+            }
+          },
+          "workEnd" : {
+            "type" : "string"
+          },
+          "workStart" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "home", "product", "remindersEnabled", "trialOptIn", "vehicle", "workDays", "workEnd", "workStart" ]
+      },
+      "VendorSettingsUpdate" : {
+        "type" : "object",
+        "properties" : {
+          "home" : {
+            "$ref" : "#/components/schemas/GeoPoint"
+          },
+          "product" : {
+            "$ref" : "#/components/schemas/ProductType"
+          },
+          "remindersEnabled" : {
+            "type" : "boolean"
+          },
+          "trialOptIn" : {
+            "type" : "boolean"
+          },
+          "vehicle" : {
+            "$ref" : "#/components/schemas/VehicleType"
+          },
+          "workDays" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string",
+              "enum" : [ "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY", "SUNDAY" ]
+            },
+            "maxItems" : 7,
+            "minItems" : 1
+          },
+          "workEnd" : {
+            "type" : "string",
+            "pattern" : "^([01]\\d|2[0-3]):[0-5]\\d$"
+          },
+          "workStart" : {
+            "type" : "string",
+            "pattern" : "^([01]\\d|2[0-3]):[0-5]\\d$"
+          }
+        }
+      },
+      "VendorStatus" : {
+        "type" : "string",
+        "enum" : [ "ACTIVE", "PAUSED", "DELETED" ]
+      },
+      "VendorSummary" : {
+        "type" : "object",
+        "properties" : {
+          "hasPasskey" : {
+            "type" : "boolean"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "nickname" : {
+            "type" : "string"
+          },
+          "product" : {
+            "$ref" : "#/components/schemas/ProductType"
+          },
+          "todayStatus" : {
+            "$ref" : "#/components/schemas/PlanStatus"
+          },
+          "vehicle" : {
+            "$ref" : "#/components/schemas/VehicleType"
+          }
+        },
+        "required" : [ "hasPasskey", "id", "nickname", "product", "vehicle" ]
+      },
+      "VendorUpdateRequest" : {
+        "type" : "object",
+        "properties" : {
+          "ageGroup" : {
+            "$ref" : "#/components/schemas/AgeGroup"
+          },
+          "home" : {
+            "$ref" : "#/components/schemas/GeoPoint"
+          },
+          "nickname" : {
+            "type" : "string",
+            "maxLength" : 40,
+            "minLength" : 1
+          },
+          "product" : {
+            "$ref" : "#/components/schemas/ProductType"
+          },
+          "remindersEnabled" : {
+            "type" : "boolean"
+          },
+          "sendToCompanion" : {
+            "type" : "boolean"
+          },
+          "trialOptIn" : {
+            "type" : "boolean"
+          },
+          "vehicle" : {
+            "$ref" : "#/components/schemas/VehicleType"
+          },
+          "waPhone" : {
+            "type" : "string",
+            "pattern" : "^\\+[1-9]\\d{7,14}$"
+          },
+          "workDays" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string",
+              "enum" : [ "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY", "SUNDAY" ]
+            },
+            "maxItems" : 7,
+            "minItems" : 1
+          },
+          "workEnd" : {
+            "type" : "string",
+            "pattern" : "^([01]\\d|2[0-3]):[0-5]\\d$"
+          },
+          "workStart" : {
+            "type" : "string",
+            "pattern" : "^([01]\\d|2[0-3]):[0-5]\\d$"
+          }
+        }
+      },
+      "VisitRequest" : {
+        "type" : "object",
+        "properties" : {
+          "location" : {
+            "$ref" : "#/components/schemas/GeoPoint"
+          }
+        },
+        "required" : [ "location" ]
+      },
+      "VisitStatus" : {
+        "type" : "string",
+        "enum" : [ "DIDATANGI", "TIDAK_DIDATANGI", "TIDAK_DIKETAHUI", "DI_LUAR_JADWAL" ]
+      },
+      "VisitView" : {
+        "type" : "object",
+        "properties" : {
+          "date" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "status" : {
+            "$ref" : "#/components/schemas/VisitStatus"
+          }
+        },
+        "required" : [ "date", "id", "status" ]
+      },
+      "ZoneRequest" : {
+        "type" : "object",
+        "properties" : {
+          "bufferM" : {
+            "type" : "integer",
+            "format" : "int32",
+            "maximum" : 500,
+            "minimum" : 0
+          },
+          "geometry" : {
+            "type" : "object",
+            "additionalProperties" : { },
+            "minProperties" : 1
+          },
+          "kind" : {
+            "$ref" : "#/components/schemas/ZoneType"
+          },
+          "name" : {
+            "type" : "string",
+            "maxLength" : 120,
+            "minLength" : 0
+          },
+          "note" : {
+            "type" : "string",
+            "maxLength" : 280,
+            "minLength" : 0
+          },
+          "validFrom" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "validTo" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        },
+        "required" : [ "bufferM", "geometry", "kind", "name" ]
+      },
+      "ZoneSource" : {
+        "type" : "string",
+        "enum" : [ "OSM", "ADMIN", "REPORT" ]
+      },
+      "ZoneStatus" : {
+        "type" : "string",
+        "enum" : [ "ACTIVE", "PENDING", "REJECTED" ]
+      },
+      "ZoneType" : {
+        "type" : "string",
+        "enum" : [ "LARANGAN", "KORIDOR_PENERTIBAN", "LAPORAN_BERTUAN" ]
+      },
+      "ZoneUpdateRequest" : {
+        "type" : "object",
+        "properties" : {
+          "bufferM" : {
+            "type" : "integer",
+            "format" : "int32",
+            "maximum" : 500,
+            "minimum" : 0
+          },
+          "name" : {
+            "type" : "string",
+            "maxLength" : 120,
+            "minLength" : 1
+          },
+          "note" : {
+            "type" : "string",
+            "maxLength" : 280,
+            "minLength" : 0
+          },
+          "status" : {
+            "$ref" : "#/components/schemas/ZoneStatus"
+          },
+          "validFrom" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "validTo" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "ZoneView" : {
+        "type" : "object",
+        "properties" : {
+          "geometry" : {
+            "type" : "object",
+            "additionalProperties" : { }
+          },
+          "id" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "kind" : {
+            "$ref" : "#/components/schemas/ZoneType"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "validFrom" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "validTo" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        },
+        "required" : [ "geometry", "id", "kind", "name", "validFrom" ]
+      }
+    }
+  }
+}

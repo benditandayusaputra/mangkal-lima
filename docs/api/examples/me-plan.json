@@ -1,0 +1,32 @@
+{
+  "method": "GET",
+  "path": "/api/v1/me/plan",
+  "status": 200,
+  "body": {
+    "planId": "01936b2e-8c1f-7a3e-9d10-3f2b5c7a9e01",
+    "date": "2026-11-25",
+    "version": 2,
+    "status": "ACTIVE",
+    "changeReason": "hujan diperkirakan di titik kedua",
+    "audioAvailable": true,
+    "stops": [
+      {
+        "id": "01936b2e-8c1f-7a3e-9d10-3f2b5c7a9e02",
+        "seq": 1,
+        "route": "MAIN",
+        "label": "depan SD Tebet Barat 01",
+        "lat": -6.2321,
+        "lng": 106.8497,
+        "start": "06:00",
+        "end": "08:00",
+        "reasons": ["dekat sekolah saat jam masuk", "hanya 1 pedagang kopi lain di sekitar"],
+        "confidence": "PERKIRAAN",
+        "isTrial": false,
+        "reported": null,
+        "reportId": null,
+        "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=-6.2321,106.8497"
+      }
+    ],
+    "backupFirstStop": { "label": "ujung Gang Mawar dekat masjid", "lat": -6.2335, "lng": 106.8511 }
+  }
+}

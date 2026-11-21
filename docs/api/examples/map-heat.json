@@ -1,0 +1,15 @@
+{
+  "method": "GET",
+  "path": "/api/v1/map/heat",
+  "status": 200,
+  "body": {
+    "modelVersion": "2026-11-22.1",
+    "product": "KOPI",
+    "dayType": "WEEKDAY",
+    "hour": 12,
+    "cells": [
+      { "cell": "89618925a4bffff", "score": 82 },
+      { "cell": "89618925a43ffff", "score": 41 }
+    ]
+  }
+}

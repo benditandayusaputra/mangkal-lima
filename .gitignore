@@ -13,3 +13,4 @@ node_modules/
 apps/app/build/
 data/raw/
 *.osm.pbf
+.jqwik-database

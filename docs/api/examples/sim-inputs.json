@@ -1,0 +1,38 @@
+{
+  "method": "POST",
+  "path": "/api/v1/sim/sessions/{id}/inputs",
+  "status": 200,
+  "body": {
+    "simClock": "2026-11-25T05:00:00+07:00",
+    "dayFinished": false,
+    "messages": [
+      {
+        "kind": "AUDIO",
+        "text": null,
+        "buttons": [],
+        "url": "/media/audio/01936b2e-8c1f-7a3e-9d10-3f2b5c7a9e09.ogg?exp=1795992000&sig=contoh",
+        "durationMs": 21000,
+        "location": null,
+        "label": null
+      },
+      {
+        "kind": "TEXT",
+        "text": "Kalau mau dengar lagi, tekan Dengarkan.",
+        "buttons": [],
+        "url": null,
+        "durationMs": null,
+        "location": null,
+        "label": null
+      },
+      {
+        "kind": "BUTTONS",
+        "text": "",
+        "buttons": [{ "id": "LISTEN", "title": "Dengarkan" }],
+        "url": null,
+        "durationMs": null,
+        "location": null,
+        "label": null
+      }
+    ]
+  }
+}
