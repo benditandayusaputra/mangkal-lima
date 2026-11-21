@@ -1,0 +1,28 @@
+{
+  "method": "GET",
+  "path": "/api/v1/map/cells/{cell}",
+  "status": 200,
+  "body": {
+    "cell": "898c1078143ffff",
+    "score": 97,
+    "confidence": "DIDUKUNG_LAPORAN",
+    "reasons": [
+      "dekat sekolah saat jam pulang",
+      "hanya 2 pedagang kopi lain di sekitar"
+    ],
+    "components": [
+      {
+        "name": "Sekolah saat jam masuk",
+        "value": 34
+      },
+      {
+        "name": "Kantor dan permukiman",
+        "value": 18
+      },
+      {
+        "name": "Pesaing sejenis",
+        "value": -9
+      }
+    ]
+  }
+}
