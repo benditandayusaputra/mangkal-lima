@@ -1,0 +1,86 @@
+# Rencana Frontend (SvelteKit)
+
+Jalur frontend memegang `apps/app`. Rujukan utamanya PRD bagian 8 (rute), 9 (konten), 13 (API), dan 19 (aksesibilitas, performa, PWA). Frontend tidak pernah menyentuh basis data. Semua data lewat klien API yang dihasilkan dari kontrak. Jadwal bersama dan aturan integrasi ada di `docs/plan.md`.
+
+**Definisi selesai untuk setiap tugas frontend**
+
+- `npm run check` (svelte-check tanpa peringatan), `npm run lint`, dan `npm run test` hijau
+- Setiap rute baru punya minimal satu uji Playwright dengan axe dan nol pelanggaran serius atau kritis; uji edge case diberi tag `@ec-<id>`
+- Semua state ditangani: memuat, kosong, galat, dan luring
+- Teks diambil dari `src/lib/i18n/id.json`, mengikuti PRD bagian 9, dan tidak memakai em dash
+- Tidak ada `any`, non-null assertion, komentar di kode, atau `{@html}` dengan data dari API
+
+## F0. Fondasi (Sabtu 21 November malam)
+
+- **F0.1 Proyek.** `npx sv create apps/app` (nama paket `mangkal-lima-app`) dengan SvelteKit 2, Svelte 5, dan TypeScript strict. `adapter-static` dengan fallback `index.html`. Halaman `/`, `/tentang-data`, dan `/privasi` di-prerender, sisanya SPA. Grup rute `(public)`, `(vendor)`, `(companion)`, `(admin)` sesuai PRD bagian 8. Fitur di `src/lib/features/` (peta, coba, pedagang, pendamping, admin) sesuai PRD bagian 11.
+- **F0.2 Token desain.** Tailwind dengan token warna (kontras 7:1 untuk mode lansia), skala tipografi (dasar 20 px di `/p`), jarak, dan radius di `src/lib/styles/tokens.css`. Memakai font sistem, tanpa unduh font (PRD bagian 19).
+- **F0.3 PWA.** `@vite-pwa/sveltekit` dengan manifest, ikon, halaman luring, dan strategi cache PRD bagian 19.
+- **F0.4 Klien API.** `npm run gen:api` menjalankan openapi-typescript dari `../../docs/api/openapi.json` ke `src/lib/api/schema.d.ts`. `src/lib/api/client.ts` memakai `openapi-fetch` dengan middleware CSRF (cookie `XSRF-TOKEN` ke header `X-XSRF-TOKEN`) dan pengubah problem+json menjadi `ApiError` berisi `code`. `src/lib/api/errors.ts` memetakan semua kode galat PRD bagian 13 ke kunci pesan di `src/lib/i18n/id.json`.
+- **F0.5 Mock.** MSW memakai `docs/api/examples/*.json`, aktif bila `VITE_API_MOCK=1`. Proxy Vite untuk `/api`, `/media`, dan `/webhooks` ke `localhost:8080`.
+- **F0.6 Alat mutu.** ESLint flat config (typescript-eslint strict dan eslint-plugin-svelte, melarang `any` dan non-null assertion, aturan ukuran dan kompleksitas PRD bagian 11), Prettier dengan plugin Svelte, svelte-check, Vitest, Playwright dengan `@axe-core/playwright`, dan job `app` di CI.
+- **F0.7 Kerangka tata letak.** Satu layout per grup rute, skip link, fokus pindah ke judul halaman setiap navigasi, dan wilayah `aria-live` untuk status.
+
+**Selesai bila:** aplikasi jalan dengan mock, `gen:api` berhasil terhadap kontrak v0, dan semua perintah mutu hijau.
+
+## F1. Landing dan peta publik (Minggu 22 November)
+
+- **F1.1 Landing `/`.** Masalah pedagang keliling, cara kerja dalam tiga langkah, SDG 8.3, dan tombol ke `/coba` serta `/peta`. Tanpa MapLibre dan tanpa JS berat supaya LCP aman.
+- **F1.2 Peta `/peta`.** MapLibre dan h3-js dimuat dengan dynamic import hanya di rute ini. Heat layer dibangun dari ID sel hex dengan `cellToBoundary`, kontrol jenis dagangan, jam, dan jenis hari, legenda, serta panel detail sel yang memakai endpoint penjelasan.
+- **F1.3 Alternatif teks peta.** Tabel 10 sel teratas untuk pembaca layar, dan semua kontrol bisa dipakai dengan keyboard.
+- **F1.4 Atribusi.** Atribusi OSM dan sumber tile dari `TILE_STYLE_URL` tampil di peta.
+
+**Selesai bila:** `/peta` memakai API asli (G1), bundle landing tidak memuat MapLibre, dan Lighthouse landing memenuhi anggaran PRD bagian 19.
+
+## F2. Mode lansia `/p` (Senin 23 November malam)
+
+- **F2.1 `/p` jadwal hari ini.** Kartu besar per titik (jam, nama tempat, jarak, alasan singkat), teks 20 px, tombol 56 px, kontras 7:1, dan maksimal 3 tombol per layar: Dengarkan, Libur, Habis.
+- **F2.2 Laporan per titik.** Tombol Ramai, Biasa, dan Sepi muncul setelah jam titik itu lewat, lalu terkunci setelah terkirim.
+- **F2.3 `/p/jadwal` dan `/p/atur`.** Seluruh jadwal hari ini termasuk rute cadangan, serta pengaturan jam kerja, jenis dagangan, kendaraan, dan lokasi rumah lewat tombol "pakai lokasi sekarang", tanpa peta interaktif karena pin cukup dibuka di aplikasi peta bawaan HP (PRD bagian 19).
+- **F2.4 Luring.** Jadwal terakhir disimpan untuk dibaca saat luring. Antrean laporan di IndexedDB dikirim ulang saat event `online`, idempoten per `planStopId` (EC-25).
+- **F2.5 Semua state.** Belum ada jadwal (sebelum 04.30), jadwal dibatalkan karena `NO_FEASIBLE_PLAN`, Libur, Habis, galat jaringan, dan sesi habis.
+
+**Selesai bila:** semua bagian jalan dengan mock, lalu pindah ke API asli setelah `contract-v1` tanpa mengubah komponen; axe nol pelanggaran serius; bisa dipakai penuh dengan keyboard dan pembaca layar.
+
+## F3. Simulator `/coba` (Selasa 24 November malam)
+
+- **F3.1 Tampilan percakapan.** Gelembung pesan dengan gaya netral milik Mangkal, tanpa logo, warna, atau elemen merek WhatsApp. Template dengan header lokasi tampil sebagai kartu peta kecil, tombol balasan maksimal 3, dan pemutar audio untuk Dengarkan.
+- **F3.2 Kendali simulasi.** Pilih persona (Pak Darto, Bu Narti, Mas Rian), tombol majukan jam ke kejadian berikutnya, dan tombol mulai ulang. Label "Simulasi" selalu terlihat.
+- **F3.3 Panel peta.** Rute utama dan cadangan beserta titiknya, memakai komponen peta F1 yang dimuat lazy, plus penjelasan "mengapa titik ini".
+- **F3.4 Batas dan akhir hari.** Pesan ramah untuk `RATE_LIMITED` (EC-23) dan ringkasan hari ketika jam simulasi melewati semua titik (EC-24).
+
+**Selesai bila:** satu hari simulasi penuh berjalan terhadap backend asli (G3) dan uji `@smoke` untuk `/coba` lulus.
+
+## F4. Masuk, daftar, pendamping (Rabu 25 November malam)
+
+- **F4.1 `/masuk` dan `/daftar`.** Pedagang meminta tautan masuk lewat WhatsApp. Pendamping dan admin masuk dengan email dan kata sandi. Pesan galat tidak membocorkan apakah sebuah akun ada.
+- **F4.2 `/m/[token]`.** Menukar token menjadi sesi lalu mengarahkan ke `/p`. Halaman `LINK_EXPIRED` menawarkan tautan baru (EC-18).
+- **F4.3 Penjaga rute.** `+layout.ts` per grup memanggil endpoint profil sesi, lalu mengarahkan sesuai peran.
+- **F4.4 Pendamping.** `/pendamping` (daftar pedagang dampingan), `/pendamping/baru` (pendaftaran berbantuan dengan persetujuan eksplisit dan teks UU PDP), `/pendamping/[id]` (jadwal, laporan, kirim ulang tautan masuk).
+
+**Selesai bila:** tautan masuk dari WhatsApp membuka `/p` (G4) dan pendamping bisa mendaftarkan pedagang pilot dari ponsel.
+
+## F5. Admin, tentang data, privasi (Kamis 26 November malam)
+
+- **F5.1 `/admin/zona`.** Editor poligon di MapLibre memakai terra-draw, ditambah unggah GeoJSON. Bila waktu habis, cut line PRD bagian 4 mengganti editor dengan unggahan saja. Galat validasi ditampilkan per fitur GeoJSON (EC-26).
+- **F5.2 `/admin/titik`, `/admin/acara`, `/admin/laporan`.** Tabel dengan paginasi server, formulir tambah dan ubah, dan moderasi laporan `LAPORAN_BERTUAN` berstatus `PENDING`.
+- **F5.3 `/admin` dan `/admin/evaluasi`.** Ringkasan (pedagang aktif, laporan hari ini, status job) dan riwayat evaluasi M1 dan M2 dalam bentuk tabel serta grafik sederhana.
+- **F5.4 `/tentang-data` dan `/privasi`.** Sumber data dan atribusinya, metode skor dalam bahasa awam, batasan, serta kebijakan privasi sesuai UU PDP. Keduanya di-prerender.
+
+**Selesai bila:** admin menambah zona larangan dan titik di dalamnya hilang dari jadwal berikutnya (smoke test nomor 5).
+
+## F6. Aksesibilitas, performa, uji lansia (Jumat 27 November malam)
+
+Fitur dibekukan sejak awal malam. Mulai saat ini yang boleh masuk hanya perbaikan.
+
+- **F6.1 Aksesibilitas.** Playwright dengan axe di semua rute, cek manual dengan keyboard dan VoiceOver atau TalkBack di `/p`, `/coba`, dan `/masuk`, serta `prefers-reduced-motion` dihormati.
+- **F6.2 Performa.** Lighthouse CI dengan ambang PRD bagian 3 (performa 85, aksesibilitas 95). Cek ukuran bundle: JS `/p` maksimal 80 KB gzip, MapLibre hanya di rute peta. LCP di bawah 2,5 detik pada Slow 4G.
+- **F6.3 Uji kegunaan lansia.** Hasil pilot Rabu sampai Jumat dirangkum. Tiga masalah teratas dari pedagang 60 tahun ke atas diperbaiki malam ini.
+- **F6.4 Konten.** Cocokkan semua teks dengan PRD bagian 9, pastikan tidak ada em dash, dan semua pesan galat bisa dipahami tanpa istilah teknis.
+
+**Selesai bila:** semua uji hijau, angka Lighthouse dan anggaran bundle terpenuhi, dan hasil uji lansia tercatat untuk proposal.
+
+## F7. Submit (Sabtu 28 November pagi)
+
+- Pastikan build final ikut di dalam JAR lewat `./gradlew :api:bundleApp` dan smoke test produksi hijau.
+- Ambil tangkapan layar untuk proposal dan rekam alur `/coba`, `/p`, dan `/peta` untuk video.
+- Buka URL produksi dari ponsel lain yang belum pernah memakai aplikasi untuk memastikan PWA dan halaman publik bisa diakses.
