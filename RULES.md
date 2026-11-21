@@ -15,6 +15,7 @@ Nama teknis aplikasi adalah `mangkal-lima`: nama repo, `rootProject.name` di Gra
 | `apps/app/PLAN.md` | Checklist milestone frontend F0 sampai F7, dicentang saat tugas selesai |
 | `docs/api/openapi.json`, `docs/api/examples/`, `docs/api/CHANGELOG.md` | Kontrak API, contoh respons, catatan perubahan kontrak |
 | `docs/eval/` | Laporan evaluasi model |
+| `referensi_desain/index.html` | Acuan tampilan 17 layar (pedagang, publik, pendamping, admin). Buka di browser. Hanya acuan visual: implementasi tetap Svelte dengan token sendiri |
 | `apps/api/RULES.md`, `apps/app/RULES.md` | Aturan khusus tiap jalur |
 
 Folder yang tidak tercantum di struktur repo PRD bagian 11 bukan bagian proyek dan diabaikan.

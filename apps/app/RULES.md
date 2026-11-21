@@ -12,6 +12,12 @@ Stack: SvelteKit 2, Svelte 5 (runes), TypeScript strict, Tailwind, `adapter-stat
 - `src/lib/i18n/id.json`: semua teks UI. Tidak ada teks yang di-hardcode di komponen.
 - `src/lib/styles/tokens.css`: token warna, tipografi, jarak, radius. Tidak ada warna hex di luar token.
 
+## Acuan desain
+
+- Acuan tampilan ada di `referensi_desain/index.html` (17 layar). Ikuti tata letak, hierarki, ikon, dan teksnya.
+- Kode di dalam berkas itu React dari CDN dan hanya untuk acuan. Jangan menyalin kode, skrip CDN, atau gaya inline-nya; bangun ulang dengan komponen Svelte dan token di `tokens.css`.
+- Bila acuan bertentangan dengan aturan mode lansia, aksesibilitas, atau PRD bagian 9, aturan yang menang.
+
 ## Svelte 5
 
 - Hanya runes: `$state`, `$derived`, `$props`, dan `$effect` seperlunya (bukan untuk menurunkan data). Tanpa `export let`, tanpa `$:`, tanpa store global selain sesi.

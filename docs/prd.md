@@ -440,6 +440,7 @@ Satu repo publik bernama `mangkal-lima` berbentuk monorepo: `apps/api` untuk Spr
 |   +-- seed/                        CSV hasil: cells, pois, stop_points, zones_osm
 |   +-- eval/                        interviews.csv
 +-- docs/                            prd.md, plan.md, api/, eval/ (checklist ada di apps/*/PLAN.md)
++-- referensi_desain/                acuan tampilan 17 layar (HTML, hanya acuan visual)
 +-- deploy/                          Dockerfile, docker-compose.prod.yml, Caddyfile, backup.sh
 +-- docker-compose.yml               PostgreSQL + PostGIS untuk pengembangan
 +-- .github/workflows/ci.yml
