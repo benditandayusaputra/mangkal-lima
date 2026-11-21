@@ -26,6 +26,7 @@ Stack: SvelteKit 2, Svelte 5 (runes), TypeScript strict, Tailwind, `adapter-stat
 - Middleware klien mengirim `X-XSRF-TOKEN` dari cookie `XSRF-TOKEN` untuk semua metode selain GET.
 - Galat problem+json diubah menjadi `ApiError` berisi `code`; `errors.ts` memetakan `code` ke kunci pesan di `id.json`.
 - Mock MSW memakai `docs/api/examples/*.json` dan aktif bila `VITE_API_MOCK=1`.
+- Passkey hanya lewat `src/lib/auth/passkey.ts` (`@simplewebauthn/browser`). Tombol passkey hanya tampil bila `PublicKeyCredential` tersedia dan `isUserVerifyingPlatformAuthenticatorAvailable()` bernilai benar, dan selalu ada jalan cadangan.
 
 ## Mode lansia (`/p`, `/p/jadwal`, `/p/atur`)
 

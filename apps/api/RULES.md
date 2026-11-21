@@ -38,6 +38,7 @@ Stack: Java 21, Spring Boot 4.1.x, Gradle Kotlin DSL, PostgreSQL 16 dengan PostG
 - URL media: HMAC-SHA256 atas ID dan waktu kedaluwarsa, berlaku 1 jam.
 - Sesi: ID diganti saat login, 8 jam untuk admin dan pendamping, 30 hari untuk pedagang.
 - Rate limit Bucket4j sesuai PRD bagian 18, dengan galat `RATE_LIMITED` dan header `Retry-After`.
+- Passkey memakai `http.webAuthn(...)` dan repositori JDBC bawaan Spring Security; verifikasi WebAuthn tidak pernah ditulis sendiri. `rpId` dan origin dari `APP_BASE_URL` tanpa wildcard. Nama pengguna WebAuthn sama dengan `app_users.id`.
 - Actuator hanya membuka `health`. Header keamanan dan CSP sesuai PRD bagian 18.
 
 ## Test

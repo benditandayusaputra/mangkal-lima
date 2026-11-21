@@ -78,6 +78,7 @@ Metrik produk diukur dari wawancara lapangan 22 November dan uji coba 25 sampai 
 | M9 | Lighthouse mobile halaman `/p` dan `/peta` | Performance 85+, Accessibility 95+ | CI dengan Lighthouse |
 | M10 | Pelanggaran axe serius atau kritis | 0 | Playwright dengan axe di semua rute |
 | M11 | Ketersediaan link karya | 99% selama penilaian 1 sampai 4 Desember | Monitor uptime tiap 5 menit |
+| M12 | Kemudahan masuk | Persentase pedagang pilot yang memakai passkey dan waktu masuk median dilaporkan apa adanya; target masuk dengan passkey di bawah 10 detik | Log autentikasi (metode dan durasi) dan uji kegunaan |
 
 ## 4. Ruang lingkup rilis
 
@@ -85,7 +86,7 @@ Yang wajib adalah semua yang dibutuhkan agar juri bisa menjalankan alur pedagang
 
 | Prioritas | Isi | Kebutuhan fungsional |
 | --- | --- | --- |
-| Wajib | Akun pendamping dan admin, pendaftaran pedagang oleh pendamping, tautan masuk pedagang | FR-01 sampai FR-05 |
+| Wajib | Akun pendamping dan admin, pendaftaran pedagang oleh pendamping, tautan masuk pedagang, login passkey untuk semua peran | FR-01 sampai FR-05, FR-48 sampai FR-51 |
 | Wajib | Grid H3, skor dasar, cuaca, acara, zona larangan sebagai filter, titik singgah legal, penjelasan dan label kepercayaan | FR-06 sampai FR-12 |
 | Wajib | Jadwal harian, rute utama dan cadangan, jangkauan per kendaraan, buat ulang jadwal | FR-13 sampai FR-16 |
 | Wajib | WhatsApp: template pagi, pengingat, tombol laporan, pesan suara, webhook, outbox, batas pesan | FR-18 sampai FR-21, FR-23 sampai FR-25 |
@@ -120,6 +121,7 @@ Setiap cerita selesai hanya bila semua kriteria penerimaannya lulus sebagai test
 | US-14 | Juri | Mencoba alur pedagang tanpa mendaftar | `/coba` memulai sesi pedagang demo; semua tombol dan pesan sama dengan WhatsApp asli; sesi kedaluwarsa setelah 2 jam |
 | US-15 | Juri | Memahami kenapa sebuah titik direkomendasikan | Mengetuk sel di `/peta` menampilkan komponen skor, pesaing sejenis, cuaca, dan label kepercayaan |
 | US-16 | Tim | Membuktikan akurasi dengan data lapangan | Perintah evaluasi menghasilkan hit rate, korelasi, dan pembandingnya dalam file Markdown di `docs/eval/` |
+| US-17 | Pedagang | Masuk ke website dengan sidik jari atau wajah, tanpa menunggu tautan baru | Setelah masuk pertama lewat tautan, satu ajakan mendaftarkan passkey; berikutnya masuk dengan satu ketukan; bila HP tidak mendukung, tombol tidak tampil dan tautan WhatsApp tetap jalan |
 
 ## 6. Kebutuhan fungsional
 
@@ -134,6 +136,10 @@ Setiap FR punya pemilik sisi (BE, FE, atau keduanya) supaya rencana backend dan 
 | FR-03 | Tautan masuk pedagang: token acak 32 byte, berlaku 15 menit, sekali pakai, dikirim lewat WhatsApp atau ditampilkan sebagai QR di halaman pendamping; sesi pedagang 30 hari | BE, FE |
 | FR-04 | Pedagang dan pendamping mengubah jam kerja, hari libur tetap, pengingat pindah (nyala atau mati), dan titik coba (ikut atau tidak) | BE, FE |
 | FR-05 | Cabut persetujuan: data pribadi pedagang dihapus, laporan dianonimkan; bisa dari pedagang atau pendamping | BE, FE |
+| FR-48 | Login passkey (WebAuthn) untuk semua peran. Pedagang mendaftarkan passkey dengan sidik jari, wajah, atau PIN layar HP setelah masuk pertama lewat tautan; berikutnya cukup menekan "Masuk dengan sidik jari". Pendamping dan admin juga memakai passkey | BE, FE |
+| FR-49 | Kelola passkey: daftar perangkat (label, tanggal dibuat, terakhir dipakai), ganti label, hapus. Pendamping bisa mencabut semua passkey pedagang dampingan bila HP hilang; semua sesi pedagang itu ikut diakhiri | BE, FE |
+| FR-50 | Admin dan superadmin wajib passkey: setelah passkey pertama terdaftar, login admin dengan kata sandi ditolak dengan `PASSKEY_REQUIRED`; pemulihan hanya lewat superadmin dan tercatat di audit | BE, FE |
+| FR-51 | Cadangan: tautan masuk WhatsApp (FR-03) dan kata sandi pendamping tetap tersedia untuk HP tanpa kunci layar, browser tanpa dukungan WebAuthn, atau passkey yang hilang | BE, FE |
 
 **Data dan skor**
 
@@ -231,7 +237,7 @@ Setiap FR punya pemilik sisi (BE, FE, atau keduanya) supaya rencana backend dan 
 
 ## 8. Peta situs dan inventaris layar
 
-Ada empat area: publik, pedagang, pendamping, dan admin. Semua rute di bawah dilayani SvelteKit sebagai SPA; Spring Boot mengembalikan `index.html` untuk semua jalur selain `/api/**`, `/webhooks/**`, `/media/**`, dan berkas statis.
+Ada empat area: publik, pedagang, pendamping, dan admin. Semua rute di bawah dilayani SvelteKit sebagai SPA; Spring Boot mengembalikan `index.html` untuk semua jalur selain `/api/**`, `/webhooks/**`, `/media/**`, `/webauthn/**`, `/login/webauthn`, dan berkas statis.
 
 | Rute | Peran | Isi utama |
 | --- | --- | --- |
@@ -240,14 +246,15 @@ Ada empat area: publik, pedagang, pendamping, dan admin. Semua rute di bawah dil
 | `/peta` | Publik | Peta panas H3 per jam, pilihan jenis dagangan dan jenis hari, penggeser jam, laci penjelasan sel |
 | `/tentang-data` | Publik | Sumber data, lisensi, rumus skor dalam bahasa awam, keterbatasan |
 | `/privasi` | Publik | Data yang disimpan, alasan, masa simpan, cara mencabut persetujuan |
-| `/masuk`, `/daftar` | Publik | Login dan daftar pendamping atau admin |
-| `/m/[token]` | Publik | Menukar tautan masuk pedagang menjadi sesi, lalu ke `/p` |
+| `/masuk`, `/daftar` | Publik | Tombol utama "Masuk dengan sidik jari" (passkey) untuk semua peran; cadangan: minta tautan WhatsApp (pedagang) atau email dan kata sandi (pendamping); daftar pendamping |
+| `/m/[token]` | Publik | Menukar tautan masuk pedagang menjadi sesi, menawarkan passkey sekali bila HP mendukung, lalu ke `/p` |
 | `/p` | Pedagang | Kartu titik sekarang, Buka di Maps, Dengarkan, tombol lapor, Libur, Habis |
 | `/p/jadwal` | Pedagang | Daftar titik hari ini dengan jam dan alasan singkat |
-| `/p/atur` | Pedagang | Jam kerja, pengingat pindah, titik coba, cabut persetujuan; huruf besar, maksimal tiga pilihan per layar |
+| `/p/atur` | Pedagang | Jam kerja, pengingat pindah, titik coba, masuk dengan sidik jari (daftar atau hapus passkey), cabut persetujuan; huruf besar, maksimal tiga pilihan per layar |
 | `/pendamping` | Pendamping | Daftar pedagang dampingan dan status hari ini |
 | `/pendamping/baru` | Pendamping | Formulir pendaftaran pedagang dengan pemilih titik rumah di peta |
-| `/pendamping/[id]` | Pendamping | Jadwal hari ini dan besok, laporan terakhir, pengaturan, kirim tautan masuk atau tampilkan QR |
+| `/pendamping/[id]` | Pendamping | Jadwal hari ini dan besok, laporan terakhir, pengaturan, kirim tautan masuk atau tampilkan QR, cabut passkey bila HP hilang |
+| `/akun` | Pendamping, Admin | Passkey milik sendiri (tambah, beri label, hapus), ganti kata sandi pendamping, keluar dari semua perangkat |
 | `/admin` | Admin | Ringkasan dan dasbor metrik |
 | `/admin/zona` | Admin | Peta dengan alat gambar untuk zona larangan dan koridor penertiban, daftar dan masa berlaku |
 | `/admin/titik` | Admin | Titik singgah dan titik mitra |
@@ -311,6 +318,11 @@ Semua teks untuk pedagang ditulis seperti tetangga yang sopan bicara: pendek, me
 | Luring di `/p` | Sinyal sedang hilang. Ini jadwal terakhir, disimpan jam {{jam}}. |
 | Kosong di `/pendamping` | Belum ada pedagang. \[Daftarkan pedagang\] |
 | Galat umum | Ada gangguan sebentar. \[Coba lagi\] |
+| Tombol masuk utama | Masuk dengan sidik jari |
+| Ajakan setelah masuk lewat tautan | Biar besok tidak perlu tautan lagi, pakai sidik jari HP ini untuk masuk? \[Pakai sidik jari\] \[Nanti saja\] |
+| Passkey berhasil dibuat | Sudah. Besok cukup tekan "Masuk dengan sidik jari". |
+| HP tidak mendukung | HP ini belum bisa masuk dengan sidik jari. Pakai tautan dari WhatsApp ya. |
+| Passkey gagal atau dibatalkan | Belum berhasil. \[Coba lagi\] \[Kirim tautan ke WhatsApp\] |
 
 ## 10. Arsitektur sistem
 
@@ -357,6 +369,7 @@ Volume: /data/media (audio), /data/graph (GraphHopper), /data/backup
 | ADR-05 | Indeks H3 dihitung di Java (`h3-java`) dan disimpan sebagai `bigint` | Image `postgis/postgis` standar cukup, tanpa ekstensi tambahan |
 | ADR-06 | Kalimat alasan dari templat, bukan LLM | Penjelasan selalu sesuai angka; LLM hanya opsional untuk ekstraksi profil dari pesan suara |
 | ADR-07 | `MessagingChannel` sebagai antarmuka dengan dua implementasi: `WhatsAppChannel` dan `SimulatorChannel` | Juri mencoba alur yang benar-benar sama dengan pedagang |
+| ADR-09 | Login passkey memakai dukungan bawaan Spring Security 7.1 (`spring-security-webauthn`) dengan repositori JDBC; tautan WhatsApp dan kata sandi pendamping menjadi cadangan | Tahan phishing, paling mudah untuk lansia (sidik jari), tanpa layanan pihak ketiga, tetap satu basis data. ADR-08 disediakan untuk keputusan spike GraphHopper |
 
 ## 11. Struktur repo dan konvensi kode
 
@@ -368,7 +381,7 @@ Satu repo publik bernama `mangkal-lima` berbentuk monorepo: `apps/api` untuk Spr
 |   +-- api/                         Spring Boot 4.1, Java 21, Gradle Kotlin DSL
 |   |   +-- src/main/java/id/mangkal/
 |   |   |   +-- common/              ProblemDetail, waktu, ID, konfigurasi web (SPA fallback), keamanan
-|   |   |   +-- auth/                login, logout, tautan masuk, sesi
+|   |   |   +-- auth/                login, logout, tautan masuk, passkey, sesi
 |   |   |   +-- vendor/              profil pedagang, persetujuan, endpoint /me
 |   |   |   +-- companion/           endpoint pendamping
 |   |   |   +-- admin/               zona, koridor, acara, titik singgah, titik mitra, moderasi
@@ -790,6 +803,14 @@ create table audit_logs (
 );
 ```
 
+**Migrasi `V3__passkeys.sql`.** Membuat tabel `user_entities` dan `user_credentials` persis sesuai DDL PostgreSQL yang dipakai `JdbcPublicKeyCredentialUserEntityRepository` dan `JdbcUserCredentialRepository` pada versi Spring Security yang terpasang. Kolomnya diambil dari jar atau dokumentasi resmi versi itu, tidak ditebak. Nama pengguna WebAuthn adalah `app_users.id` dalam bentuk teks, bukan email atau nomor HP. Ditambah satu kolom di tabel milik sendiri:
+
+```sql
+alter table app_users add column passkey_required boolean not null default false;
+```
+
+`passkey_required` menjadi `true` saat admin atau superadmin mendaftarkan passkey pertama. Menghapus passkey terakhir seorang admin hanya bisa lewat superadmin dan mengembalikan nilainya ke `false`.
+
 **Masa simpan:** audio 7 hari (`expires_at`), rekaman suara masuk dihapus segera setelah transkripsi, pesan WhatsApp 90 hari, laporan 12 bulan lalu dianonimkan, sesi simulator 2 jam. Pekerjaan `RetentionJob` berjalan setiap pukul 03.00.
 
 ## 13. Spesifikasi API REST
@@ -805,6 +826,9 @@ Kontrak ini menjadi titik temu rencana backend dan frontend. Kontrak v0 (bentuk 
 | API-03 | `POST /api/v1/auth/logout` | Semua | Keluar |
 | API-04 | `GET /api/v1/auth/me` | Semua | Profil sesi dan peran |
 | API-05 | `POST /api/v1/auth/link/consume` | Publik | Tukar token tautan masuk menjadi sesi pedagang |
+| API-06 | `POST /webauthn/register/options`, `POST /webauthn/register` | Semua yang sudah masuk | Daftarkan passkey baru (endpoint bawaan Spring Security, tidak muncul di OpenAPI) |
+| API-07 | `POST /webauthn/authenticate/options`, `POST /login/webauthn` | Publik | Masuk dengan passkey (endpoint bawaan Spring Security, tidak muncul di OpenAPI) |
+| API-08 | `GET /api/v1/auth/passkeys`, `PATCH`, `DELETE /api/v1/auth/passkeys/{id}` | Semua yang sudah masuk | Daftar passkey milik sendiri (label, dibuat, terakhir dipakai), ganti label, hapus |
 | API-10 | `GET /api/v1/me/plan?date=` | Pedagang | Jadwal aktif (default hari ini) |
 | API-11 | `GET /api/v1/me/plan/audio` | Pedagang | URL audio jadwal yang ditandatangani |
 | API-12 | `POST /api/v1/me/reports` | Pedagang | Laporan Ramai, Biasa, Sepi untuk satu titik |
@@ -817,6 +841,7 @@ Kontrak ini menjadi titik temu rencana backend dan frontend. Kontrak v0 (bentuk 
 | API-21 | `GET`, `PATCH`, `DELETE /api/v1/companion/vendors/{id}` | Pendamping | Detail, ubah, hapus |
 | API-22 | `GET /api/v1/companion/vendors/{id}/plan?date=` | Pendamping | Jadwal pedagang dampingan |
 | API-23 | `POST /api/v1/companion/vendors/{id}/login-link` | Pendamping | Buat tautan masuk, kirim lewat WhatsApp bila ada nomor, kembalikan URL dan QR SVG |
+| API-25 | `DELETE /api/v1/companion/vendors/{id}/passkeys` | Pendamping | Cabut semua passkey pedagang dampingan dan akhiri semua sesinya |
 | API-30 | `GET /api/v1/map/meta` | Publik | Jenis dagangan, jenis hari, batas wilayah, versi model, atribusi |
 | API-31 | `GET /api/v1/map/heat?product=&dayType=&hour=` | Publik | Skor 0 sampai 100 per sel |
 | API-32 | `GET /api/v1/map/cells/{cell}?product=&dayType=&hour=` | Publik | Penjelasan skor satu sel |
@@ -833,7 +858,7 @@ Kontrak ini menjadi titik temu rencana backend dan frontend. Kontrak v0 (bentuk 
 | API-54 | `POST /api/v1/admin/replan` | Admin | Buat ulang jadwal per pedagang, wilayah, atau semua |
 | API-55 | `GET /api/v1/admin/metrics` | Admin | Angka dasbor |
 | API-56 | `POST /api/v1/admin/evaluation/interviews`, `POST /api/v1/admin/evaluation/run` | Admin | Unggah CSV wawancara, jalankan evaluasi |
-| API-57 | `/api/v1/admin/users` (CRUD) | Superadmin | Akun admin |
+| API-57 | `/api/v1/admin/users` (CRUD), `DELETE /api/v1/admin/users/{id}/passkeys` | Superadmin | Akun admin dan pemulihan passkey admin (tercatat di audit) |
 | API-60 | `GET /webhooks/whatsapp` | Meta | Verifikasi `hub.verify_token` |
 | API-61 | `POST /webhooks/whatsapp` | Meta | Pesan masuk dan status pengiriman |
 | API-62 | `GET /media/audio/{id}.ogg?exp=&sig=` | Bertanda tangan | Audio jadwal, berlaku 1 jam |
@@ -906,7 +931,9 @@ Respons berisi pesan baru dari bot dengan bentuk yang sama untuk semua kanal:
 { "type": "https://mangkal.id/errors/validation", "title": "Data tidak valid", "status": 422, "code": "VALIDATION_FAILED", "errors": [ { "field": "workStart", "message": "Jam mulai harus sebelum jam selesai" } ] }
 ```
 
-Kode galat tetap: `VALIDATION_FAILED`, `UNAUTHENTICATED`, `FORBIDDEN`, `NOT_FOUND`, `CONFLICT`, `RATE_LIMITED`, `LINK_EXPIRED`, `OUTSIDE_SERVICE_AREA`, `NO_FEASIBLE_PLAN`, `UPSTREAM_UNAVAILABLE`.
+Kode galat tetap: `VALIDATION_FAILED`, `UNAUTHENTICATED`, `FORBIDDEN`, `NOT_FOUND`, `CONFLICT`, `RATE_LIMITED`, `LINK_EXPIRED`, `OUTSIDE_SERVICE_AREA`, `NO_FEASIBLE_PLAN`, `UPSTREAM_UNAVAILABLE`, `PASSKEY_REQUIRED`.
+
+`GET /api/v1/auth/me` (API-04) juga mengembalikan `hasPasskey` dan `passkeyRequired` supaya frontend tahu kapan menawarkan passkey dan kapan menyembunyikan login kata sandi. Endpoint passkey bawaan Spring Security memakai cookie sesi dan header CSRF yang sama dengan `/api/v1`.
 
 ## 14. Mesin skor
 
@@ -1152,6 +1179,10 @@ Target keamanan setara OWASP ASVS level 2 untuk bagian yang relevan. Setiap atur
 - Sesi di Spring Session JDBC dengan cookie `MANGKAL_SESSION` (HttpOnly, Secure, SameSite=Lax, Path=/); ID sesi diganti saat login (perlindungan session fixation); kedaluwarsa 8 jam untuk admin dan pendamping, 30 hari untuk pedagang.
 - Tautan masuk dan token simulator: 32 byte dari `SecureRandom`, hanya hash SHA-256 yang disimpan, dibandingkan dengan perbandingan waktu konstan, sekali pakai.
 - URL media audio ditandatangani HMAC SHA-256 dengan masa berlaku 1 jam.
+- Passkey memakai `spring-security-webauthn` (Spring Security 7.1 ke atas, yang objek WebAuthn-nya sudah bisa disimpan di sesi JDBC). `rpId` adalah host `APP_BASE_URL` dan `allowedOrigins` hanya origin produksi persis; `http://localhost:5173` hanya ditambahkan di profil `dev`. Wildcard dilarang.
+- Credential harus discoverable supaya masuk tanpa mengetik apa pun, verifikasi pengguna (sidik jari, wajah, atau PIN layar) diwajibkan, dan attestation tidak diminta.
+- Tantangan passkey sekali pakai dan kedaluwarsa dalam 5 menit. Pendaftaran passkey hanya bisa dari sesi yang sudah masuk.
+- Mencabut passkey (oleh pemilik, pendamping, atau superadmin) mengakhiri semua sesi akun itu dan tercatat di `audit_logs`.
 
 **Matriks izin**
 
@@ -1163,6 +1194,7 @@ Target keamanan setara OWASP ASVS level 2 untuk bagian yang relevan. Setiap atur
 | Lokasi rumah dan nomor pedagang | Tidak | Milik sendiri | Pedagang dampingan | Semua | Semua |
 | Zona, koridor, acara, titik | Baca zona aktif | Baca zona aktif | Baca zona aktif | Kelola | Kelola |
 | Moderasi, buat ulang jadwal, evaluasi | Tidak | Tidak | Tidak | Ya | Ya |
+| Passkey | Tidak | Milik sendiri | Milik sendiri; cabut milik pedagang dampingan | Milik sendiri | Milik sendiri; reset milik admin |
 | Akun admin dan parameter model | Tidak | Tidak | Tidak | Tidak | Ya |
 
 Kepemilikan dicek di service, bukan hanya di controller: setiap kueri pedagang untuk pendamping wajib melalui `companion_links`. Setiap endpoint dengan `{id}` punya test akses lintas akun (harus 404, bukan 403, supaya keberadaan data tidak bocor).
@@ -1176,7 +1208,7 @@ Kepemilikan dicek di service, bukan hanya di controller: setiap kueri pedagang u
 | CSRF | Aktif untuk semua metode yang mengubah data, kecuali `/webhooks/whatsapp` yang dilindungi tanda tangan |
 | Penugasan massal | Request body selalu record DTO eksplisit; tidak pernah mengikat ke entitas |
 | IDOR | Kepemilikan dicek di service; test akses lintas akun wajib |
-| Brute force | Rate limit (Bucket4j di memori): login 5 per menit per IP dan 20 per jam per akun; daftar 3 per jam per IP; simulator 10 sesi per jam per IP; API umum 120 per menit per sesi |
+| Brute force | Rate limit (Bucket4j di memori): login 5 per menit per IP dan 20 per jam per akun; daftar 3 per jam per IP; simulator 10 sesi per jam per IP; opsi dan verifikasi passkey 10 per menit per IP; API umum 120 per menit per sesi |
 | SSRF | Semua HTTP keluar lewat satu bean `RestClient` dengan daftar putih host: `graph.facebook.com`, `api.open-meteo.com`, `texttospeech.googleapis.com`, `speech.googleapis.com`, `host dari LLM_BASE_URL`; timeout koneksi 5 detik dan baca 10 detik |
 | Unggahan | GeoJSON dan CSV maksimal 2 MB, tipe konten dan struktur divalidasi, diparse secara streaming; tidak ada berkas pengguna yang disajikan kembali apa adanya |
 | Webhook | Verifikasi `X-Hub-Signature-256` atas body mentah dengan perbandingan waktu konstan; idempoten berdasarkan ID pesan |
@@ -1184,7 +1216,7 @@ Kepemilikan dicek di service, bukan hanya di controller: setiap kueri pedagang u
 | Log | Nomor HP disamarkan (`+62812****789`), token tidak pernah dicatat, tanpa body permintaan berisi data pribadi |
 | Galat | Respons tanpa stack trace; `server.error.include-*` mati |
 | Actuator | Hanya `health` yang terbuka |
-| Header | HSTS (lewat Caddy), `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: geolocation=(self), camera=(), microphone=()` |
+| Header | HSTS (lewat Caddy), `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: geolocation=(self), camera=(), microphone=(), publickey-credentials-create=(self), publickey-credentials-get=(self)` |
 | Dependensi | Dependabot untuk Gradle dan npm, `npm audit --audit-level=high` di CI, OWASP Dependency-Check sebelum submit |
 | Container | Pengguna non-root, sistem berkas read-only kecuali `/data` dan `/tmp`, port basis data tidak dibuka ke internet |
 | Audit | Semua aksi admin dicatat di `audit_logs` |
@@ -1297,6 +1329,12 @@ Sebuah fitur baru dianggap selesai bila test-nya hijau di CI dan edge case terka
 | EC-28 | Pemutakhiran versi model di tengah hari | Jadwal yang sudah dikirim tetap memakai versi lama sampai ada pemicu buat ulang |
 | EC-29 | GraphHopper belum siap saat aplikasi start | Endpoint jadwal mengembalikan `UPSTREAM_UNAVAILABLE`; `DailyPlanJob` menunggu sampai siap |
 | EC-30 | Dua instance job berjalan bersamaan (misalnya restart) | `SKIP LOCKED` dan `dedupe_key` mencegah pesan ganda |
+| EC-31 | HP tanpa kunci layar atau browser tanpa dukungan WebAuthn | Tombol sidik jari tidak tampil; tautan WhatsApp dan kata sandi pendamping tetap jalan |
+| EC-32 | HP pedagang hilang | Pendamping mencabut semua passkey lewat API-25; semua sesi pedagang berakhir; pedagang masuk lagi lewat tautan baru |
+| EC-33 | Domain berubah setelah passkey dipakai | Passkey lama tidak berlaku karena terikat `rpId`; pengguna masuk lewat cadangan lalu mendaftar ulang. Domain wajib final sebelum pilot (D-01) |
+| EC-34 | Admin yang sudah punya passkey mencoba login dengan kata sandi | 403 `PASSKEY_REQUIRED`, dicatat di audit |
+| EC-35 | Tantangan passkey kedaluwarsa atau dipakai ulang | Ditolak; halaman menawarkan coba lagi dan tautan WhatsApp |
+| EC-36 | Tautan dibuka di browser dalam aplikasi yang tidak mendukung passkey | Masuk lewat tautan tetap berhasil; ajakan passkey disertai saran membuka di Chrome atau Safari |
 
 ## 21. Deploy, checklist pengumpulan, dan keputusan terbuka
 
@@ -1310,7 +1348,7 @@ Produksi berjalan di satu VPS dengan Docker Compose: PostgreSQL, aplikasi Spring
 | `app` | Dibangun dari `deploy/Dockerfile` (Node untuk web, Gradle untuk API, JRE 21 untuk runtime) | Volume `appdata` di `/data` (graf, audio, cadangan); pengguna non-root |
 | `caddy` | `caddy` | TLS otomatis, HSTS, kompresi, proxy ke `app:8080` |
 
-**Variabel lingkungan:** `DB_URL`, `DB_USER`, `DB_PASSWORD`, `APP_BASE_URL`, `MEDIA_SIGNING_KEY`, `WA_PHONE_NUMBER_ID`, `WA_ACCESS_TOKEN`, `WA_APP_SECRET`, `WA_VERIFY_TOKEN`, `GOOGLE_APPLICATION_CREDENTIALS`, `LLM_BASE_URL`, `LLM_MODEL`, dan `LLM_API_KEY` (ketiganya opsional, nama penyedia tidak muncul di kode), `TILE_STYLE_URL`, `SEED_ON_START`. Contohnya ada di `.env.example` tanpa nilai rahasia.
+**Variabel lingkungan:** `DB_URL`, `DB_USER`, `DB_PASSWORD`, `APP_BASE_URL`, `MEDIA_SIGNING_KEY`, `WA_PHONE_NUMBER_ID`, `WA_ACCESS_TOKEN`, `WA_APP_SECRET`, `WA_VERIFY_TOKEN`, `GOOGLE_APPLICATION_CREDENTIALS`, `LLM_BASE_URL`, `LLM_MODEL`, dan `LLM_API_KEY` (ketiganya opsional, nama penyedia tidak muncul di kode), `TILE_STYLE_URL`, `SEED_ON_START`. `rpId` dan origin passkey diturunkan dari `APP_BASE_URL`. Contohnya ada di `.env.example` tanpa nilai rahasia.
 
 **Operasi**
 
@@ -1334,7 +1372,7 @@ Produksi berjalan di satu VPS dengan Docker Compose: PostgreSQL, aplikasi Spring
 
 | ID | Keputusan | Batas |
 | --- | --- | --- |
-| D-01 | Domain yang dipakai | Sabtu 21 November malam |
+| D-01 | Domain yang dipakai. Wajib final sebelum pilot karena passkey terikat ke domain | Sabtu 21 November malam |
 | D-02 | Pembagian pemilik: siapa memegang backend, frontend, data dan wawancara, proposal dan video | Sabtu 21 November malam |
 | D-03 | Akun Google Cloud untuk TTS dan STT (butuh billing aktif walau masih kuota gratis); bila tidak ada, audio memakai rekaman cadangan dan STT ditunda | Minggu 22 November |
 | D-04 | Akun Meta developer, nomor tes WhatsApp, dan pengajuan empat template | Sabtu 21 November malam |

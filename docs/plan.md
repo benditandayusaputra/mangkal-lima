@@ -13,8 +13,8 @@ Asumsi kapasitas: Sabtu dan Minggu dipakai sehari penuh. Senin sampai Jumat ada 
 | Sab 21 malam | B0 Fondasi | F0 Fondasi | G0: `docs/api/openapi.json` v0 ada, `npm run gen:api` hijau, `/actuator/health` UP dengan PostGIS lokal |
 | Min 22 | B1 Data dan skor (pagi: wawancara lapangan) | F1 Landing dan `/peta` | G1: `/peta` memakai `/api/v1/map/heat` asli, deploy pertama hidup di VPS |
 | Sen 23 malam | B2 Perencana rute, kontrak v1 dibekukan | F2 Mode lansia `/p` (dengan mock) | G2: tag `contract-v1` ada, `/p` pindah dari mock ke API asli tanpa mengubah komponen |
-| Sel 24 malam | B3 Auth, API pengguna, percakapan, simulator | F3 Simulator `/coba` | G3: satu hari simulasi penuh di `/coba` terhadap backend asli |
-| Rab 25 malam | B4 WhatsApp, outbox, penjadwal, TTS | F4 Masuk, daftar, pendamping | G4: tautan masuk dari WhatsApp membuka `/p`; pilot 5 pedagang dimulai |
+| Sel 24 malam | B3 Auth dan passkey, API pengguna, percakapan, simulator | F3 Simulator `/coba` | G3: satu hari simulasi penuh di `/coba` terhadap backend asli |
+| Rab 25 malam | B4 WhatsApp, outbox, penjadwal, TTS | F4 Masuk (passkey), daftar, pendamping | G4: tautan masuk dari WhatsApp membuka `/p`, passkey bisa didaftarkan dan dipakai masuk; pilot 5 pedagang dimulai |
 | Kam 26 malam | B5 Laporan, cuaca, acara, admin | F5 Admin, tentang data, privasi | G5: laporan dari `/p` dan WhatsApp mengubah skor dan jadwal berikutnya |
 | Jum 27 malam | B6 Freeze dan pengerasan | F6 Aksesibilitas, performa, uji lansia | G6: CI hijau di `main`, smoke test produksi hijau, laporan evaluasi ada |
 | Sab 28 pagi | B7 Submit | F7 Submit | G7: checklist pengumpulan PRD bagian 21 tercentang semua |
@@ -37,7 +37,7 @@ Prinsipnya: satu basis data, satu kontrak, satu origin.
 - Contoh respons di `docs/api/examples/*.json` dipakai dua kali: sebagai mock MSW di frontend dan sebagai fixture uji kontrak di backend. Dengan begitu mock tidak bisa melenceng dari respons asli.
 - Setelah tag `contract-v1` (Senin 23), hanya perubahan tambahan yang boleh (field opsional baru, endpoint baru). Perubahan yang memecah wajib dicatat di `docs/api/CHANGELOG.md` dan disepakati kedua jalur.
 
-**Satu origin.** Di produksi, Spring menyajikan hasil build SvelteKit dari classpath `static/` lewat `./gradlew :api:bundleApp`, jadi cookie sesi dan CSRF tidak butuh CORS. Saat pengembangan, Vite mem-proxy `/api`, `/media`, dan `/webhooks` ke `localhost:8080`.
+**Satu origin.** Di produksi, Spring menyajikan hasil build SvelteKit dari classpath `static/` lewat `./gradlew :api:bundleApp`, jadi cookie sesi dan CSRF tidak butuh CORS. Saat pengembangan, Vite mem-proxy `/api`, `/media`, `/webhooks`, `/webauthn`, dan `/login/webauthn` ke `localhost:8080`.
 
 | Titik sambung | Aturan | Pemilik |
 | --- | --- | --- |
@@ -45,6 +45,7 @@ Prinsipnya: satu basis data, satu kontrak, satu origin.
 | Galat | `application/problem+json` dengan field `code`. `src/lib/api/errors.ts` memetakan `code` ke kunci pesan di `src/lib/i18n/id.json`. Kode baru wajib ikut ditambahkan ke peta itu | BE menambah, FE memetakan |
 | Sesi | Cookie `MANGKAL_SESSION` (HttpOnly, Secure, SameSite=Lax) | BE |
 | CSRF | Frontend membaca cookie `XSRF-TOKEN` dan mengirim header `X-XSRF-TOKEN` untuk semua metode selain GET | FE |
+| Passkey | Endpoint bawaan Spring Security (`/webauthn/**`, `/login/webauthn`) berada di luar `/api/v1` dan tidak muncul di OpenAPI; frontend memanggilnya lewat `src/lib/auth/passkey.ts` dengan cookie dan header CSRF yang sama | BE dan FE |
 | Waktu | ISO 8601 dengan offset `+07:00` (Asia/Jakarta), jam dalam format `HH:mm`; tampilan memakai `Intl.DateTimeFormat('id-ID')` | BE dan FE |
 | Koordinat | GeoJSON dengan urutan `[lon, lat]`, SRID 4326. Sel H3 dikirim sebagai string hex karena bigint tidak aman di JavaScript | BE dan FE |
 | Paginasi | `?page=&size=` dengan maksimum 100; respons berisi `items` dan `total` | BE |
@@ -67,6 +68,7 @@ Profil `dev` memuat seed dari `data/seed` bila `SEED_ON_START=true`. Untuk menge
 3. Tautan masuk membuka `/p` yang berisi jadwal hari ini
 4. Laporan dari `/p` tersimpan dan tidak ganda
 5. Admin menambah zona larangan, lalu titik di dalamnya hilang dari jadwal berikutnya
+6. Pedagang mendaftarkan passkey, keluar, lalu masuk lagi dengan passkey (authenticator virtual)
 
 ## Cara kerja
 

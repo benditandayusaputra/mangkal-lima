@@ -49,6 +49,7 @@ Folder yang tidak tercantum di struktur repo PRD bagian 11 bukan bagian proyek d
 - Request body selalu record DTO eksplisit, tidak pernah diikat ke entitas.
 - Kepemilikan dicek di service. Akses ke data milik akun lain mengembalikan 404. Setiap endpoint dengan `{id}` punya test lintas akun.
 - CSRF aktif untuk semua metode yang mengubah data, kecuali `/webhooks/whatsapp` yang dilindungi tanda tangan HMAC.
+- Login utama memakai passkey (WebAuthn bawaan Spring Security). Tautan WhatsApp sekali pakai menjadi cadangan pedagang, kata sandi menjadi cadangan pendamping. Admin dan superadmin wajib passkey.
 - Token: 32 byte `SecureRandom`, yang disimpan hanya hash SHA-256, dibandingkan dengan waktu konstan, sekali pakai.
 - HTTP keluar hanya lewat satu `RestClient` dengan daftar putih host dan timeout (koneksi 5 detik, baca 10 detik), tidak pernah di dalam transaksi.
 - Log tidak pernah memuat token, cookie, atau body berisi data pribadi. Nomor HP disamarkan (`+62812****789`).

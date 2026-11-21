@@ -16,7 +16,7 @@ Jalur frontend memegang `apps/app`. Rujukan utamanya PRD bagian 8 (rute), 9 (kon
 - **F0.2 Token desain.** Tailwind dengan token warna (kontras 7:1 untuk mode lansia), skala tipografi (dasar 20 px di `/p`), jarak, dan radius di `src/lib/styles/tokens.css`. Memakai font sistem, tanpa unduh font (PRD bagian 19).
 - **F0.3 PWA.** `@vite-pwa/sveltekit` dengan manifest, ikon, halaman luring, dan strategi cache PRD bagian 19.
 - **F0.4 Klien API.** `npm run gen:api` menjalankan openapi-typescript dari `../../docs/api/openapi.json` ke `src/lib/api/schema.d.ts`. `src/lib/api/client.ts` memakai `openapi-fetch` dengan middleware CSRF (cookie `XSRF-TOKEN` ke header `X-XSRF-TOKEN`) dan pengubah problem+json menjadi `ApiError` berisi `code`. `src/lib/api/errors.ts` memetakan semua kode galat PRD bagian 13 ke kunci pesan di `src/lib/i18n/id.json`.
-- **F0.5 Mock.** MSW memakai `docs/api/examples/*.json`, aktif bila `VITE_API_MOCK=1`. Proxy Vite untuk `/api`, `/media`, dan `/webhooks` ke `localhost:8080`.
+- **F0.5 Mock.** MSW memakai `docs/api/examples/*.json`, aktif bila `VITE_API_MOCK=1`. Proxy Vite untuk `/api`, `/media`, `/webhooks`, `/webauthn`, dan `/login/webauthn` ke `localhost:8080`.
 - **F0.6 Alat mutu.** ESLint flat config (typescript-eslint strict dan eslint-plugin-svelte, melarang `any` dan non-null assertion, aturan ukuran dan kompleksitas PRD bagian 11), Prettier dengan plugin Svelte, svelte-check, Vitest, Playwright dengan `@axe-core/playwright`, dan job `app` di CI.
 - **F0.7 Kerangka tata letak.** Satu layout per grup rute, skip link, fokus pindah ke judul halaman setiap navigasi, dan wilayah `aria-live` untuk status.
 
@@ -52,12 +52,13 @@ Jalur frontend memegang `apps/app`. Rujukan utamanya PRD bagian 8 (rute), 9 (kon
 
 ## F4. Masuk, daftar, pendamping (Rabu 25 November malam)
 
-- **F4.1 `/masuk` dan `/daftar`.** Pedagang meminta tautan masuk lewat WhatsApp. Pendamping dan admin masuk dengan email dan kata sandi. Pesan galat tidak membocorkan apakah sebuah akun ada.
-- **F4.2 `/m/[token]`.** Menukar token menjadi sesi lalu mengarahkan ke `/p`. Halaman `LINK_EXPIRED` menawarkan tautan baru (EC-18).
+- **F4.1 `/masuk` dan `/daftar`.** Tombol utama "Masuk dengan sidik jari" (passkey). Cadangannya: pedagang meminta tautan masuk lewat WhatsApp, pendamping masuk dengan email dan kata sandi. Admin hanya bisa memakai passkey setelah passkey pertamanya terdaftar. Pesan galat tidak membocorkan apakah sebuah akun ada.
+- **F4.2 `/m/[token]`.** Menukar token menjadi sesi, menawarkan passkey sekali bila HP mendukung, lalu mengarahkan ke `/p`. Halaman `LINK_EXPIRED` menawarkan tautan baru (EC-18).
 - **F4.3 Penjaga rute.** `+layout.ts` per grup memanggil endpoint profil sesi, lalu mengarahkan sesuai peran.
-- **F4.4 Pendamping.** `/pendamping` (daftar pedagang dampingan), `/pendamping/baru` (pendaftaran berbantuan dengan persetujuan eksplisit dan teks UU PDP), `/pendamping/[id]` (jadwal, laporan, kirim ulang tautan masuk).
+- **F4.4 Pendamping.** `/pendamping` (daftar pedagang dampingan), `/pendamping/baru` (pendaftaran berbantuan dengan persetujuan eksplisit dan teks UU PDP), `/pendamping/[id]` (jadwal, laporan, kirim ulang tautan masuk, cabut passkey bila HP hilang).
+- **F4.5 Passkey.** `src/lib/auth/passkey.ts` memakai `@simplewebauthn/browser`: ambil opsi dari `/webauthn/register/options` atau `/webauthn/authenticate/options`, jalankan `startRegistration` atau `startAuthentication`, kirim hasilnya ke `/webauthn/register` (dibungkus `{ publicKey: { credential, label } }`) atau `/login/webauthn`, selalu dengan header CSRF. Tombol hanya tampil bila `PublicKeyCredential` ada dan `isUserVerifyingPlatformAuthenticatorAvailable()` bernilai benar. Kelola passkey di `/p/atur` dan `/akun`. Galat dan pembatalan memakai microcopy PRD bagian 9 (EC-31, EC-35, EC-36).
 
-**Selesai bila:** tautan masuk dari WhatsApp membuka `/p` (G4) dan pendamping bisa mendaftarkan pedagang pilot dari ponsel.
+**Selesai bila:** tautan masuk dari WhatsApp membuka `/p` (G4) dan pendamping bisa mendaftarkan pedagang pilot dari ponsel, dan pedagang pilot bisa masuk lagi dengan sidik jari tanpa tautan baru.
 
 ## F5. Admin, tentang data, privasi (Kamis 26 November malam)
 
@@ -72,7 +73,7 @@ Jalur frontend memegang `apps/app`. Rujukan utamanya PRD bagian 8 (rute), 9 (kon
 
 Fitur dibekukan sejak awal malam. Mulai saat ini yang boleh masuk hanya perbaikan.
 
-- **F6.1 Aksesibilitas.** Playwright dengan axe di semua rute, cek manual dengan keyboard dan VoiceOver atau TalkBack di `/p`, `/coba`, dan `/masuk`, serta `prefers-reduced-motion` dihormati.
+- **F6.1 Aksesibilitas.** Playwright dengan axe di semua rute, cek manual dengan keyboard dan VoiceOver atau TalkBack di `/p`, `/coba`, dan `/masuk`, `prefers-reduced-motion` dihormati, dan alur passkey diuji dengan authenticator virtual Playwright di Chromium.
 - **F6.2 Performa.** Lighthouse CI dengan ambang PRD bagian 3 (performa 85, aksesibilitas 95). Cek ukuran bundle: JS `/p` maksimal 80 KB gzip, MapLibre hanya di rute peta. LCP di bawah 2,5 detik pada Slow 4G.
 - **F6.3 Uji kegunaan lansia.** Hasil pilot Rabu sampai Jumat dirangkum. Tiga masalah teratas dari pedagang 60 tahun ke atas diperbaiki malam ini.
 - **F6.4 Konten.** Cocokkan semua teks dengan PRD bagian 9, pastikan tidak ada em dash, dan semua pesan galat bisa dipahami tanpa istilah teknis.
