@@ -22,6 +22,17 @@
 	--color-info: #1d4f91;
 	--color-info-soft: #e5eefa;
 	--color-focus: #ffb020;
+	--color-brand-tint: #cfeae3;
+	--color-blush: #fde9ef;
+	--color-success-tint: #f2faf7;
+	--color-danger-tint: #fdf6f2;
+	--color-on-ink-muted: #b8c2bf;
+	--color-heat-1: #edf8d0;
+	--color-heat-2: #c7e9b4;
+	--color-heat-3: #7fcdbb;
+	--color-heat-4: #41b6c4;
+	--color-heat-5: #1d91c0;
+	--color-heat-6: #225ea8;
 
 	--font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 

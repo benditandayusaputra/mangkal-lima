@@ -7,6 +7,7 @@ import messages from './src/lib/i18n/id.json' with { type: 'json' };
 const BACKEND_URL = 'http://localhost:8080';
 const SPA_FALLBACK = '200.html';
 const AUDIO_CACHE_MAX_ENTRIES = 20;
+const PRECACHE_MAX_FILE_BYTES = 512 * 1024;
 const BACKEND_PATHS = ['/api', '/media', '/webhooks', '/webauthn', '/login/webauthn'];
 
 const proxy = Object.fromEntries(BACKEND_PATHS.map((path) => [path, BACKEND_URL]));
@@ -25,6 +26,8 @@ export default defineConfig({
 			{
 				registerType: 'autoUpdate',
 				injectRegister: false,
+				maximumFileSizeToCacheInBytes: PRECACHE_MAX_FILE_BYTES,
+				throwMaximumFileSizeToCacheInBytes: false,
 				kit: { adapterFallback: SPA_FALLBACK, spa: true },
 				manifest: {
 					name: messages['app.name'],

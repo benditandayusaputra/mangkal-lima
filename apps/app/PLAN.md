@@ -26,10 +26,10 @@ Jalur frontend memegang `apps/app`. Rujukan utamanya PRD bagian 8 (rute), 9 (kon
 
 ## F1. Landing dan peta publik (Minggu 22 November)
 
-- [ ] **F1.1 Landing `/`.** Masalah pedagang keliling, cara kerja dalam tiga langkah, SDG 8.3, dan tombol ke `/coba` serta `/peta`. Tanpa MapLibre dan tanpa JS berat supaya LCP aman.
-- [ ] **F1.2 Peta `/peta`.** MapLibre dan h3-js dimuat dengan dynamic import hanya di rute ini. Heat layer dibangun dari ID sel hex dengan `cellToBoundary`, kontrol jenis dagangan, jam, dan jenis hari, legenda, serta panel detail sel yang memakai endpoint penjelasan.
-- [ ] **F1.3 Alternatif teks peta.** Tabel 10 sel teratas untuk pembaca layar, dan semua kontrol bisa dipakai dengan keyboard.
-- [ ] **F1.4 Atribusi.** Atribusi OSM dan sumber tile dari `TILE_STYLE_URL` tampil di peta.
+- [x] **F1.1 Landing `/`.** Masalah pedagang keliling, cara kerja dalam tiga langkah, SDG 8.3, dan tombol ke `/coba` serta `/peta`. Tanpa MapLibre dan tanpa JS berat supaya LCP aman.
+- [x] **F1.2 Peta `/peta`.** MapLibre dan h3-js dimuat dengan dynamic import hanya di rute ini. Heat layer dibangun dari ID sel hex dengan `cellToBoundary`, kontrol jenis dagangan, jam, dan jenis hari, legenda, serta panel detail sel yang memakai endpoint penjelasan.
+- [x] **F1.3 Alternatif teks peta.** Tabel 10 sel teratas untuk pembaca layar, dan semua kontrol bisa dipakai dengan keyboard.
+- [x] **F1.4 Atribusi.** Atribusi OSM dan sumber tile dari `TILE_STYLE_URL` tampil di peta.
 
 - [ ] **Selesai bila:** `/peta` memakai API asli (G1), bundle landing tidak memuat MapLibre, dan Lighthouse landing memenuhi anggaran PRD bagian 19.
 

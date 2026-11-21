@@ -6,4 +6,6 @@
 	<title>{t('privacy.title')} | {t('app.name')}</title>
 </svelte:head>
 
-<h1 class="text-3xl font-extrabold tracking-tight">{t('privacy.title')}</h1>
+<div class="mx-auto max-w-3xl p-6">
+	<h1 class="text-3xl font-extrabold tracking-tight">{t('privacy.title')}</h1>
+</div>
