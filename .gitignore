@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+secrets/
+.DS_Store
+.idea/
+.vscode/
+*.log
+.gradle/
+build/
+node_modules/
+.svelte-kit/
+apps/app/build/
+data/raw/
+*.osm.pbf
