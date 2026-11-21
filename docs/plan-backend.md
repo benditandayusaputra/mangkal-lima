@@ -17,7 +17,7 @@ Jalur backend memegang `apps/api`, migrasi basis data, `data/` (pipeline dan see
 - **B0.4 Kerangka keamanan.** `SecurityFilterChain` sesuai matriks RBAC PRD bagian 18, Argon2id, Spring Session JDBC dengan cookie `MANGKAL_SESSION`, `CookieCsrfTokenRepository`, header keamanan dan CSP, satu `@RestControllerAdvice` yang menghasilkan problem+json, dan filter rate limit Bucket4j (aturannya diisi di B3).
 - **B0.5 Kontrak v0.** Controller stub untuk API-01 sampai API-63 dengan DTO record dan validasi lengkap, semuanya mengembalikan 501. Task `exportOpenApi` menulis `docs/api/openapi.json` dan test snapshot membandingkannya. Contoh JSON PRD bagian 13 disimpan di `docs/api/examples/`.
 - **B0.6 Spike GraphHopper (maksimal 90 menit).** Potong ekstrak OSM Indonesia dari Geofabrik menjadi Jakarta Selatan dengan osmium, bangun graf dengan tiga custom model (`graphhopper/gerobak.json`, `sepeda.json`, `motor.json`), ukur waktu muat dan memori. Bila `graphhopper-core` bentrok dengan dependency Boot 4 (terutama Jackson), pakai fallback: container `graphhopper-web` terpisah dan adapter HTTP untuk `TravelTimeService` di modul `geo`. Keputusannya dicatat sebagai ADR-08 di PRD bagian 10.
-- **B0.7 CI.** `.github/workflows/ci.yml` job `api`: Java 21, cache Gradle, `./gradlew check`. Dependabot untuk Gradle, npm, dan GitHub Actions.
+- **B0.7 CI.** `.github/workflows/ci.yml` job `api`: Java 21, cache Gradle, `./gradlew check`. Dependabot untuk Gradle, npm, dan GitHub Actions. Sesuai `SECURITY.md` bagian 11: action dipin ke SHA, `permissions: contents: read`, gitleaks, dan dependency locking Gradle.
 - **B0.8 Non-kode (malam ini juga).** Buat akun Meta developer dan nomor tes WhatsApp, ajukan empat template PRD bagian 9 karena persetujuannya butuh waktu, lalu daftarkan sampai 5 nomor penerima tes.
 
 **Selesai bila:** `./gradlew check` hijau, `/actuator/health` UP terhadap PostGIS lokal, `openapi.json` v0 ada di repo, keputusan spike tercatat, dan template sudah diajukan.
@@ -88,7 +88,7 @@ Jalur backend memegang `apps/api`, migrasi basis data, `data/` (pipeline dan see
 
 Fitur dibekukan sejak awal malam. Mulai saat ini yang boleh masuk hanya perbaikan.
 
-- **B6.1 Keamanan.** Telusuri tabel secure coding PRD bagian 18 satu per satu: header dan CSP, actuator hanya `health`, masking nomor telepon dan token di log, OWASP Dependency-Check tanpa temuan tinggi, container berjalan sebagai non-root, `.env.example` tanpa nilai.
+- **B6.1 Keamanan.** Telusuri checklist `SECURITY.md` bagian 14 dan tabel secure coding PRD bagian 18 satu per satu, lalu jalankan ZAP baseline terhadap staging: header dan CSP, actuator hanya `health`, masking nomor telepon dan token di log, OWASP Dependency-Check tanpa temuan tinggi, container berjalan sebagai non-root, `.env.example` tanpa nilai.
 - **B6.2 Performa.** Jalankan k6 untuk `/api/v1/map/heat` dan `/api/v1/me/plan`. Cek N+1 lewat statistik Hibernate di test (maksimal 3 kueri per endpoint daftar). Jalankan `EXPLAIN ANALYZE` untuk kueri spasial utama dan tambahkan indeks bila perlu.
 - **B6.3 Evaluasi.** `./gradlew :api:evaluate` menulis `docs/eval/report-2026-11-27.md` berisi M1, M2, M6, dan M13 sampai M15 beserta dua pembanding, ditambah snapshot laporan analisis dari data pilot. Angkanya dipakai di proposal.
 - **B6.4 Deploy produksi.** Tag `v1.0.0`, build image, deploy ke VPS, jalankan smoke test `@smoke` terhadap URL produksi.

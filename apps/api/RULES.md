@@ -1,6 +1,6 @@
 # Backend Mangkal (apps/api)
 
-Baca juga `RULES.md` di root. Rencana kerja: `docs/plan-backend.md`. Spesifikasi: `docs/prd.md` bagian 10 sampai 18.
+Baca juga `RULES.md` dan `SECURITY.md` di root. Rencana kerja: `docs/plan-backend.md`. Spesifikasi: `docs/prd.md` bagian 10 sampai 18.
 
 Stack: Java 21, Spring Boot 4.1.x, Gradle Kotlin DSL, PostgreSQL 16 dengan PostGIS, Flyway, Spring Data JPA dengan Hibernate Spatial, `JdbcClient`, Spring Security, Spring Session JDBC, springdoc-openapi, Caffeine, Bucket4j, h3-java, GraphHopper, Testcontainers, ArchUnit, jqwik.
 

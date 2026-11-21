@@ -1288,7 +1288,7 @@ interviewed_on,respondent_code,product,vehicle,age_group,lat,lng,hour_from,hour_
 
 ## 18. Keamanan, RBAC, dan privasi
 
-Target keamanan setara OWASP ASVS level 2 untuk bagian yang relevan. Setiap aturan di bawah wajib diikuti saat menulis kode, dan yang bisa diuji otomatis punya test.
+Target keamanan setara OWASP ASVS level 2 untuk bagian yang relevan. Aturan pelaksanaannya dirinci di `SECURITY.md`. Setiap aturan di bawah wajib diikuti saat menulis kode, dan yang bisa diuji otomatis punya test.
 
 **Autentikasi dan sesi**
 
@@ -1323,11 +1323,11 @@ Kepemilikan dicek di service, bukan hanya di controller: setiap kueri pedagang u
 | Ancaman | Aturan |
 | --- | --- |
 | Injeksi SQL | Hanya parameter terikat (JPA, `JdbcClient` dengan parameter bernama); dilarang menyusun SQL dengan penggabungan string; nama kolom untuk pengurutan dari daftar putih |
-| XSS | Svelte meng-escape otomatis; `{@html}` dilarang kecuali untuk SVG QR yang dibuat server; CSP `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: <host tile>; connect-src 'self' <host tile>; frame-ancestors 'none'` |
+| XSS | Svelte meng-escape otomatis; `{@html}` dilarang kecuali untuk SVG QR yang dibuat server; CSP `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: <host tile>; connect-src 'self' <host tile>; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'` |
 | CSRF | Aktif untuk semua metode yang mengubah data, kecuali `/webhooks/whatsapp` yang dilindungi tanda tangan |
 | Penugasan massal | Request body selalu record DTO eksplisit; tidak pernah mengikat ke entitas |
 | IDOR | Kepemilikan dicek di service; test akses lintas akun wajib |
-| Brute force | Rate limit (Bucket4j di memori): login 5 per menit per IP dan 20 per jam per akun; daftar 3 per jam per IP; simulator 10 sesi per jam per IP; opsi dan verifikasi passkey 10 per menit per IP; API umum 120 per menit per sesi |
+| Brute force | Rate limit (Bucket4j di memori): login 5 per menit per IP dan 20 per jam per akun; daftar 3 per jam per IP; permintaan tautan masuk 3 per jam per nomor; simulator 10 sesi per jam per IP; opsi dan verifikasi passkey 10 per menit per IP; API umum 120 per menit per sesi |
 | SSRF | Semua HTTP keluar lewat satu bean `RestClient` dengan daftar putih host: `graph.facebook.com`, `api.open-meteo.com`, `texttospeech.googleapis.com`, `speech.googleapis.com`, `host dari LLM_BASE_URL`; timeout koneksi 5 detik dan baca 10 detik |
 | Unggahan | GeoJSON dan CSV maksimal 2 MB, tipe konten dan struktur divalidasi, diparse secara streaming; tidak ada berkas pengguna yang disajikan kembali apa adanya |
 | Webhook | Verifikasi `X-Hub-Signature-256` atas body mentah dengan perbandingan waktu konstan; idempoten berdasarkan ID pesan |

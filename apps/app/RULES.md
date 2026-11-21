@@ -1,6 +1,6 @@
 # Frontend Mangkal (apps/app)
 
-Baca juga `RULES.md` di root. Rencana kerja: `docs/plan-frontend.md`. Spesifikasi: `docs/prd.md` bagian 8, 9, 13, dan 19.
+Baca juga `RULES.md` dan `SECURITY.md` di root. Rencana kerja: `docs/plan-frontend.md`. Spesifikasi: `docs/prd.md` bagian 8, 9, 13, dan 19.
 
 Stack: SvelteKit 2, Svelte 5 (runes), TypeScript strict, Tailwind, `adapter-static` dengan fallback `index.html`, `@vite-pwa/sveltekit`, MapLibre GL, h3-js, openapi-typescript dan `openapi-fetch`, MSW, Vitest, Playwright dengan `@axe-core/playwright`.
 

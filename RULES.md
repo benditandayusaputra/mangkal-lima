@@ -8,6 +8,7 @@ Nama teknis aplikasi adalah `mangkal-lima`: nama repo, `rootProject.name` di Gra
 
 | Berkas | Isi |
 | --- | --- |
+| `SECURITY.md` | Aturan keamanan lengkap, checklist review, dan cara melaporkan celah |
 | `docs/prd.md` | PRD dan spesifikasi teknis. Sumber kebenaran untuk FR, NFR, rute (bagian 8), konten (9), arsitektur (10), struktur repo dan clean code (11), skema basis data (12), API (13), skor (14), perencana (15), WhatsApp dan simulator (16), data (17), keamanan (18), aksesibilitas dan performa (19), uji dan edge case (20), deploy (21) |
 | `docs/plan.md` | Jadwal bersama, gerbang integrasi harian, cara backend dan frontend tersambung |
 | `docs/plan-backend.md` | Milestone B0 sampai B7 |
@@ -56,7 +57,7 @@ Folder yang tidak tercantum di struktur repo PRD bagian 11 bukan bagian proyek d
 - `{@html}` dilarang. Tidak ada token di `localStorage`.
 - Unggahan maksimal 2 MB, divalidasi utuh sebelum disimpan.
 - Dependensi baru harus terawat dan berlisensi jelas. `npm audit --audit-level=high` dan Dependabot wajib hijau.
-- Detail lengkap ada di PRD bagian 18.
+- Detail lengkap ada di `SECURITY.md` (wajib dibaca sebelum menyentuh autentikasi, sesi, data pribadi, atau integrasi luar) dan PRD bagian 18.
 
 ### Performa
 
