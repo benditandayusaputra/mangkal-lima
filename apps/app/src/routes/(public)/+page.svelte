@@ -1,9 +1,9 @@
 <script lang="ts">
 	import ClosingCta from '#lib/features/landing/ClosingCta.svelte';
 	import FieldResults from '#lib/features/landing/FieldResults.svelte';
+	import HeatPreview from '#lib/features/landing/HeatPreview.svelte';
 	import HowItWorks from '#lib/features/landing/HowItWorks.svelte';
 	import LandingHero from '#lib/features/landing/LandingHero.svelte';
-	import LegalSpots from '#lib/features/landing/LegalSpots.svelte';
 	import ProblemSection from '#lib/features/landing/ProblemSection.svelte';
 	import { t } from '#lib/i18n/messages.ts';
 </script>
@@ -16,6 +16,6 @@
 <LandingHero />
 <ProblemSection />
 <HowItWorks />
-<LegalSpots />
+<HeatPreview />
 <FieldResults />
 <ClosingCta />

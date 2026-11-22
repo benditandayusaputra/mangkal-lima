@@ -30,7 +30,7 @@ Jalur frontend memegang `apps/app`. Rujukan utamanya PRD bagian 8 (rute), 9 (kon
 - [x] **F1.2 Peta `/peta`.** MapLibre dan h3-js dimuat dengan dynamic import hanya di rute ini. Heat layer dibangun dari ID sel hex dengan `cellToBoundary`, kontrol jenis dagangan, jam, dan jenis hari, legenda, serta panel detail sel yang memakai endpoint penjelasan.
 - [x] **F1.3 Alternatif teks peta.** Tabel 10 sel teratas untuk pembaca layar, dan semua kontrol bisa dipakai dengan keyboard.
 - [x] **F1.4 Atribusi.** Atribusi OSM dan sumber tile dari `TILE_STYLE_URL` tampil di peta.
-- [x] **F1.5 Landing bergambar.** Tujuh ilustrasi SVG statis di `static/ilustrasi/` bergaya logo (garis hijau tua, oranye, putih), dengan figur manusia dari Open Peeps (CC0) yang garisnya diwarnai ulang. Animasinya ringan dan mati saat pengguna memilih kurangi gerakan. Bagian masalah, linimasa uji lapangan, dan ajakan penutup ditambahkan, serta setiap jenis titik punya ikon sendiri. Tipografi memakai skala `text-display`, `text-heading`, `text-title`, dan `text-lead` di token, dan tiap bagian muncul pelan saat di-scroll (mati saat kurangi gerakan).
+- [x] **F1.5 Landing bergambar.** Tujuh ilustrasi SVG statis di `static/ilustrasi/` bergaya logo (garis hijau tua, oranye, putih), dengan figur manusia dari Open Peeps (CC0) yang garisnya diwarnai ulang. Animasinya ringan dan mati saat pengguna memilih kurangi gerakan. Bagian masalah, pratinjau peta peluang laku, linimasa uji lapangan, dan ajakan penutup ditambahkan. Tipografi memakai skala `text-display`, `text-heading`, `text-title`, dan `text-lead` di token, dan tiap bagian muncul pelan saat di-scroll (mati saat kurangi gerakan).
 
 - [ ] **Selesai bila:** `/peta` memakai API asli (G1), bundle landing tidak memuat MapLibre, dan Lighthouse landing memenuhi anggaran PRD bagian 19.
 
@@ -56,7 +56,7 @@ Jalur frontend memegang `apps/app`. Rujukan utamanya PRD bagian 8 (rute), 9 (kon
 - [ ] `GET /api/v1/me/plan/audio`: URL bertanda tangan asli dan strategi cache-first di service worker diuji dengan audio nyata
 - [ ] Penjaga sesi grup `(vendor)` di `+layout.ts` (F4.3): `UNAUTHENTICATED` saat ini hanya menampilkan pesan sesi habis, belum mengarahkan ke `/masuk`
 - [ ] Sapaan memakai `displayName` dari `GET /api/v1/auth/me`; cek isinya untuk pedagang (nama panggilan)
-- [ ] Alasan `DILARANG_ATAU_PUNGUTAN` belum lanjut ke alur FR-39 (`POST /api/v1/me/flags` dengan lokasi)
+- [x] Alasan `DILARANG_ATAU_PUNGUTAN` cukup disimpan sebagai alasan; alur FR-39 dan `POST /api/v1/me/flags` dihapus dari PRD
 - [ ] Riwayat: hari ini perlu ada di `GET /api/v1/me/history` supaya pertanyaan hasil akhir hari tidak muncul lagi setelah dijawab
 - [ ] Passkey di `/p/atur` (F4.5) dan pengosongan IndexedDB saat logout (`clearOfflineData`, F4)
 - Keterangan: mock MSW menggeser semua tanggal contoh dari 25 November ke hari ini supaya demo selalu tampil sebagai jadwal hari ini. Hanya berlaku saat `VITE_API_MOCK=1`
@@ -84,13 +84,12 @@ Jalur frontend memegang `apps/app`. Rujukan utamanya PRD bagian 8 (rute), 9 (kon
 
 ## F5. Admin, tentang data, privasi (Kamis 26 November malam)
 
-- [ ] **F5.1 `/admin/zona`.** Editor poligon di MapLibre memakai terra-draw, ditambah unggah GeoJSON. Bila waktu habis, cut line PRD bagian 4 mengganti editor dengan unggahan saja. Galat validasi ditampilkan per fitur GeoJSON (EC-26).
-- [ ] **F5.2 `/admin/titik`, `/admin/acara`, `/admin/laporan`.** Tabel dengan paginasi server, formulir tambah dan ubah, dan moderasi laporan `LAPORAN_BERTUAN` berstatus `PENDING`.
+- [ ] **F5.2 `/admin/titik`, `/admin/acara`, `/admin/laporan`.** Tabel dengan paginasi server, formulir tambah dan ubah, dan moderasi laporan yang ditandai.
 - [ ] **F5.3 `/admin` dan `/admin/evaluasi`.** Ringkasan (pedagang aktif, laporan hari ini, status job) dan riwayat evaluasi M1 dan M2 dalam bentuk tabel serta grafik sederhana.
 - [ ] **F5.4 `/tentang-data` dan `/privasi`.** Sumber data dan atribusinya, metode skor dalam bahasa awam, batasan, serta kebijakan privasi sesuai UU PDP. Keduanya di-prerender.
-- [ ] **F5.5 `/admin/analisis`.** Filter minggu, wilayah, dagangan, dan jam; kartu ringkasan (M13 sampai M15); grafik kalibrasi per desil skor beserta tabel angkanya; tabel titik meleset dengan alasan terbanyak dan tombol tindak lanjut (turunkan prioritas, tandai saingan, usulkan zona, abaikan); tombol buat snapshot dan unduh CSV. Semua tabel memakai paginasi server.
+- [ ] **F5.5 `/admin/analisis`.** Filter minggu, wilayah, dagangan, dan jam; kartu ringkasan (M13 sampai M15); grafik kalibrasi per desil skor beserta tabel angkanya; tabel titik meleset dengan alasan terbanyak dan tombol tindak lanjut (turunkan prioritas, tandai saingan, abaikan); tombol buat snapshot dan unduh CSV. Semua tabel memakai paginasi server.
 
-- [ ] **Selesai bila:** admin menambah zona larangan dan titik di dalamnya hilang dari jadwal berikutnya (smoke test nomor 5), dan `/admin/analisis` menampilkan titik meleset dari data uji.
+- [ ] **Selesai bila:** admin menambah acara dan jadwal hari ini di sekitarnya dibuat ulang (smoke test nomor 5), dan `/admin/analisis` menampilkan titik meleset dari data uji.
 
 ## F6. Aksesibilitas, performa, uji lansia (Jumat 27 November malam)
 

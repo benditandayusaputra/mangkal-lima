@@ -356,54 +356,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/admin/zones": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["listZones"];
-        put?: never;
-        post: operations["createZone"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/zones/import": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["importZones"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/zones/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete: operations["deleteZone"];
-        options?: never;
-        head?: never;
-        patch: operations["updateZone"];
-        trace?: never;
-    };
     "/api/v1/auth/link/consume": {
         parameters: {
             query?: never;
@@ -660,22 +612,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/map/zones": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["zones"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/v1/me": {
         parameters: {
             query?: never;
@@ -718,22 +654,6 @@ export interface paths {
         get?: never;
         put: operations["recordDayOutcome"];
         post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/me/flags": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["flagSpot"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1017,24 +937,6 @@ export interface components {
             id: string;
             role: components["schemas"]["Role"];
         };
-        AdminZoneView: {
-            /** Format: int32 */
-            bufferM: number;
-            geometry: {
-                [key: string]: unknown;
-            };
-            /** Format: uuid */
-            id: string;
-            kind: components["schemas"]["ZoneType"];
-            name: string;
-            note?: string;
-            source: components["schemas"]["ZoneSource"];
-            status: components["schemas"]["ZoneStatus"];
-            /** Format: date-time */
-            validFrom: string;
-            /** Format: date-time */
-            validTo?: string;
-        };
         /** @enum {string} */
         AgeGroup: "UNDER_60" | "AGE_60_PLUS";
         AnalysisActionRequest: {
@@ -1045,7 +947,7 @@ export interface components {
             stopPointId: string;
         };
         /** @enum {string} */
-        AnalysisActionType: "TURUNKAN_PRIORITAS" | "TANDAI_SAINGAN" | "USULKAN_ZONA" | "ABAIKAN";
+        AnalysisActionType: "TURUNKAN_PRIORITAS" | "TANDAI_SAINGAN" | "ABAIKAN";
         AnalysisActionView: {
             action: components["schemas"]["AnalysisActionType"];
             /** Format: date-time */
@@ -1202,12 +1104,6 @@ export interface components {
             /** Format: date-time */
             startsAt: string;
         };
-        /** @enum {string} */
-        FlagKind: "DILARANG" | "PUNGUTAN";
-        FlagRequest: {
-            kind: components["schemas"]["FlagKind"];
-            location: components["schemas"]["GeoPoint"];
-        };
         GeoPoint: {
             /** Format: double */
             lat: number;
@@ -1310,14 +1206,9 @@ export interface components {
             summary: string;
         };
         /** @enum {string} */
-        ModerationKind: "ZONE_REPORT" | "FLAGGED_REPORT";
+        ModerationKind: "FLAGGED_REPORT";
         PageViewAdminUserView: {
             items: components["schemas"]["AdminUserView"][];
-            /** Format: int64 */
-            total: number;
-        };
-        PageViewAdminZoneView: {
-            items: components["schemas"]["AdminZoneView"][];
             /** Format: int64 */
             total: number;
         };
@@ -1664,50 +1555,6 @@ export interface components {
             /** Format: uuid */
             id: string;
             status: components["schemas"]["VisitStatus"];
-        };
-        ZoneRequest: {
-            /** Format: int32 */
-            bufferM: number;
-            geometry: {
-                [key: string]: unknown;
-            };
-            kind: components["schemas"]["ZoneType"];
-            name: string;
-            note?: string;
-            /** Format: date-time */
-            validFrom?: string;
-            /** Format: date-time */
-            validTo?: string;
-        };
-        /** @enum {string} */
-        ZoneSource: "OSM" | "ADMIN" | "REPORT";
-        /** @enum {string} */
-        ZoneStatus: "ACTIVE" | "PENDING" | "REJECTED";
-        /** @enum {string} */
-        ZoneType: "LARANGAN" | "KORIDOR_PENERTIBAN" | "LAPORAN_BERTUAN";
-        ZoneUpdateRequest: {
-            /** Format: int32 */
-            bufferM?: number;
-            name?: string;
-            note?: string;
-            status?: components["schemas"]["ZoneStatus"];
-            /** Format: date-time */
-            validFrom?: string;
-            /** Format: date-time */
-            validTo?: string;
-        };
-        ZoneView: {
-            geometry: {
-                [key: string]: unknown;
-            };
-            /** Format: uuid */
-            id: string;
-            kind: components["schemas"]["ZoneType"];
-            name: string;
-            /** Format: date-time */
-            validFrom: string;
-            /** Format: date-time */
-            validTo?: string;
         };
     };
     responses: never;
@@ -2425,128 +2272,6 @@ export interface operations {
             };
         };
     };
-    listZones: {
-        parameters: {
-            query?: {
-                page?: number | null;
-                size?: number | null;
-                kind?: components["schemas"]["ZoneType"];
-                status?: components["schemas"]["ZoneStatus"];
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["PageViewAdminZoneView"];
-                };
-            };
-        };
-    };
-    createZone: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ZoneRequest"];
-            };
-        };
-        responses: {
-            /** @description Created */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["AdminZoneView"];
-                };
-            };
-        };
-    };
-    importZones: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: {
-            content: {
-                "multipart/form-data": {
-                    /** Format: binary */
-                    file: string;
-                };
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["ImportResult"];
-                };
-            };
-        };
-    };
-    deleteZone: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description No Content */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    updateZone: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ZoneUpdateRequest"];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["AdminZoneView"];
-                };
-            };
-        };
-    };
     consumeLoginLink: {
         parameters: {
             query?: never;
@@ -2998,28 +2723,6 @@ export interface operations {
             };
         };
     };
-    zones: {
-        parameters: {
-            query: {
-                bbox: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["ZoneView"][];
-                };
-            };
-        };
-    };
     revokeConsent: {
         parameters: {
             query?: never;
@@ -3075,28 +2778,6 @@ export interface operations {
         responses: {
             /** @description No Content */
             204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    flagSpot: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["FlagRequest"];
-            };
-        };
-        responses: {
-            /** @description Accepted */
-            202: {
                 headers: {
                     [name: string]: unknown;
                 };

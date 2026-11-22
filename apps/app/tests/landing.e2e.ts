@@ -29,7 +29,7 @@ test('client navigation moves focus to the page heading', async ({ page }) => {
 
 test('sections fade in as the visitor scrolls down', async ({ page }) => {
 	await page.goto('/');
-	const heading = page.getByRole('heading', { level: 2, name: messages['landing.legal.title'] });
+	const heading = page.getByRole('heading', { level: 2, name: messages['landing.heat.title'] });
 	const block = heading.locator('..');
 	await expect(block).toHaveAttribute('data-reveal', 'hidden');
 

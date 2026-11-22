@@ -7,8 +7,8 @@
 	const STAGGER_MS = 90;
 	const points = [
 		{ icon: 'down', title: 'landing.problem.point1.title', body: 'landing.problem.point1.body' },
-		{ icon: 'whistle', title: 'landing.problem.point2.title', body: 'landing.problem.point2.body' },
-		{ icon: 'clock', title: 'landing.problem.point3.title', body: 'landing.problem.point3.body' }
+		{ icon: 'clock', title: 'landing.problem.point2.title', body: 'landing.problem.point2.body' },
+		{ icon: 'navigate', title: 'landing.problem.point3.title', body: 'landing.problem.point3.body' }
 	] as const;
 </script>
 
