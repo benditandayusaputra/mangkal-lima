@@ -7,7 +7,6 @@ import {
 	addReportReason,
 	createReport,
 	fetchPlan,
-	fetchSessionUser,
 	markSoldOut,
 	takeDayOff,
 	type Plan,
@@ -51,14 +50,6 @@ export class VendorSession {
 		await savePlan(plan, this.now);
 	}
 
-	async loadUser(): Promise<void> {
-		try {
-			this.displayName = (await fetchSessionUser()).displayName;
-		} catch {
-			this.displayName = undefined;
-		}
-	}
-
 	reportedValue(stopId: string): ReportValue | undefined {
 		const queued = this.pending.find((item) => item.planStopId === stopId);
 		return (
@@ -82,11 +73,12 @@ export class VendorSession {
 		await this.flush();
 	}
 
-	async flush(): Promise<void> {
+	async flush(): Promise<number> {
 		try {
 			const result = await flushReports(reportStore, sender);
 			for (const sent of result.sent)
 				this.#markReported(sent.planStopId, sent.value, sent.reportId);
+			return result.sent.length;
 		} finally {
 			this.pending = await reportStore.all();
 		}

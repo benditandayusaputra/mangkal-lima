@@ -11,7 +11,7 @@
 		<div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr]">
 			<div class="flex max-w-sm flex-col gap-4 sm:col-span-2 lg:col-span-1">
 				<a href={resolve('/(public)')} aria-label={t('nav.home')} class="self-start">
-					<img src="/logo-dark.png" alt="" width="123" height="40" loading="lazy" />
+					<img src="/logo-dark.webp" alt="" width="123" height="40" loading="lazy" />
 				</a>
 				<p class="text-[15px] leading-relaxed">{t('app.description')}</p>
 			</div>

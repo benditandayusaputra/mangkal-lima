@@ -52,7 +52,7 @@ Stack: SvelteKit 2, Svelte 5 (runes), TypeScript strict, Tailwind, `adapter-stat
 
 ## Performa
 
-- JS awal `/p` maksimal 80 KB gzip. LCP di bawah 2,5 detik pada Slow 4G. CLS di bawah 0,1.
+- JS awal `/p` maksimal 80 KB gzip (dicek `tests/bundle.e2e.ts`); Lighthouse CI menjaga performa 85 dan aksesibilitas 95. LCP di bawah 2,5 detik pada Slow 4G. CLS di bawah 0,1.
 - MapLibre dan h3-js hanya lewat dynamic import di rute peta dan simulator.
 - Font sistem, tanpa unduh font. Gambar WebP atau AVIF dengan ukuran eksplisit.
 - Geser jam di peta di-debounce 150 ms.
@@ -79,5 +79,6 @@ npm run check
 npm run lint
 npm run test
 npm run test:e2e
+npm run lighthouse
 npm run build
 ```

@@ -14,7 +14,6 @@ export type History = Schemas['HistoryView'];
 export type HistoryDay = Schemas['HistoryDay'];
 export type HistoryVisit = Schemas['HistoryVisit'];
 export type GeoPoint = Schemas['GeoPoint'];
-export type SessionUser = Schemas['SessionUser'];
 export type ProductType = Schemas['ProductType'];
 export type VehicleType = Schemas['VehicleType'];
 export type WorkDay = VendorSettings['workDays'][number];
@@ -34,10 +33,6 @@ export const VEHICLES: readonly VehicleType[] = ['GEROBAK', 'SEPEDA', 'MOTOR'];
 function present<T>(data: T | undefined): T {
 	if (data === undefined) throw new Error('Empty API response');
 	return data;
-}
-
-export async function fetchSessionUser(): Promise<SessionUser> {
-	return present((await api.GET('/api/v1/auth/me')).data);
 }
 
 export async function fetchPlan(): Promise<Plan> {

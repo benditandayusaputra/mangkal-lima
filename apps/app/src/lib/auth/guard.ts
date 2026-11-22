@@ -2,21 +2,27 @@ import { redirect } from '@sveltejs/kit';
 import { resolve } from '$app/paths';
 import { ApiError } from '#lib/api/errors.ts';
 import { fetchMe, type Role, type SessionUser } from './auth-api';
-import { redirectFor } from './roles';
+import { redirectFor, type HomeRoute } from './roles';
 
 const SEE_OTHER = 303;
 
-export async function requireRole(allowed: readonly Role[]): Promise<SessionUser | undefined> {
-	let user: SessionUser;
+export interface RoleCheck {
+	readonly user?: SessionUser;
+	readonly target?: HomeRoute | '/(public)/masuk';
+}
+
+export async function checkRole(allowed: readonly Role[]): Promise<RoleCheck> {
 	try {
-		user = await fetchMe();
+		const user = await fetchMe();
+		return { user, target: redirectFor(user, allowed) };
 	} catch (error) {
-		if (error instanceof ApiError && error.code === 'UNAUTHENTICATED') {
-			redirect(SEE_OTHER, resolve('/(public)/masuk'));
-		}
-		return undefined;
+		const signedOut = error instanceof ApiError && error.code === 'UNAUTHENTICATED';
+		return signedOut ? { target: '/(public)/masuk' } : {};
 	}
-	const target = redirectFor(user, allowed);
+}
+
+export async function requireRole(allowed: readonly Role[]): Promise<SessionUser | undefined> {
+	const { user, target } = await checkRole(allowed);
 	if (target !== undefined) redirect(SEE_OTHER, resolve(target));
 	return user;
 }

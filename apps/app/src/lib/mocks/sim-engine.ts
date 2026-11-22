@@ -8,7 +8,8 @@ import type {
 	SimSessionView,
 	SimTurn
 } from '#lib/features/coba/sim-api.ts';
-import type { Plan, PlanStop, SessionUser } from '#lib/features/pedagang/vendor-api.ts';
+import type { SessionUser } from '#lib/auth/auth-api.ts';
+import type { Plan, PlanStop } from '#lib/features/pedagang/vendor-api.ts';
 import { EXAMPLE_ANCHOR_DATE } from './routes';
 
 const TEMPLATE_PLAN = planExample.body as Plan;

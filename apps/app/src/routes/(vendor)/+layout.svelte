@@ -1,5 +1,8 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { goto } from '$app/navigation';
+	import { resolve } from '$app/paths';
+	import { checkRole } from '#lib/auth/guard.ts';
 	import VendorNav from '#lib/features/pedagang/VendorNav.svelte';
 	import {
 		VendorSession,
@@ -13,13 +16,19 @@
 	const session = new VendorSession();
 	provideVendorSession(session);
 
+	async function guard(): Promise<void> {
+		const { user, target } = await checkRole(['VENDOR']);
+		if (target !== undefined) await goto(resolve(target), { replaceState: true });
+		else session.displayName = user?.displayName;
+	}
+
 	async function sync(): Promise<void> {
-		await session.flush();
-		await session.refresh();
+		const [sent] = await Promise.all([session.flush(), session.refresh()]);
+		if (sent > 0) await session.refresh();
 	}
 
 	onMount(() => {
-		void session.loadUser();
+		void guard();
 		void sync();
 		const timer = setInterval(() => {
 			session.tick();

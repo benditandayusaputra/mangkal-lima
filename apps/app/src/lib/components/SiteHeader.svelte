@@ -18,8 +18,8 @@
 			aria-label={t('nav.home')}
 			class="flex items-center gap-2 text-ink no-underline hover:text-ink"
 		>
-			<img src="/logo.png" alt="" width="123" height="40" class="dark:hidden" />
-			<img src="/logo-dark.png" alt="" width="123" height="40" class="hidden dark:block" />
+			<img src="/logo.webp" alt="" width="123" height="40" class="dark:hidden" />
+			<img src="/logo-dark.webp" alt="" width="123" height="40" class="hidden dark:block" />
 		</a>
 		<div class="flex items-center gap-1">
 			<nav aria-label={t('nav.main')} class="flex items-center">

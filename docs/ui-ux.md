@@ -50,7 +50,7 @@ Semua warna ada di `apps/app/src/lib/styles/tokens.css` sebagai token Tailwind (
 
 - Kunjungan pertama mengikuti pengaturan tema di perangkat. Pengguna bisa menggantinya lewat tombol bulan atau matahari di header publik ("Tema gelap"), dan pilihannya diingat di perangkat itu, termasuk di `/p`.
 - Tema tidak boleh berkedip saat halaman dibuka: tampilan langsung muncul dalam tema yang benar.
-- Komponen cukup memakai token; token gelap ada di blok `[data-theme='dark']` di `tokens.css`. Pengecualian memakai varian `dark:`, misalnya logo terang (`logo.png`) dan logo bertulisan terang untuk latar gelap (`logo-dark.png`).
+- Komponen cukup memakai token; token gelap ada di blok `[data-theme='dark']` di `tokens.css`. Pengecualian memakai varian `dark:`, misalnya logo terang (`logo.webp`) dan logo bertulisan terang untuk latar gelap (`logo-dark.webp`).
 - Ilustrasi yang berdiri di atas latar halaman diberi panel terang di tema gelap: `dark:rounded-[2.5rem] dark:bg-art-mint dark:p-5`.
 - Footer selalu gelap di kedua tema.
 
