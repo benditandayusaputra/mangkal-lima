@@ -4,7 +4,6 @@ import id.mangkal.common.ApiException;
 import id.mangkal.plan.AudioLinkView;
 import id.mangkal.plan.PlanView;
 import id.mangkal.report.DayOutcomeRequest;
-import id.mangkal.report.FlagRequest;
 import id.mangkal.report.HistoryView;
 import id.mangkal.report.ReportReasonRequest;
 import id.mangkal.report.ReportRequest;
@@ -72,12 +71,6 @@ class MeController {
 
     @PatchMapping("/settings")
     VendorSettings updateSettings(@Valid @RequestBody VendorSettingsUpdate request) {
-        throw ApiException.notImplemented();
-    }
-
-    @PostMapping("/flags")
-    @ResponseStatus(HttpStatus.ACCEPTED)
-    void flagSpot(@Valid @RequestBody FlagRequest request) {
         throw ApiException.notImplemented();
     }
 

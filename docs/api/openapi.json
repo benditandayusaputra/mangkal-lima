@@ -908,173 +908,6 @@
         "tags" : [ "admin-user-controller" ]
       }
     },
-    "/api/v1/admin/zones" : {
-      "get" : {
-        "operationId" : "listZones",
-        "parameters" : [ {
-          "in" : "query",
-          "name" : "page",
-          "required" : false,
-          "schema" : {
-            "type" : [ "integer", "null" ],
-            "format" : "int32",
-            "minimum" : 0
-          }
-        }, {
-          "in" : "query",
-          "name" : "size",
-          "required" : false,
-          "schema" : {
-            "type" : [ "integer", "null" ],
-            "format" : "int32",
-            "maximum" : 100,
-            "minimum" : 1
-          }
-        }, {
-          "in" : "query",
-          "name" : "kind",
-          "required" : false,
-          "schema" : {
-            "$ref" : "#/components/schemas/ZoneType"
-          }
-        }, {
-          "in" : "query",
-          "name" : "status",
-          "required" : false,
-          "schema" : {
-            "$ref" : "#/components/schemas/ZoneStatus"
-          }
-        } ],
-        "responses" : {
-          "200" : {
-            "content" : {
-              "*/*" : {
-                "schema" : {
-                  "$ref" : "#/components/schemas/PageViewAdminZoneView"
-                }
-              }
-            },
-            "description" : "OK"
-          }
-        },
-        "tags" : [ "admin-zone-controller" ]
-      },
-      "post" : {
-        "operationId" : "createZone",
-        "requestBody" : {
-          "content" : {
-            "application/json" : {
-              "schema" : {
-                "$ref" : "#/components/schemas/ZoneRequest"
-              }
-            }
-          },
-          "required" : true
-        },
-        "responses" : {
-          "201" : {
-            "content" : {
-              "*/*" : {
-                "schema" : {
-                  "$ref" : "#/components/schemas/AdminZoneView"
-                }
-              }
-            },
-            "description" : "Created"
-          }
-        },
-        "tags" : [ "admin-zone-controller" ]
-      }
-    },
-    "/api/v1/admin/zones/import" : {
-      "post" : {
-        "operationId" : "importZones",
-        "requestBody" : {
-          "content" : {
-            "multipart/form-data" : {
-              "schema" : {
-                "type" : "object",
-                "properties" : {
-                  "file" : {
-                    "type" : "string",
-                    "format" : "binary"
-                  }
-                },
-                "required" : [ "file" ]
-              }
-            }
-          }
-        },
-        "responses" : {
-          "200" : {
-            "content" : {
-              "*/*" : {
-                "schema" : {
-                  "$ref" : "#/components/schemas/ImportResult"
-                }
-              }
-            },
-            "description" : "OK"
-          }
-        },
-        "tags" : [ "admin-zone-controller" ]
-      }
-    },
-    "/api/v1/admin/zones/{id}" : {
-      "delete" : {
-        "operationId" : "deleteZone",
-        "parameters" : [ {
-          "in" : "path",
-          "name" : "id",
-          "required" : true,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        } ],
-        "responses" : {
-          "204" : {
-            "description" : "No Content"
-          }
-        },
-        "tags" : [ "admin-zone-controller" ]
-      },
-      "patch" : {
-        "operationId" : "updateZone",
-        "parameters" : [ {
-          "in" : "path",
-          "name" : "id",
-          "required" : true,
-          "schema" : {
-            "type" : "string",
-            "format" : "uuid"
-          }
-        } ],
-        "requestBody" : {
-          "content" : {
-            "application/json" : {
-              "schema" : {
-                "$ref" : "#/components/schemas/ZoneUpdateRequest"
-              }
-            }
-          },
-          "required" : true
-        },
-        "responses" : {
-          "200" : {
-            "content" : {
-              "*/*" : {
-                "schema" : {
-                  "$ref" : "#/components/schemas/AdminZoneView"
-                }
-              }
-            },
-            "description" : "OK"
-          }
-        },
-        "tags" : [ "admin-zone-controller" ]
-      }
-    },
     "/api/v1/auth/link/consume" : {
       "post" : {
         "operationId" : "consumeLoginLink",
@@ -1640,36 +1473,6 @@
         "tags" : [ "map-controller" ]
       }
     },
-    "/api/v1/map/zones" : {
-      "get" : {
-        "operationId" : "zones",
-        "parameters" : [ {
-          "in" : "query",
-          "name" : "bbox",
-          "required" : true,
-          "schema" : {
-            "type" : "string",
-            "pattern" : "^-?\\d+(\\.\\d+)?(,-?\\d+(\\.\\d+)?){3}$"
-          }
-        } ],
-        "responses" : {
-          "200" : {
-            "content" : {
-              "*/*" : {
-                "schema" : {
-                  "type" : "array",
-                  "items" : {
-                    "$ref" : "#/components/schemas/ZoneView"
-                  }
-                }
-              }
-            },
-            "description" : "OK"
-          }
-        },
-        "tags" : [ "map-controller" ]
-      }
-    },
     "/api/v1/me" : {
       "delete" : {
         "operationId" : "revokeConsent",
@@ -1724,27 +1527,6 @@
         "responses" : {
           "204" : {
             "description" : "No Content"
-          }
-        },
-        "tags" : [ "me-controller" ]
-      }
-    },
-    "/api/v1/me/flags" : {
-      "post" : {
-        "operationId" : "flagSpot",
-        "requestBody" : {
-          "content" : {
-            "application/json" : {
-              "schema" : {
-                "$ref" : "#/components/schemas/FlagRequest"
-              }
-            }
-          },
-          "required" : true
-        },
-        "responses" : {
-          "202" : {
-            "description" : "Accepted"
           }
         },
         "tags" : [ "me-controller" ]
@@ -2372,47 +2154,6 @@
         },
         "required" : [ "disabled", "displayName", "email", "hasPasskey", "id", "role" ]
       },
-      "AdminZoneView" : {
-        "type" : "object",
-        "properties" : {
-          "bufferM" : {
-            "type" : "integer",
-            "format" : "int32"
-          },
-          "geometry" : {
-            "type" : "object",
-            "additionalProperties" : { }
-          },
-          "id" : {
-            "type" : "string",
-            "format" : "uuid"
-          },
-          "kind" : {
-            "$ref" : "#/components/schemas/ZoneType"
-          },
-          "name" : {
-            "type" : "string"
-          },
-          "note" : {
-            "type" : "string"
-          },
-          "source" : {
-            "$ref" : "#/components/schemas/ZoneSource"
-          },
-          "status" : {
-            "$ref" : "#/components/schemas/ZoneStatus"
-          },
-          "validFrom" : {
-            "type" : "string",
-            "format" : "date-time"
-          },
-          "validTo" : {
-            "type" : "string",
-            "format" : "date-time"
-          }
-        },
-        "required" : [ "bufferM", "geometry", "id", "kind", "name", "source", "status", "validFrom" ]
-      },
       "AgeGroup" : {
         "type" : "string",
         "enum" : [ "UNDER_60", "AGE_60_PLUS" ]
@@ -2440,7 +2181,7 @@
       },
       "AnalysisActionType" : {
         "type" : "string",
-        "enum" : [ "TURUNKAN_PRIORITAS", "TANDAI_SAINGAN", "USULKAN_ZONA", "ABAIKAN" ]
+        "enum" : [ "TURUNKAN_PRIORITAS", "TANDAI_SAINGAN", "ABAIKAN" ]
       },
       "AnalysisActionView" : {
         "type" : "object",
@@ -2840,22 +2581,6 @@
         },
         "required" : [ "center", "demandMultiplier", "endsAt", "id", "name", "radiusM", "startsAt" ]
       },
-      "FlagKind" : {
-        "type" : "string",
-        "enum" : [ "DILARANG", "PUNGUTAN" ]
-      },
-      "FlagRequest" : {
-        "type" : "object",
-        "properties" : {
-          "kind" : {
-            "$ref" : "#/components/schemas/FlagKind"
-          },
-          "location" : {
-            "$ref" : "#/components/schemas/GeoPoint"
-          }
-        },
-        "required" : [ "kind", "location" ]
-      },
       "GeoPoint" : {
         "type" : "object",
         "properties" : {
@@ -3155,7 +2880,7 @@
       },
       "ModerationKind" : {
         "type" : "string",
-        "enum" : [ "ZONE_REPORT", "FLAGGED_REPORT" ]
+        "enum" : [ "FLAGGED_REPORT" ]
       },
       "PageViewAdminUserView" : {
         "type" : "object",
@@ -3164,22 +2889,6 @@
             "type" : "array",
             "items" : {
               "$ref" : "#/components/schemas/AdminUserView"
-            }
-          },
-          "total" : {
-            "type" : "integer",
-            "format" : "int64"
-          }
-        },
-        "required" : [ "items", "total" ]
-      },
-      "PageViewAdminZoneView" : {
-        "type" : "object",
-        "properties" : {
-          "items" : {
-            "type" : "array",
-            "items" : {
-              "$ref" : "#/components/schemas/AdminZoneView"
             }
           },
           "total" : {
@@ -4204,116 +3913,6 @@
           }
         },
         "required" : [ "date", "id", "status" ]
-      },
-      "ZoneRequest" : {
-        "type" : "object",
-        "properties" : {
-          "bufferM" : {
-            "type" : "integer",
-            "format" : "int32",
-            "maximum" : 500,
-            "minimum" : 0
-          },
-          "geometry" : {
-            "type" : "object",
-            "additionalProperties" : { },
-            "minProperties" : 1
-          },
-          "kind" : {
-            "$ref" : "#/components/schemas/ZoneType"
-          },
-          "name" : {
-            "type" : "string",
-            "maxLength" : 120,
-            "minLength" : 0
-          },
-          "note" : {
-            "type" : "string",
-            "maxLength" : 280,
-            "minLength" : 0
-          },
-          "validFrom" : {
-            "type" : "string",
-            "format" : "date-time"
-          },
-          "validTo" : {
-            "type" : "string",
-            "format" : "date-time"
-          }
-        },
-        "required" : [ "bufferM", "geometry", "kind", "name" ]
-      },
-      "ZoneSource" : {
-        "type" : "string",
-        "enum" : [ "OSM", "ADMIN", "REPORT" ]
-      },
-      "ZoneStatus" : {
-        "type" : "string",
-        "enum" : [ "ACTIVE", "PENDING", "REJECTED" ]
-      },
-      "ZoneType" : {
-        "type" : "string",
-        "enum" : [ "LARANGAN", "KORIDOR_PENERTIBAN", "LAPORAN_BERTUAN" ]
-      },
-      "ZoneUpdateRequest" : {
-        "type" : "object",
-        "properties" : {
-          "bufferM" : {
-            "type" : "integer",
-            "format" : "int32",
-            "maximum" : 500,
-            "minimum" : 0
-          },
-          "name" : {
-            "type" : "string",
-            "maxLength" : 120,
-            "minLength" : 1
-          },
-          "note" : {
-            "type" : "string",
-            "maxLength" : 280,
-            "minLength" : 0
-          },
-          "status" : {
-            "$ref" : "#/components/schemas/ZoneStatus"
-          },
-          "validFrom" : {
-            "type" : "string",
-            "format" : "date-time"
-          },
-          "validTo" : {
-            "type" : "string",
-            "format" : "date-time"
-          }
-        }
-      },
-      "ZoneView" : {
-        "type" : "object",
-        "properties" : {
-          "geometry" : {
-            "type" : "object",
-            "additionalProperties" : { }
-          },
-          "id" : {
-            "type" : "string",
-            "format" : "uuid"
-          },
-          "kind" : {
-            "$ref" : "#/components/schemas/ZoneType"
-          },
-          "name" : {
-            "type" : "string"
-          },
-          "validFrom" : {
-            "type" : "string",
-            "format" : "date-time"
-          },
-          "validTo" : {
-            "type" : "string",
-            "format" : "date-time"
-          }
-        },
-        "required" : [ "geometry", "id", "kind", "name", "validFrom" ]
       }
     }
   }
