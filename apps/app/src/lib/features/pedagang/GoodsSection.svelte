@@ -2,7 +2,14 @@
 	import { t } from '#lib/i18n/messages.ts';
 	import SettingsCard from './SettingsCard.svelte';
 	import type { SaveState } from './settings-state.svelte';
-	import type { ProductType, SettingsUpdate, VehicleType, VendorSettings } from './vendor-api';
+	import {
+		PRODUCTS,
+		VEHICLES,
+		type ProductType,
+		type SettingsUpdate,
+		type VehicleType,
+		type VendorSettings
+	} from './vendor-api';
 
 	interface Props {
 		readonly settings: VendorSettings;
@@ -11,16 +18,6 @@
 	}
 
 	const { settings, save, onsave }: Props = $props();
-
-	const PRODUCTS: readonly ProductType[] = [
-		'KOPI',
-		'MINUMAN',
-		'JAJANAN',
-		'MAKANAN_BERAT',
-		'BUAH',
-		'LAINNYA'
-	];
-	const VEHICLES: readonly VehicleType[] = ['GEROBAK', 'SEPEDA', 'MOTOR'];
 
 	let editing = $state(false);
 	let product = $state<ProductType>('KOPI');

@@ -3,7 +3,9 @@
 	import Icon from '#lib/components/Icon.svelte';
 	import GoodsSection from '#lib/features/pedagang/GoodsSection.svelte';
 	import LeaveSection from '#lib/features/pedagang/LeaveSection.svelte';
+	import PasskeySection from '#lib/features/pedagang/PasskeySection.svelte';
 	import PlanNotice from '#lib/features/pedagang/PlanNotice.svelte';
+	import SignOutSection from '#lib/features/pedagang/SignOutSection.svelte';
 	import SettingsCard from '#lib/features/pedagang/SettingsCard.svelte';
 	import SwitchSection from '#lib/features/pedagang/SwitchSection.svelte';
 	import WorkHoursSection from '#lib/features/pedagang/WorkHoursSection.svelte';
@@ -89,6 +91,8 @@
 			</button>
 		</SettingsCard>
 		<h2 class="text-[17px] text-ink-muted">{t('vendor.settings.account')}</h2>
+		<PasskeySection />
+		<SignOutSection />
 		<LeaveSection save={prefs.stateOf('leave')} onleave={() => void prefs.leave()} />
 	{/if}
 </div>

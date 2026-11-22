@@ -5,7 +5,7 @@
 	const { children }: LayoutProps = $props();
 </script>
 
-<SiteHeader />
+<SiteHeader signedIn />
 <main id="main" tabindex="-1" class="mx-auto max-w-6xl p-6">
 	{@render children()}
 </main>

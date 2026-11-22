@@ -4,6 +4,12 @@ declare global {
 	interface ImportMetaEnv {
 		readonly VITE_API_MOCK?: string;
 	}
+
+	namespace App {
+		interface PageState {
+			registered?: boolean;
+		}
+	}
 }
 
 export {};

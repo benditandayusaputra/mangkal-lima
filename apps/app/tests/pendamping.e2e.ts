@@ -1,0 +1,111 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test, type Page } from '@playwright/test';
+import messages from '../src/lib/i18n/id.json' with { type: 'json' };
+import { COMPANION, DARTO_ID, mockAuthApi } from './auth-api-mock';
+import { problem } from './vendor-api-mock';
+
+const BLOCKING_IMPACTS = new Set(['serious', 'critical']);
+const HOME = { latitude: -6.2297, longitude: 106.8532 };
+
+async function expectNoBlockingViolations(page: Page): Promise<void> {
+	await expect(page).toHaveTitle(/Mangkal/);
+	const { violations } = await new AxeBuilder({ page }).exclude('.maplibregl-canvas').analyze();
+	expect(violations.filter((v) => BLOCKING_IMPACTS.has(v.impact ?? ''))).toEqual([]);
+}
+
+test('the vendor list shows today and passkey status', async ({ page }) => {
+	await mockAuthApi(page, COMPANION);
+	await page.goto('/pendamping');
+	await expect(page.getByText(messages['companion.status.DAY_OFF'])).toBeVisible();
+	await expect(page.getByText(messages['companion.passkey.no'])).toBeVisible();
+	await expectNoBlockingViolations(page);
+	await page.evaluate(() => {
+		document.documentElement.setAttribute('data-theme', 'dark');
+	});
+	await expectNoBlockingViolations(page);
+});
+
+test('an empty list explains the next step', async ({ page }) => {
+	await mockAuthApi(page, COMPANION);
+	await page.route(/\/api\/v1\/companion\/vendors\?/, (route) =>
+		route.fulfill({ json: { items: [], total: 0 } })
+	);
+	await page.goto('/pendamping');
+	await expect(page.getByText(messages['companion.empty'])).toBeVisible();
+	await expect(page.getByRole('link', { name: messages['companion.add'] })).toBeVisible();
+});
+
+test(
+	'a companion registers a vendor with consent',
+	{ tag: '@smoke' },
+	async ({ page, context }) => {
+		await context.grantPermissions(['geolocation']);
+		await context.setGeolocation(HOME);
+		const auth = await mockAuthApi(page, COMPANION);
+		await page.goto('/pendamping/baru');
+		await expectNoBlockingViolations(page);
+
+		await page.getByRole('button', { name: /Daftarkan/ }).click();
+		await expect(page.getByRole('alert')).toHaveText(messages['errors.validationFailed']);
+		await expect(page.getByText(messages['companion.form.error.consent'])).toBeVisible();
+
+		await page.getByLabel(messages['companion.form.nickname']).fill('Pak Darto');
+		await page.getByText(messages['product.KOPI'], { exact: true }).click();
+		await page.getByText(messages['vehicle.SEPEDA'], { exact: true }).click();
+		await page.getByText(messages['age.AGE_60_PLUS'], { exact: true }).click();
+		await page.getByRole('button', { name: messages['companion.form.homeHere'] }).click();
+		await expect(page.getByText(messages['companion.form.homeSet'])).toBeVisible();
+		await page.getByLabel(messages['companion.form.phone']).fill('0812 3456 7890');
+		await page.getByLabel(messages['companion.form.consentWhatsapp']).check();
+		await page.getByLabel(messages['companion.form.consentData']).check();
+		await page.getByRole('button', { name: 'Daftarkan Pak Darto' }).click();
+
+		await expect(page.getByText(messages['companion.detail.registered'])).toBeVisible();
+		const sent = auth.calls.find(
+			(call) => call.method === 'POST' && call.path === '/api/v1/companion/vendors'
+		);
+		expect(sent?.body).toMatchObject({
+			nickname: 'Pak Darto',
+			product: 'KOPI',
+			waPhone: '+6281234567890',
+			home: { lat: HOME.latitude, lng: HOME.longitude },
+			consentDataProcessing: true,
+			consentWhatsapp: true
+		});
+	}
+);
+
+test('the detail page sends a login link and shows the QR', async ({ page }) => {
+	await mockAuthApi(page, COMPANION);
+	await page.goto(`/pendamping/${DARTO_ID}`);
+	await expect(page.getByRole('heading', { level: 1, name: 'Pak Darto' })).toBeVisible();
+	await expectNoBlockingViolations(page);
+
+	await page.getByRole('button', { name: messages['companion.link.send'] }).click();
+	await expect(page.getByText(messages['companion.link.sent'])).toBeVisible();
+	await page.getByRole('button', { name: messages['companion.link.qr'] }).click();
+	await expect(page.getByRole('img', { name: /Kode QR tautan masuk Pak Darto/ })).toBeVisible();
+	await expectNoBlockingViolations(page);
+});
+
+test('a lost phone can have its passkeys revoked', { tag: '@ec-32' }, async ({ page }) => {
+	const auth = await mockAuthApi(page, COMPANION);
+	await page.goto(`/pendamping/${DARTO_ID}`);
+	await page.getByRole('button', { name: messages['companion.revoke.action'] }).click();
+	await page.getByRole('button', { name: messages['companion.revoke.yes'] }).click();
+	await expect(page.getByText(messages['companion.revoke.done'])).toBeVisible();
+	expect(
+		auth.calls.some((call) => call.method === 'DELETE' && call.path.endsWith('/passkeys'))
+	).toBe(true);
+});
+
+test("another companion's vendor is not found", { tag: '@ec-19' }, async ({ page }) => {
+	await mockAuthApi(page, COMPANION);
+	await page.route('**/api/v1/companion/vendors/*', (route) =>
+		route.fulfill(problem(404, 'NOT_FOUND'))
+	);
+	await page.goto('/pendamping/01936b2e-0000-7000-8000-000000000000');
+	await expect(
+		page.getByRole('heading', { level: 1, name: messages['companion.detail.notFound'] })
+	).toBeVisible();
+});

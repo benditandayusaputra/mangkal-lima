@@ -16,6 +16,12 @@ const LONG_DAY = new Intl.DateTimeFormat('id-ID', {
 	month: 'long',
 	timeZone: TIME_ZONE
 });
+const FULL_DATE = new Intl.DateTimeFormat('id-ID', {
+	day: 'numeric',
+	month: 'long',
+	year: 'numeric',
+	timeZone: TIME_ZONE
+});
 const ISO_DATE = new Intl.DateTimeFormat('en-CA', { timeZone: TIME_ZONE });
 const CLOCK = new Intl.DateTimeFormat('id-ID', {
 	hour: '2-digit',
@@ -42,6 +48,10 @@ export function clockLabel(clock: string): string {
 
 export function dayLabel(date: string, long = false): string {
 	return (long ? LONG_DAY : SHORT_DAY).format(new Date(`${date}${NOON}`));
+}
+
+export function fullDate(instant: string): string {
+	return FULL_DATE.format(new Date(instant));
 }
 
 export function jakartaDate(now: number): string {

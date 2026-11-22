@@ -25,7 +25,7 @@ export default defineConfig(
 			'no-undef': 'off',
 			'@typescript-eslint/no-explicit-any': 'error',
 			'@typescript-eslint/no-non-null-assertion': 'error',
-			'prefer-const': 'error',
+			'prefer-const': ['error', { destructuring: 'all' }],
 			'max-lines': ['error', { max: 300, skipBlankLines: true }],
 			'max-lines-per-function': ['error', { max: 30, skipBlankLines: true, skipComments: true }],
 			'max-params': ['error', 4],

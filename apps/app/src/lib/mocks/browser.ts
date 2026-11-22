@@ -1,6 +1,7 @@
 import { http, HttpResponse, type HttpHandler } from 'msw';
 import { setupWorker } from 'msw/browser';
 import { EXAMPLE_ANCHOR_DATE, shiftDates, toMockRoute, type MockRoute } from './routes';
+import { authHandlers } from './auth-handlers';
 import { simHandlers } from './sim-handlers';
 
 const NO_CONTENT = 204;
@@ -28,5 +29,7 @@ export async function startMocking(): Promise<void> {
 		toHandler(toMockRoute(source, example))
 	);
 	const shift = (body: unknown) => shiftDates(body, EXAMPLE_ANCHOR_DATE, today);
-	await setupWorker(...simHandlers(shift), ...handlers).start({ onUnhandledFrame: 'bypass' });
+	await setupWorker(...authHandlers(), ...simHandlers(shift), ...handlers).start({
+		onUnhandledFrame: 'bypass'
+	});
 }

@@ -55,11 +55,11 @@ Jalur frontend memegang `apps/app`. Rujukan utamanya PRD bagian 8 (rute), 9 (kon
 - [ ] Laporan ganda mengembalikan `409 CONFLICT` dan alasan setelah 24 jam mengembalikan `REASON_WINDOW_CLOSED`; antrean luring membuang laporan dengan kode itu
 - [ ] Field nullable dari API (misalnya `reported`, `reason`, `outcome`) dikirim `null`, tetapi tipe OpenAPI menandainya opsional. Pertimbangkan `nullable` di kontrak supaya tipe frontend tepat
 - [ ] `GET /api/v1/me/plan/audio`: URL bertanda tangan asli dan strategi cache-first di service worker diuji dengan audio nyata
-- [ ] Penjaga sesi grup `(vendor)` di `+layout.ts` (F4.3): `UNAUTHENTICATED` saat ini hanya menampilkan pesan sesi habis, belum mengarahkan ke `/masuk`
+- [x] Penjaga sesi grup `(vendor)` di `+layout.ts` (F4.3): `UNAUTHENTICATED` saat ini hanya menampilkan pesan sesi habis, belum mengarahkan ke `/masuk`
 - [ ] Sapaan memakai `displayName` dari `GET /api/v1/auth/me`; cek isinya untuk pedagang (nama panggilan)
 - [x] Alasan `DILARANG_ATAU_PUNGUTAN` cukup disimpan sebagai alasan; alur FR-39 dan `POST /api/v1/me/flags` dihapus dari PRD
 - [ ] Riwayat: hari ini perlu ada di `GET /api/v1/me/history` supaya pertanyaan hasil akhir hari tidak muncul lagi setelah dijawab
-- [ ] Passkey di `/p/atur` (F4.5) dan pengosongan IndexedDB saat logout (`clearOfflineData`, F4)
+- [x] Passkey di `/p/atur` (F4.5) dan pengosongan IndexedDB saat logout (`clearOfflineData`, F4)
 - Keterangan: mock MSW menggeser semua tanggal contoh dari 25 November ke hari ini supaya demo selalu tampil sebagai jadwal hari ini. Hanya berlaku saat `VITE_API_MOCK=1`
 
 - [ ] **Selesai bila:** semua bagian jalan dengan mock, lalu pindah ke API asli setelah `contract-v1` tanpa mengubah komponen; axe nol pelanggaran serius; bisa dipakai penuh dengan keyboard dan pembaca layar.
@@ -88,13 +88,28 @@ Jalur frontend memegang `apps/app`. Rujukan utamanya PRD bagian 8 (rute), 9 (kon
 
 ## F4. Masuk, daftar, pendamping (Rabu 25 November malam)
 
-- [ ] **F4.1 `/masuk` dan `/daftar`.** Tombol utama "Masuk dengan sidik jari" (passkey). Cadangannya: pedagang meminta tautan masuk lewat WhatsApp, pendamping masuk dengan email dan kata sandi. Admin hanya bisa memakai passkey setelah passkey pertamanya terdaftar. Pesan galat tidak membocorkan apakah sebuah akun ada.
-- [ ] **F4.2 `/m/[token]`.** Menukar token menjadi sesi, menawarkan passkey sekali bila HP mendukung, lalu mengarahkan ke `/p`. Halaman `LINK_EXPIRED` menawarkan tautan baru (EC-18).
-- [ ] **F4.3 Penjaga rute.** `+layout.ts` per grup memanggil endpoint profil sesi, lalu mengarahkan sesuai peran.
-- [ ] **F4.4 Pendamping.** `/pendamping` (daftar pedagang dampingan), `/pendamping/baru` (pendaftaran berbantuan dengan persetujuan eksplisit dan teks UU PDP), `/pendamping/[id]` (jadwal, laporan, riwayat kunjungan 30 hari, kirim ulang tautan masuk, cabut passkey bila HP hilang).
-- [ ] **F4.5 Passkey.** `src/lib/auth/passkey.ts` memakai `@simplewebauthn/browser`: ambil opsi dari `/webauthn/register/options` atau `/webauthn/authenticate/options`, jalankan `startRegistration` atau `startAuthentication`, kirim hasilnya ke `/webauthn/register` (dibungkus `{ publicKey: { credential, label } }`) atau `/login/webauthn`, selalu dengan header CSRF. Tombol hanya tampil bila `PublicKeyCredential` ada dan `isUserVerifyingPlatformAuthenticatorAvailable()` bernilai benar. Kelola passkey di `/p/atur` dan `/akun`. Galat dan pembatalan memakai microcopy PRD bagian 9 (EC-31, EC-35, EC-36).
+- [x] **F4.1 `/masuk` dan `/daftar`.** Tombol utama "Masuk dengan sidik jari" (passkey). Cadangannya: pedagang meminta tautan masuk lewat WhatsApp, pendamping masuk dengan email dan kata sandi. Admin hanya bisa memakai passkey setelah passkey pertamanya terdaftar. Pesan galat tidak membocorkan apakah sebuah akun ada.
+- [x] **F4.2 `/m/[token]`.** Menukar token menjadi sesi, menawarkan passkey sekali bila HP mendukung, lalu mengarahkan ke `/p`. Halaman `LINK_EXPIRED` menawarkan tautan baru (EC-18).
+- [x] **F4.3 Penjaga rute.** `+layout.ts` per grup memanggil endpoint profil sesi, lalu mengarahkan sesuai peran.
+- [x] **F4.4 Pendamping.** `/pendamping` (daftar pedagang dampingan), `/pendamping/baru` (pendaftaran berbantuan dengan persetujuan eksplisit dan teks UU PDP), `/pendamping/[id]` (jadwal, laporan, riwayat kunjungan 30 hari, kirim ulang tautan masuk, cabut passkey bila HP hilang).
+- [x] **F4.5 Passkey.** `src/lib/auth/passkey.ts` memakai `@simplewebauthn/browser`: ambil opsi dari `/webauthn/register/options` atau `/webauthn/authenticate/options`, jalankan `startRegistration` atau `startAuthentication`, kirim hasilnya ke `/webauthn/register` (dibungkus `{ publicKey: { credential, label } }`) atau `/login/webauthn`, selalu dengan header CSRF. Tombol hanya tampil bila `PublicKeyCredential` ada dan `isUserVerifyingPlatformAuthenticatorAvailable()` bernilai benar. Kelola passkey di `/p/atur` dan `/akun`. Galat dan pembatalan memakai microcopy PRD bagian 9 (EC-31, EC-35, EC-36).
 
 - [ ] **Selesai bila:** tautan masuk dari WhatsApp membuka `/p` (G4) dan pendamping bisa mendaftarkan pedagang pilot dari ponsel, dan pedagang pilot bisa masuk lagi dengan sidik jari tanpa tautan baru.
+
+**Catatan integrasi API F4** (semua bagian F4 memakai mock: `docs/api/examples/auth-*.json` dan `companion-*.json` lewat MSW, sesi tiruan di `src/lib/mocks/auth-handlers.ts`, dan passkey diuji dengan authenticator virtual Chromium di Playwright; cek satu per satu saat backend B4 siap):
+
+- [ ] Kontrak belum punya endpoint bagi pedagang untuk meminta tautan masuk dari website (PRD bagian 8 dan batas "3 per jam per nomor" di bagian keamanan). Saat ini "Kirim tautan ke WhatsApp" di `/masuk` hanya menjelaskan cara membuka tautan dari pesan Mangkal atau meminta pendamping. Usulan backend: `POST /api/v1/auth/link/request` dengan nomor WhatsApp, selalu `202` supaya tidak membocorkan nomor terdaftar.
+- [ ] Endpoint WebAuthn bawaan Spring Security (`/webauthn/register/options`, `/webauthn/register`, `/webauthn/authenticate/options`, `/login/webauthn`) tidak ada di OpenAPI; bentuk JSON diambil dari dokumentasi Spring Security 7 (`{ publicKey: { credential, label } }` untuk daftar, `{ authenticated, redirectUrl }` untuk masuk). Cek dengan backend asli, termasuk header CSRF dan `rpId` di profil `dev` (`localhost:5173`).
+- [ ] Mode mock (`VITE_API_MOCK=1`) tidak meniru WebAuthn, sehingga tombol sidik jari di browser dev akan gagal; alurnya hanya teruji di Playwright.
+- [ ] `LINK_EXPIRED` dianggap juga untuk `NOT_FOUND` dan `VALIDATION_FAILED` dari `POST /auth/link/consume`; konfirmasi kode yang dipakai backend untuk token bekas, kedaluwarsa, atau salah.
+- [ ] Galat login `UNAUTHENTICATED`, `NOT_FOUND`, `FORBIDDEN`, dan `VALIDATION_FAILED` ditampilkan dengan satu pesan yang sama; daftar `CONFLICT` juga memakai pesan umum.
+- [ ] Admin dengan `passkeyRequired` dan belum punya passkey diarahkan ke `/akun` setelah masuk; `PASSKEY_REQUIRED` saat login kata sandi tampil sebagai pesan.
+- [ ] Penjaga rute memanggil `GET /auth/me` di setiap grup; galat jaringan tidak memblokir (supaya `/p` tetap jalan luring), hanya `UNAUTHENTICATED` yang mengarahkan ke `/masuk`.
+- [ ] `/pendamping` memuat satu halaman berisi 100 pedagang (`size=100`), belum ada paginasi.
+- [ ] `/pendamping/[id]` baru menampilkan jadwal hari ini; jadwal besok (`?date=`), ubah pengaturan (`PATCH`), dan cabut persetujuan oleh pendamping (`DELETE`, FR-05) belum dibuat.
+- [ ] QR dari `LoginLinkView.qrSvg` ditampilkan sebagai `<img>` data URI (tanpa `{@html}`); CSP `img-src` sudah mengizinkan `data:`.
+- [ ] `/akun`: ganti kata sandi dan "keluar dari semua perangkat" belum ada endpoint-nya di kontrak; yang tersedia hanya keluar dari perangkat ini.
+- [ ] Nomor WhatsApp dinormalkan di frontend ke format `+62` sebelum dikirim; backend tetap memvalidasi pola kontrak.
 
 ## F5. Admin, tentang data, privasi (Kamis 26 November malam)
 

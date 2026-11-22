@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import type { Page, Route } from '@playwright/test';
 
-interface Example {
+export interface Example {
 	readonly method: string;
 	readonly path: string;
 	readonly status: number;
@@ -9,9 +9,12 @@ interface Example {
 }
 
 const EXAMPLES_DIR = new URL('../../../docs/api/examples/', import.meta.url);
-const examples = readdirSync(EXAMPLES_DIR)
-	.filter((name) => name.startsWith('me-'))
-	.map((name) => JSON.parse(readFileSync(new URL(name, EXAMPLES_DIR), 'utf8')) as Example);
+
+export function readExamples(prefix: string): Example[] {
+	return readdirSync(EXAMPLES_DIR)
+		.filter((name) => name.startsWith(prefix))
+		.map((name) => JSON.parse(readFileSync(new URL(name, EXAMPLES_DIR), 'utf8')) as Example);
+}
 
 export const PLAN_DAY = '2026-11-25';
 export const SECOND_STOP = '01936b2e-8c1f-7a3e-9d10-3f2b5c7a9e03';
@@ -40,6 +43,15 @@ export async function mockVendorApi(page: Page): Promise<ApiCall[]> {
 			}
 		})
 	);
+	await routeExamples(page, [...readExamples('me-'), ...readExamples('auth-passkey')], calls);
+	return calls;
+}
+
+export async function routeExamples(
+	page: Page,
+	examples: readonly Example[],
+	calls: ApiCall[]
+): Promise<void> {
 	for (const example of examples) {
 		await page.route(toPattern(example.path), (route: Route) => {
 			const request = route.request();
@@ -54,7 +66,6 @@ export async function mockVendorApi(page: Page): Promise<ApiCall[]> {
 			return route.fulfill({ status: example.status, json: example.body });
 		});
 	}
-	return calls;
 }
 
 export function problem(status: number, code: string) {

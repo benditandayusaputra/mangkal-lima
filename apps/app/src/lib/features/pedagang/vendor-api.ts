@@ -21,6 +21,16 @@ export type WorkDay = VendorSettings['workDays'][number];
 
 export const HISTORY_DAYS = 14;
 
+export const PRODUCTS: readonly ProductType[] = [
+	'KOPI',
+	'MINUMAN',
+	'JAJANAN',
+	'MAKANAN_BERAT',
+	'BUAH',
+	'LAINNYA'
+];
+export const VEHICLES: readonly VehicleType[] = ['GEROBAK', 'SEPEDA', 'MOTOR'];
+
 function present<T>(data: T | undefined): T {
 	if (data === undefined) throw new Error('Empty API response');
 	return data;
