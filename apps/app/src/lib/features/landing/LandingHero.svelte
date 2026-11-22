@@ -8,7 +8,7 @@
 		'flex min-h-14 items-center justify-center gap-2.5 rounded-button px-5 text-[17px] font-bold no-underline';
 </script>
 
-<section class="bg-surface">
+<section class="overflow-hidden bg-surface">
 	<div
 		class="mx-auto grid max-w-6xl items-center gap-9 px-5 pt-9 pb-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]"
 	>
@@ -46,40 +46,13 @@
 				{/each}
 			</ul>
 		</div>
-		<div aria-hidden="true" class="relative flex min-h-80 items-center justify-center">
-			<div class="absolute size-80 rounded-full bg-brand-soft"></div>
-			<div class="absolute size-56 rounded-full bg-brand-tint"></div>
-			<div class="relative flex w-64 flex-col gap-4">
-				<div class="flex gap-2.5 rounded-[18px] bg-surface p-3 shadow-raised">
-					<span
-						class="flex size-9 flex-none items-center justify-center rounded-xl bg-brand text-on-brand"
-					>
-						<Icon name="pin" size="md" />
-					</span>
-					<span class="flex flex-col gap-0.5 text-xs">
-						<span class="font-extrabold">
-							{t('landing.preview.planTitle')}
-							<span class="font-semibold text-ink-muted">{t('landing.preview.planTime')}</span>
-						</span>
-						<span class="leading-snug text-ink-muted">{t('landing.preview.planBody')}</span>
-					</span>
-				</div>
-				<div
-					class="flex items-center gap-2.5 self-end rounded-2xl bg-surface py-2 pr-4 pl-2 shadow-raised"
-				>
-					<span
-						class="flex size-9 items-center justify-center rounded-xl bg-success-soft text-success"
-					>
-						<Icon name="up" size="md" />
-					</span>
-					<span class="flex flex-col">
-						<span class="text-xs font-semibold text-ink-muted">
-							{t('landing.preview.reportTime')}
-						</span>
-						<span class="text-sm font-extrabold text-success">{t('report.RAMAI')}</span>
-					</span>
-				</div>
-			</div>
-		</div>
+		<img
+			src="/ilustrasi/hero.svg"
+			alt=""
+			width="600"
+			height="520"
+			fetchpriority="high"
+			class="mx-auto h-auto w-full max-w-xl"
+		/>
 	</div>
 </section>

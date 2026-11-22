@@ -1,30 +1,74 @@
 <script lang="ts">
+	import Icon from '#lib/components/Icon.svelte';
 	import { t } from '#lib/i18n/messages.ts';
 
-	const stats = [
-		{ label: 'landing.results.hitRate', note: 'landing.results.hitRateNote' },
-		{ label: 'landing.results.elderly', note: 'landing.results.elderlyNote' },
-		{ label: 'landing.results.replied', note: 'landing.results.repliedNote' },
-		{ label: 'landing.results.pilots', note: 'landing.results.pilotsNote' }
+	const milestones = [
+		{
+			icon: 'users',
+			when: 'landing.results.step1.when',
+			what: 'landing.results.step1.what',
+			upcoming: false
+		},
+		{
+			icon: 'cart',
+			when: 'landing.results.step2.when',
+			what: 'landing.results.step2.what',
+			upcoming: false
+		},
+		{
+			icon: 'clipboard',
+			when: 'landing.results.step3.when',
+			what: 'landing.results.step3.what',
+			upcoming: true
+		}
+	] as const;
+	const measures = [
+		'landing.results.hitRate',
+		'landing.results.elderly',
+		'landing.results.replied',
+		'landing.results.pilots'
 	] as const;
 </script>
 
-<section class="mx-auto flex max-w-6xl flex-col gap-4 px-5 pt-12 pb-12">
-	<div class="flex flex-col gap-1.5">
-		<h2 class="text-sm font-extrabold tracking-widest text-brand uppercase">
-			{t('landing.results.eyebrow')}
-		</h2>
-		<p class="text-ink-muted">{t('landing.results.note')}</p>
+<section class="bg-surface">
+	<div class="mx-auto flex max-w-6xl flex-col gap-7 px-5 py-14">
+		<div class="flex flex-col gap-1.5">
+			<span class="text-sm font-extrabold tracking-widest text-brand uppercase">
+				{t('landing.results.eyebrow')}
+			</span>
+			<h2 class="text-[clamp(26px,4vw,36px)] font-extrabold tracking-tight">
+				{t('landing.results.title')}
+			</h2>
+		</div>
+		<ol class="grid gap-4 md:grid-cols-3">
+			{#each milestones as milestone (milestone.when)}
+				<li class="relative flex gap-3.5 rounded-3xl bg-canvas p-5">
+					<span
+						aria-hidden="true"
+						class="flex size-12 flex-none items-center justify-center rounded-2xl {milestone.upcoming
+							? 'bg-accent-soft text-ink'
+							: 'bg-brand text-on-brand'}"
+					>
+						<Icon name={milestone.icon} size="lg" />
+					</span>
+					<span class="flex flex-col gap-0.5">
+						<span class="text-sm font-extrabold text-brand">{t(milestone.when)}</span>
+						<span class="text-lg leading-snug font-bold">{t(milestone.what)}</span>
+					</span>
+				</li>
+			{/each}
+		</ol>
+		<div class="flex flex-col gap-2.5">
+			<h3 class="text-sm font-extrabold text-ink-muted">{t('landing.results.measured')}</h3>
+			<ul class="flex flex-wrap gap-2">
+				{#each measures as measure (measure)}
+					<li
+						class="rounded-pill border-[1.5px] border-line bg-surface px-3.5 py-1.5 text-sm font-bold"
+					>
+						{t(measure)}
+					</li>
+				{/each}
+			</ul>
+		</div>
 	</div>
-	<dl class="grid grid-cols-2 gap-3 md:grid-cols-4">
-		{#each stats as stat (stat.label)}
-			<div class="flex flex-col gap-1 rounded-[20px] bg-surface p-4.5 shadow-card">
-				<dt class="order-2 font-bold">{t(stat.label)}</dt>
-				<dd class="order-1 text-2xl font-extrabold tracking-tight text-brand">
-					{t('landing.results.pending')}
-				</dd>
-				<dd class="order-3 text-sm text-ink-muted">{t(stat.note)}</dd>
-			</div>
-		{/each}
-	</dl>
 </section>
