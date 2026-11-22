@@ -139,11 +139,29 @@ Jalur frontend memegang `apps/app`. Rujukan utamanya PRD bagian 8 (rute), 9 (kon
 Fitur dibekukan sejak awal malam. Mulai saat ini yang boleh masuk hanya perbaikan.
 
 - [ ] **F6.1 Aksesibilitas.** Playwright dengan axe di semua rute, cek manual dengan keyboard dan VoiceOver atau TalkBack di `/p`, `/coba`, dan `/masuk`, `prefers-reduced-motion` dihormati, dan alur passkey diuji dengan authenticator virtual Playwright di Chromium.
+  - [x] Axe di semua rute: tema terang per rute, tema gelap lewat `tests/a11y.e2e.ts`, termasuk halaman 404 (sekarang punya `<title>`)
+  - [x] Alur keyboard otomatis: masuk pendamping, lapor titik, peta, skip link, fokus judul setiap navigasi
+  - [x] `prefers-reduced-motion`: animasi muncul dan shimmer skeleton mati (diuji)
+  - [x] Passkey dengan authenticator virtual Chromium (F4)
+  - [ ] Cek manual VoiceOver atau TalkBack di `/p`, `/coba`, dan `/masuk` di HP asli
 - [ ] **F6.2 Performa.** Lighthouse CI dengan ambang PRD bagian 3 (performa 85, aksesibilitas 95). Cek ukuran bundle: JS `/p` maksimal 80 KB gzip, MapLibre hanya di rute peta. LCP di bawah 2,5 detik pada Slow 4G.
+  - [x] `tests/bundle.e2e.ts`: JS awal `/p` 73,9 KB gzip (batas 80 KB); MapLibre dan h3-js tidak termuat statis di rute mana pun
+  - [x] Lighthouse CI (`npm run lighthouse`, `lighthouserc.json`, job `app` di CI): performa minimal 0,85, aksesibilitas minimal 0,95, dan CLS maksimal 0,1 sebagai gerbang; terakhir performa 0,93 sampai 0,99 dan aksesibilitas 1 untuk `/`, `/p`, `/peta`
+  - [ ] LCP Slow 4G di bawah 2,5 detik untuk `/p`: median simulasi 2,4 sampai 2,7 detik (berfluktuasi di sekitar batas), `/` 2,2 sampai 2,3 detik, `/peta` 2,2 sampai 2,6 detik. LCP dicek sebagai peringatan di Lighthouse CI
 - [ ] **F6.3 Uji kegunaan lansia.** Hasil pilot Rabu sampai Jumat dirangkum. Tiga masalah teratas dari pedagang 60 tahun ke atas diperbaiki malam ini.
-- [ ] **F6.4 Konten.** Cocokkan semua teks dengan PRD bagian 9, pastikan tidak ada em dash, dan semua pesan galat bisa dipahami tanpa istilah teknis.
+  - [x] Protokol dan tabel hasil di `docs/uji-lansia.md`
+  - [ ] Hasil pilot diisi dan tiga masalah teratas diperbaiki (butuh data lapangan)
+- [x] **F6.4 Konten.** Cocokkan semua teks dengan PRD bagian 9, pastikan tidak ada em dash, dan semua pesan galat bisa dipahami tanpa istilah teknis.
 
 - [ ] **Selesai bila:** semua uji hijau, angka Lighthouse dan anggaran bundle terpenuhi, dan hasil uji lansia tercatat untuk proposal.
+
+**Catatan F6**
+
+- [ ] **CSP produksi memblokir aplikasi.** `index.html` dan `200.html` hasil SvelteKit selalu memuat satu skrip bootstrap inline, sedangkan header CSP backend `script-src 'self'` tanpa hash. Di produksi browser akan menolak skrip itu dan aplikasi tidak jalan. Perlu keputusan backend (B6.1): hitung hash SHA-256 skrip inline dari berkas HTML yang dibundel saat aplikasi Spring mulai lalu tambahkan ke `script-src`, atau pakai `kit.csp` dengan mode `hash` lalu sesuaikan header. Uji e2e tidak menangkap ini karena `vite preview` tidak mengirim CSP.
+- Perbaikan performa yang sudah masuk: logo WebP 2x (64 KB dan 48 KB menjadi sekitar 9 KB), favicon dan ikon PWA dikecilkan, pengecekan peran di `(vendor)` tidak lagi menahan render dan tidak memanggil `/auth/me` dua kali, jadwal diambil paralel dengan antrean laporan, dan `static/theme.js` mem-preload `/api/v1/auth/me` serta `/api/v1/me/plan` hanya di `/p` supaya request API berangkat bersamaan dengan JS (diuji di `tests/plan-preload.e2e.ts`).
+- Sisa LCP `/p` pada kunjungan pertama adalah boot JS (FCP simulasi sekitar 1,9 detik dengan CPU diperlambat 4 kali). Kunjungan berikutnya memakai cache service worker. Langkah lanjut bila perlu: pecah `id.json` per area (sekitar 12 KB gzip ikut dimuat di `/p`), dan tampilkan jadwal tersimpan dari IndexedDB sambil menunggu jadwal baru.
+- `theme.js` sengaja tetap sinkron di `<head>` supaya tema tidak berkedip; biayanya satu request kecil yang menahan render.
+- Lighthouse lokal dan CI berjalan tanpa backend, jadi request API mendapat galat dan `/p` menampilkan keadaan tanpa jadwal. Angka dengan backend asli perlu diukur ulang di staging.
 
 ## F7. Submit (Sabtu 28 November pagi)
 
