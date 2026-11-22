@@ -66,12 +66,25 @@ Jalur frontend memegang `apps/app`. Rujukan utamanya PRD bagian 8 (rute), 9 (kon
 
 ## F3. Simulator `/coba` (Selasa 24 November malam)
 
-- [ ] **F3.1 Tampilan percakapan.** Gelembung pesan dengan gaya netral milik Mangkal, tanpa logo, warna, atau elemen merek WhatsApp. Template dengan header lokasi tampil sebagai kartu peta kecil, tombol balasan maksimal 3, dan pemutar audio untuk Dengarkan.
-- [ ] **F3.2 Kendali simulasi.** Pilih persona (Pak Darto, Bu Narti, Mas Rian), tombol majukan jam ke kejadian berikutnya, dan tombol mulai ulang. Label "Simulasi" selalu terlihat.
-- [ ] **F3.3 Panel peta.** Rute utama dan cadangan beserta titiknya, memakai komponen peta F1 yang dimuat lazy, plus penjelasan "mengapa titik ini".
-- [ ] **F3.4 Batas dan akhir hari.** Pesan ramah untuk `RATE_LIMITED` (EC-23) dan ringkasan hari ketika jam simulasi melewati semua titik (EC-24).
+- [x] **F3.1 Tampilan percakapan.** Gelembung pesan dengan gaya netral milik Mangkal, tanpa logo, warna, atau elemen merek WhatsApp. Template dengan header lokasi tampil sebagai kartu peta kecil, tombol balasan maksimal 3, dan pemutar audio untuk Dengarkan.
+- [x] **F3.2 Kendali simulasi.** Pilih persona (Pak Darto, Bu Narti, Mas Rian), tombol majukan jam ke kejadian berikutnya, dan tombol mulai ulang. Label "Simulasi" selalu terlihat.
+- [x] **F3.3 Panel peta.** Rute utama dan cadangan beserta titiknya, memakai komponen peta F1 yang dimuat lazy, plus penjelasan "mengapa titik ini".
+- [x] **F3.4 Batas dan akhir hari.** Pesan ramah untuk `RATE_LIMITED` (EC-23) dan ringkasan hari ketika jam simulasi melewati semua titik (EC-24).
 
 - [ ] **Selesai bila:** satu hari simulasi penuh berjalan terhadap backend asli (G3) dan uji `@smoke` untuk `/coba` lulus.
+
+**Catatan integrasi API F3** (`/coba` saat ini memakai mesin tiruan `src/lib/mocks/sim-engine.ts` lewat MSW dan Playwright; cek satu per satu saat backend B3 siap):
+
+- [ ] Panel rute mengambil jadwal lewat `POST /sim/sessions/{id}/web-login` lalu `GET /me/plan`, karena kontrak belum punya rute khusus simulator. Akibatnya membuka `/coba` menimpa sesi masuk yang sudah ada di browser itu. Usulan backend: `GET /sim/sessions/{id}/plan`, atau sertakan rencana di `SimTurn`.
+- [ ] Jam di tombol "Majukan jam" (pengingat 15 menit sebelum titik berikutnya, jam titik selesai) dihitung di frontend dari rencana; backend harus memakai aturan yang sama untuk `NEXT_MOVE` dan `STOP_END`.
+- [ ] Sesi dimulai pukul 04.30 (`simClock` awal) sebagai pengganti tombol "04.30 buat jadwal" di PRD bagian 8; kontrak hanya punya `MORNING`, `NEXT_MOVE`, `STOP_END`.
+- [ ] `dayFinished` di mock bernilai benar saat `STOP_END` titik terakhir, dan saat Libur atau Habis; konfirmasi semantiknya dengan backend.
+- [ ] `RATE_LIMITED` dari `POST /sim/sessions` tampil sebagai pesan EC-23; `Retry-After` belum dipakai.
+- [ ] Token simulator hanya disimpan di memori (aturan tanpa token di storage), jadi muat ulang halaman memulai sesi baru. Transkrip `GET /sim/sessions/{id}` (API-43) belum dipakai.
+- [ ] Pesan suara memakai `url` dari pesan `AUDIO`; di mock `/media/demo/jadwal.ogg` belum ada sehingga tampil "Suara belum bisa diputar".
+- [ ] `VOICE_SAMPLE` dikirim tanpa `payload`; backend memilih contoh suara per persona.
+- [ ] Endpoint simulator publik tetap menerima `X-XSRF-TOKEN` dari klien untuk POST; pastikan cookie `XSRF-TOKEN` tersedia untuk tamu.
+- [ ] Mock memakai rute Pak Darto (`me-plan.json`) untuk ketiga persona, dengan teks pesan dari PRD bagian 9; backend membuat jadwal dan teks sesuai persona.
 
 ## F4. Masuk, daftar, pendamping (Rabu 25 November malam)
 
