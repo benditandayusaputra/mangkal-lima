@@ -62,7 +62,7 @@
 			<ul class="flex flex-wrap gap-2">
 				{#each measures as measure (measure)}
 					<li
-						class="rounded-pill border-[1.5px] border-line bg-surface px-4 py-2 text-[15px] font-semibold"
+						class="rounded-pill border-[1.5px] border-line bg-surface px-3 py-1.5 text-sm font-semibold"
 					>
 						{t(measure)}
 					</li>

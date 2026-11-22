@@ -31,18 +31,18 @@
 			{#each points as point, index (point.title)}
 				<li
 					use:reveal={index * STAGGER_MS}
-					class="flex items-start gap-4 rounded-card bg-surface p-4.5 shadow-card"
+					class="flex flex-col gap-2 rounded-card bg-surface p-4.5 shadow-card"
 				>
-					<span
-						aria-hidden="true"
-						class="flex size-11 flex-none items-center justify-center rounded-xl bg-danger-soft text-danger"
-					>
-						<Icon name={point.icon} size="lg" />
-					</span>
-					<span class="flex flex-col gap-1">
+					<span class="flex items-center gap-3">
+						<span
+							aria-hidden="true"
+							class="flex size-10 flex-none items-center justify-center rounded-xl bg-danger-soft text-danger"
+						>
+							<Icon name={point.icon} />
+						</span>
 						<span class="text-lg leading-snug font-bold">{t(point.title)}</span>
-						<span class="leading-relaxed text-ink-muted">{t(point.body)}</span>
 					</span>
+					<span class="leading-relaxed text-ink-muted">{t(point.body)}</span>
 				</li>
 			{/each}
 		</ul>
