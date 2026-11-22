@@ -6,7 +6,7 @@
 	import HeatLegend from '#lib/features/peta/HeatLegend.svelte';
 	import HeatMapCanvas from '#lib/features/peta/HeatMapCanvas.svelte';
 	import TopCellsTable from '#lib/features/peta/TopCellsTable.svelte';
-	import { formatHour } from '#lib/features/peta/hours.ts';
+	import { formatHour } from '#lib/time/hours.ts';
 	import type { DayType, ProductType } from '#lib/features/peta/map-api.ts';
 	import { PetaState } from '#lib/features/peta/peta-state.svelte.ts';
 	import { t } from '#lib/i18n/messages.ts';

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import Icon from '#lib/components/Icon.svelte';
 	import { t } from '#lib/i18n/messages.ts';
-	import { formatHour } from './hours';
+	import { formatHour } from '#lib/time/hours.ts';
 	import type { CellExplanation, HeatCell, HeatFilter } from './map-api';
 	import type { LoadStatus } from './peta-state.svelte';
 	import { percentBelow } from './ranking';

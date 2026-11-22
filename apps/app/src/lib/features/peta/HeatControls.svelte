@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { t } from '#lib/i18n/messages.ts';
-	import { FIRST_HOUR, LAST_HOUR, formatHour, spokenHour } from './hours';
+	import { FIRST_HOUR, LAST_HOUR, formatHour, spokenHour } from '#lib/time/hours.ts';
 	import type { DayType, HeatFilter, ProductType } from './map-api';
 
 	interface Props {

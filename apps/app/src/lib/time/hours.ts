@@ -25,13 +25,14 @@ const HOUR_WORDS = [
 	'hour.word.11'
 ] as const;
 
-type DayPartKey = 'hour.part.pagi' | 'hour.part.siang' | 'hour.part.sore' | 'hour.part.malam';
+export type DayPartKey =
+	'hour.part.pagi' | 'hour.part.siang' | 'hour.part.sore' | 'hour.part.malam';
 
 export function formatHour(hour: number): string {
 	return `${String(hour).padStart(HOUR_DIGITS, '0')}.00`;
 }
 
-function dayPart(hour: number): DayPartKey {
+export function dayPart(hour: number): DayPartKey {
 	if (hour < MORNING_START || hour >= EVENING_START) return 'hour.part.malam';
 	if (hour < MIDDAY_START) return 'hour.part.pagi';
 	if (hour < AFTERNOON_START) return 'hour.part.siang';

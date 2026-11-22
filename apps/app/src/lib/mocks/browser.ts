@@ -1,8 +1,9 @@
 import { http, HttpResponse, type HttpHandler } from 'msw';
 import { setupWorker } from 'msw/browser';
-import { toMockRoute, type MockRoute } from './routes';
+import { EXAMPLE_ANCHOR_DATE, shiftDates, toMockRoute, type MockRoute } from './routes';
 
 const NO_CONTENT = 204;
+const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta' }).format(new Date());
 
 const examples = import.meta.glob<unknown>('../../../../../docs/api/examples/*.json', {
 	eager: true,
@@ -11,7 +12,7 @@ const examples = import.meta.glob<unknown>('../../../../../docs/api/examples/*.j
 
 function respond(route: MockRoute): HttpResponse<string> {
 	if (route.status === NO_CONTENT) return new HttpResponse(null, { status: route.status });
-	return new HttpResponse(JSON.stringify(route.body), {
+	return new HttpResponse(JSON.stringify(shiftDates(route.body, EXAMPLE_ANCHOR_DATE, today)), {
 		status: route.status,
 		headers: { 'Content-Type': 'application/json' }
 	});

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { toMockRoute } from './routes';
+import { shiftDates, toMockRoute } from './routes';
 
 const OK = 200;
 
@@ -39,5 +39,25 @@ describe('toMockRoute', () => {
 		expect(() => toMockRoute('trace.json', { method: 'TRACE', path: '/api', status: OK })).toThrow(
 			'trace.json'
 		);
+	});
+});
+
+describe('shiftDates', () => {
+	it('moves every date in an example by the same number of days', () => {
+		const body = {
+			date: '2026-11-25',
+			days: [{ date: '2026-11-24' }],
+			at: '2026-11-25T06:00:00+07:00'
+		};
+		expect(shiftDates(body, '2026-11-25', '2026-12-01')).toEqual({
+			date: '2026-12-01',
+			days: [{ date: '2026-11-30' }],
+			at: '2026-12-01T06:00:00+07:00'
+		});
+	});
+
+	it('leaves bodies alone when the dates already match', () => {
+		const body = { date: '2026-11-25' };
+		expect(shiftDates(body, '2026-11-25', '2026-11-25')).toBe(body);
 	});
 });

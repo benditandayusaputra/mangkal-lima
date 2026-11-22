@@ -1,11 +1,40 @@
 <script lang="ts">
-	import SiteHeader from '#lib/components/SiteHeader.svelte';
+	import { onMount } from 'svelte';
+	import VendorNav from '#lib/features/pedagang/VendorNav.svelte';
+	import {
+		VendorSession,
+		provideVendorSession
+	} from '#lib/features/pedagang/vendor-session.svelte.ts';
 	import type { LayoutProps } from './$types';
 
 	const { children }: LayoutProps = $props();
+	const CLOCK_TICK_MS = 30_000;
+
+	const session = new VendorSession();
+	provideVendorSession(session);
+
+	async function sync(): Promise<void> {
+		await session.flush();
+		await session.refresh();
+	}
+
+	onMount(() => {
+		void session.loadUser();
+		void sync();
+		const timer = setInterval(() => {
+			session.tick();
+		}, CLOCK_TICK_MS);
+		return () => {
+			clearInterval(timer);
+		};
+	});
 </script>
 
-<SiteHeader />
-<main id="main" tabindex="-1" class="mx-auto min-h-dvh max-w-md p-4 text-lansia">
-	{@render children()}
-</main>
+<svelte:window ononline={() => void sync()} />
+
+<div class="min-h-dvh bg-canvas pb-24 text-lansia text-ink">
+	<main id="main" tabindex="-1" class="mx-auto flex max-w-md flex-col gap-4">
+		{@render children()}
+	</main>
+</div>
+<VendorNav />

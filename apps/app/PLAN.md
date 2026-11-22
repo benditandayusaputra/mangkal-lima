@@ -36,12 +36,29 @@ Jalur frontend memegang `apps/app`. Rujukan utamanya PRD bagian 8 (rute), 9 (kon
 ## F2. Mode lansia `/p` (Senin 23 November malam)
 
 - [ ] **F2.1 `/p` jadwal hari ini.** Kartu besar per titik (jam, nama tempat, jarak, alasan singkat), teks 20 px, tombol 56 px, kontras 7:1, dan maksimal 3 tombol per layar: Dengarkan, Libur, Habis.
-- [ ] **F2.2 Laporan per titik.** Tombol Ramai, Biasa, dan Sepi muncul setelah jam titik itu lewat, lalu terkunci setelah terkirim.
-- [ ] **F2.3 `/p/jadwal` dan `/p/atur`.** Seluruh jadwal hari ini termasuk rute cadangan, serta pengaturan jam kerja, jenis dagangan, kendaraan, dan lokasi rumah lewat tombol "pakai lokasi sekarang", tanpa peta interaktif karena pin cukup dibuka di aplikasi peta bawaan HP (PRD bagian 19).
-- [ ] **F2.4 Luring.** Jadwal terakhir disimpan untuk dibaca saat luring. Antrean laporan di IndexedDB dikirim ulang saat event `online`, idempoten per `planStopId` (EC-25).
-- [ ] **F2.5 Semua state.** Belum ada jadwal (sebelum 04.30), jadwal dibatalkan karena `NO_FEASIBLE_PLAN`, Libur, Habis, galat jaringan, dan sesi habis.
-- [ ] **F2.6 Alasan Sepi.** Setelah Sepi, layar alasan sesuai microcopy PRD bagian 9: tiga tombol, lalu layar "Alasan lain" dengan tiga tombol berikutnya, dan tombol lewati. Alasan ikut antrean luring yang sama dengan laporan (EC-25).
-- [ ] **F2.7 `/p/riwayat`.** 14 hari terakhir, satu kartu per hari: tempat, hasil (ikon dan kata, bukan warna saja), alasan, dan hasil harian. Tombol "Saya jualan di sini" meminta lokasi hanya saat ditekan. Pertanyaan hasil akhir hari tampil bila hari itu belum diisi.
+  - [x] Kartu besar titik sekarang atau berikutnya (jam, nama tempat, alasan singkat, label keyakinan), teks 20 px, tombol 56 px, Buka di Maps, Dengarkan, Libur atau Habis
+  - [ ] Jarak ke titik: belum ada di kontrak `PlanStopView`. Perlu field jarak dari API atau dihitung dari geolokasi HP
+- [x] **F2.2 Laporan per titik.** Tombol Ramai, Biasa, dan Sepi muncul setelah jam titik itu lewat, lalu terkunci setelah terkirim.
+- [x] **F2.3 `/p/jadwal` dan `/p/atur`.** Seluruh jadwal hari ini termasuk rute cadangan, serta pengaturan jam kerja, jenis dagangan, kendaraan, dan lokasi rumah lewat tombol "pakai lokasi sekarang", tanpa peta interaktif karena pin cukup dibuka di aplikasi peta bawaan HP (PRD bagian 19).
+- [x] **F2.4 Luring.** Jadwal terakhir disimpan untuk dibaca saat luring. Antrean laporan di IndexedDB dikirim ulang saat event `online`, idempoten per `planStopId` (EC-25).
+- [x] **F2.5 Semua state.** Belum ada jadwal (sebelum 04.30), jadwal dibatalkan karena `NO_FEASIBLE_PLAN`, Libur, Habis, galat jaringan, dan sesi habis.
+- [x] **F2.6 Alasan Sepi.** Setelah Sepi, layar alasan sesuai microcopy PRD bagian 9: tiga tombol, lalu layar "Alasan lain" dengan tiga tombol berikutnya, dan tombol lewati. Alasan ikut antrean luring yang sama dengan laporan (EC-25).
+- [x] **F2.7 `/p/riwayat`.** 14 hari terakhir, satu kartu per hari: tempat, hasil (ikon dan kata, bukan warna saja), alasan, dan hasil harian. Tombol "Saya jualan di sini" meminta lokasi hanya saat ditekan. Pertanyaan hasil akhir hari tampil bila hari itu belum diisi.
+
+**Catatan integrasi API F2** (semua bagian F2 saat ini memakai mock MSW dari `docs/api/examples/me-*.json`; cek satu per satu saat backend dan `contract-v1` siap):
+
+- [ ] `GET /api/v1/me/plan` sebelum 04.30: frontend menganggap `404 NOT_FOUND` berarti jadwal belum dibuat. Pastikan backend memakai kode yang sama
+- [ ] Jadwal `NO_FEASIBLE_PLAN`: frontend membaca `status: CANCELLED` dari `PlanView`. Pastikan backend tidak mengembalikan galat untuk kasus ini
+- [ ] `PlanStopView.reportId` terisi setelah laporan, supaya alasan Sepi bisa dikirim lewat `PATCH /api/v1/me/reports/{id}` setelah halaman dimuat ulang
+- [ ] Laporan ganda mengembalikan `409 CONFLICT` dan alasan setelah 24 jam mengembalikan `REASON_WINDOW_CLOSED`; antrean luring membuang laporan dengan kode itu
+- [ ] Field nullable dari API (misalnya `reported`, `reason`, `outcome`) dikirim `null`, tetapi tipe OpenAPI menandainya opsional. Pertimbangkan `nullable` di kontrak supaya tipe frontend tepat
+- [ ] `GET /api/v1/me/plan/audio`: URL bertanda tangan asli dan strategi cache-first di service worker diuji dengan audio nyata
+- [ ] Penjaga sesi grup `(vendor)` di `+layout.ts` (F4.3): `UNAUTHENTICATED` saat ini hanya menampilkan pesan sesi habis, belum mengarahkan ke `/masuk`
+- [ ] Sapaan memakai `displayName` dari `GET /api/v1/auth/me`; cek isinya untuk pedagang (nama panggilan)
+- [ ] Alasan `DILARANG_ATAU_PUNGUTAN` belum lanjut ke alur FR-39 (`POST /api/v1/me/flags` dengan lokasi)
+- [ ] Riwayat: hari ini perlu ada di `GET /api/v1/me/history` supaya pertanyaan hasil akhir hari tidak muncul lagi setelah dijawab
+- [ ] Passkey di `/p/atur` (F4.5) dan pengosongan IndexedDB saat logout (`clearOfflineData`, F4)
+- Keterangan: mock MSW menggeser semua tanggal contoh dari 25 November ke hari ini supaya demo selalu tampil sebagai jadwal hari ini. Hanya berlaku saat `VITE_API_MOCK=1`
 
 - [ ] **Selesai bila:** semua bagian jalan dengan mock, lalu pindah ke API asli setelah `contract-v1` tanpa mengubah komponen; axe nol pelanggaran serius; bisa dipakai penuh dengan keyboard dan pembaca layar.
 
