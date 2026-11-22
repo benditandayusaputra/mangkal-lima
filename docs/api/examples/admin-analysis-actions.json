@@ -1,0 +1,17 @@
+{
+  "method": "GET",
+  "path": "/api/v1/admin/analysis/actions",
+  "status": 200,
+  "body": {
+    "items": [
+      {
+        "id": "01936b2e-8c1f-7a3e-9d10-3f2b5c7a9f01",
+        "stopPointId": "01936b2e-8c1f-7a3e-9d10-3f2b5c7a9b01",
+        "action": "TANDAI_SAINGAN",
+        "product": "KOPI",
+        "createdAt": "2026-11-24T08:00:00+07:00"
+      }
+    ],
+    "total": 1
+  }
+}

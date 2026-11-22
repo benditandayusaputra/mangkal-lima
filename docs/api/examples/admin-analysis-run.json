@@ -1,0 +1,12 @@
+{
+  "method": "POST",
+  "path": "/api/v1/admin/analysis/run",
+  "status": 201,
+  "body": {
+    "id": "01936b2e-8c1f-7a3e-9d10-3f2b5c7a9f32",
+    "periodStart": "2026-11-23",
+    "periodEnd": "2026-11-29",
+    "modelVersion": "2026-11-22.1",
+    "createdAt": "2026-11-25T11:10:00+07:00"
+  }
+}

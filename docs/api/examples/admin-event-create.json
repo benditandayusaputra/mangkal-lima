@@ -1,0 +1,17 @@
+{
+  "method": "POST",
+  "path": "/api/v1/admin/events",
+  "status": 201,
+  "body": {
+    "id": "01936b2e-8c1f-7a3e-9d10-3f2b5c7a9c01",
+    "name": "Bazar RW 05 Tebet Barat",
+    "center": {
+      "lat": -6.2289,
+      "lng": 106.851
+    },
+    "radiusM": 500,
+    "demandMultiplier": 1.6,
+    "startsAt": "2026-11-28T16:00:00+07:00",
+    "endsAt": "2026-11-28T21:00:00+07:00"
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "method": "GET",
+  "path": "/api/v1/admin/analysis",
+  "status": 200,
+  "body": {
+    "from": "2026-11-23",
+    "to": "2026-11-29",
+    "modelVersion": "2026-11-22.1",
+    "summary": {
+      "reportsCounted": 212,
+      "visitRate": 0.81,
+      "m13": 0.18,
+      "m14": 0.81,
+      "m15": 0.43
+    },
+    "calibration": [
+      {
+        "decile": 10,
+        "meanScore": 95.0,
+        "reports": 24,
+        "ramaiShare": 0.67,
+        "sepiShare": 0.07
+      },
+      {
+        "decile": 9,
+        "meanScore": 85.5,
+        "reports": 23,
+        "ramaiShare": 0.61,
+        "sepiShare": 0.12
+      },
+      {
+        "decile": 8,
+        "meanScore": 76.0,
+        "reports": 22,
+        "ramaiShare": 0.56,
+        "sepiShare": 0.18
+      },
+      {
+        "decile": 7,
+        "meanScore": 66.5,
+        "reports": 21,
+        "ramaiShare": 0.51,
+        "sepiShare": 0.23
+      },
+      {
+        "decile": 6,
+        "meanScore": 57.0,
+        "reports": 20,
+        "ramaiShare": 0.45,
+        "sepiShare": 0.29
+      },
+      {
+        "decile": 5,
+        "meanScore": 47.5,
+        "reports": 19,
+        "ramaiShare": 0.4,
+        "sepiShare": 0.34
+      },
+      {
+        "decile": 4,
+        "meanScore": 38.0,
+        "reports": 18,
+        "ramaiShare": 0.34,
+        "sepiShare": 0.4
+      },
+      {
+        "decile": 3,
+        "meanScore": 28.5,
+        "reports": 17,
+        "ramaiShare": 0.29,
+        "sepiShare": 0.45
+      },
+      {
+        "decile": 2,
+        "meanScore": 19.0,
+        "reports": 16,
+        "ramaiShare": 0.23,
+        "sepiShare": 0.51
+      },
+      {
+        "decile": 1,
+        "meanScore": 9.5,
+        "reports": 15,
+        "ramaiShare": 0.17,
+        "sepiShare": 0.56
+      }
+    ],
+    "missedStops": [
+      {
+        "stopPointId": "01936b2e-8c1f-7a3e-9d10-3f2b5c7a9b01",
+        "label": "Lokbin Tebet Timur, 11.00",
+        "score": 78,
+        "countedReports": 6,
+        "sepiShare": 0.67,
+        "topReason": "BANYAK_SAINGAN"
+      },
+      {
+        "stopPointId": "01936b2e-8c1f-7a3e-9d10-3f2b5c7a9b05",
+        "label": "Gang Cempaka dekat kampus, 15.00",
+        "score": 74,
+        "countedReports": 5,
+        "sepiShare": 0.6,
+        "topReason": "SEPI_ORANG"
+      }
+    ],
+    "reasons": [
+      {
+        "reason": "BANYAK_SAINGAN",
+        "count": 31
+      },
+      {
+        "reason": "SEPI_ORANG",
+        "count": 24
+      },
+      {
+        "reason": "HUJAN",
+        "count": 12
+      },
+      {
+        "reason": "TIDAK_SAMPAI",
+        "count": 7
+      },
+      {
+        "reason": "DILARANG_ATAU_PUNGUTAN",
+        "count": 4
+      }
+    ]
+  }
+}

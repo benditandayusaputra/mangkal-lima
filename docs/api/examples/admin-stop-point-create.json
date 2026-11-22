@@ -1,0 +1,18 @@
+{
+  "method": "POST",
+  "path": "/api/v1/admin/stop-points",
+  "status": 201,
+  "body": {
+    "id": "01936b2e-8c1f-7a3e-9d10-3f2b5c7a9b01",
+    "label": "Lokbin Tebet Timur",
+    "kind": "LOKBIN",
+    "location": {
+      "lat": -6.2318,
+      "lng": 106.8566
+    },
+    "capacity": 6,
+    "sheltered": true,
+    "active": true,
+    "source": "ADMIN"
+  }
+}

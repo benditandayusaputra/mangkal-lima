@@ -1,0 +1,14 @@
+{
+  "method": "POST",
+  "path": "/api/v1/admin/evaluation/interviews",
+  "status": 200,
+  "body": {
+    "imported": 46,
+    "problems": [
+      {
+        "index": 12,
+        "message": "Kolom label harus RAMAI, BIASA, SEPI, atau DIHINDARI."
+      }
+    ]
+  }
+}

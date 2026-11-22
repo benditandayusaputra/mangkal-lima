@@ -1,0 +1,26 @@
+{
+  "method": "GET",
+  "path": "/api/v1/admin/moderation",
+  "status": 200,
+  "body": {
+    "items": [
+      {
+        "id": "01936b2e-8c1f-7a3e-9d10-3f2b5c7a9d01",
+        "kind": "FLAGGED_REPORT",
+        "summary": "Laporan Ramai di Lokbin Tebet Timur jauh berbeda dari 6 laporan lain di jam yang sama.",
+        "location": {
+          "lat": -6.2318,
+          "lng": 106.8566
+        },
+        "createdAt": "2026-11-25T09:14:00+07:00"
+      },
+      {
+        "id": "01936b2e-8c1f-7a3e-9d10-3f2b5c7a9d02",
+        "kind": "FLAGGED_REPORT",
+        "summary": "Lima laporan Sepi dari satu pedagang di ujung Gang Mawar dalam satu minggu.",
+        "createdAt": "2026-11-24T15:40:00+07:00"
+      }
+    ],
+    "total": 2
+  }
+}

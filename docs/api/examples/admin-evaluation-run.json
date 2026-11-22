@@ -1,0 +1,16 @@
+{
+  "method": "POST",
+  "path": "/api/v1/admin/evaluation/run",
+  "status": 201,
+  "body": {
+    "id": "01936b2e-8c1f-7a3e-9d10-3f2b5c7a9e01",
+    "modelVersion": "2026-11-22.1",
+    "createdAt": "2026-11-25T11:02:00+07:00",
+    "metrics": {
+      "m1_hit_rate_top3": 0.62,
+      "m1_random_baseline": 0.31,
+      "m1_poi_baseline": 0.48,
+      "m2_spearman": 0.41
+    }
+  }
+}

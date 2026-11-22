@@ -1,0 +1,8 @@
+{
+  "method": "POST",
+  "path": "/api/v1/admin/replan",
+  "status": 202,
+  "body": {
+    "queued": 18
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "method": "PUT",
+  "path": "/api/v1/admin/partners/{id}",
+  "status": 200,
+  "body": {
+    "stopPointId": "01936b2e-8c1f-7a3e-9d10-3f2b5c7a9b04",
+    "label": "Teras Warung Bu Siti",
+    "ownerName": "Siti Aminah",
+    "contact": "+6281298765432",
+    "location": {
+      "lat": -6.2331,
+      "lng": 106.8541
+    },
+    "openFrom": "06:00",
+    "openTo": "14:00",
+    "feePerDay": 0,
+    "note": "Boleh pakai teras sampai jam dua siang.",
+    "active": true
+  }
+}

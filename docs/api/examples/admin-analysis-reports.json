@@ -1,0 +1,17 @@
+{
+  "method": "GET",
+  "path": "/api/v1/admin/analysis/reports",
+  "status": 200,
+  "body": {
+    "items": [
+      {
+        "id": "01936b2e-8c1f-7a3e-9d10-3f2b5c7a9f31",
+        "periodStart": "2026-11-16",
+        "periodEnd": "2026-11-22",
+        "modelVersion": "2026-11-22.1",
+        "createdAt": "2026-11-23T03:30:00+07:00"
+      }
+    ],
+    "total": 1
+  }
+}
