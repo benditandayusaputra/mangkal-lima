@@ -40,7 +40,7 @@
 	--text-lansia: 1.25rem;
 	--text-lansia-title: 1.75rem;
 	--text-lansia-display: 2.5rem;
-	--text-display: clamp(2.5rem, 1.75rem + 3.2vw, 4.25rem);
+	--text-display: clamp(2rem, 1.2rem + 4vw, 3.5rem);
 	--text-display--line-height: 1.04;
 	--text-display--letter-spacing: -0.035em;
 	--text-display--font-weight: 800;

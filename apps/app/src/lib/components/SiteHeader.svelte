@@ -3,7 +3,7 @@
 	import { t } from '#lib/i18n/messages.ts';
 </script>
 
-<header class="border-b border-line-soft bg-surface">
+<header class="sticky top-0 z-40 border-b border-line-soft bg-surface/90 backdrop-blur-md">
 	<div class="mx-auto flex min-h-17 max-w-6xl items-center justify-between gap-4 px-5">
 		<a
 			href={resolve('/(public)')}
