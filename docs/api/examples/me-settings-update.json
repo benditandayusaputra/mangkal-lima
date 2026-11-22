@@ -1,0 +1,25 @@
+{
+  "method": "PATCH",
+  "path": "/api/v1/me/settings",
+  "status": 200,
+  "body": {
+    "workStart": "06:00",
+    "workEnd": "17:00",
+    "workDays": [
+      "MONDAY",
+      "TUESDAY",
+      "WEDNESDAY",
+      "THURSDAY",
+      "FRIDAY",
+      "SATURDAY"
+    ],
+    "remindersEnabled": true,
+    "trialOptIn": false,
+    "product": "KOPI",
+    "vehicle": "SEPEDA",
+    "home": {
+      "lat": -6.2302,
+      "lng": 106.8478
+    }
+  }
+}

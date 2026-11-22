@@ -1,0 +1,147 @@
+{
+  "method": "POST",
+  "path": "/api/v1/me/sold-out",
+  "status": 200,
+  "body": {
+    "planId": "01936b2e-8c1f-7a3e-9d10-3f2b5c7a9e01",
+    "date": "2026-11-25",
+    "version": 2,
+    "status": "SOLD_OUT",
+    "changeReason": null,
+    "audioAvailable": false,
+    "stops": [
+      {
+        "id": "01936b2e-8c1f-7a3e-9d10-3f2b5c7a9e02",
+        "seq": 1,
+        "route": "MAIN",
+        "label": "depan SD Tebet Barat 01",
+        "lat": -6.2321,
+        "lng": 106.8497,
+        "start": "06:00",
+        "end": "08:00",
+        "reasons": [
+          "biasanya ramai saat anak masuk sekolah",
+          "hanya 1 pedagang kopi lain di sekitar"
+        ],
+        "confidence": "DIDUKUNG_LAPORAN",
+        "isTrial": false,
+        "reported": "RAMAI",
+        "reportId": "01936b2e-8c1f-7a3e-9d10-3f2b5c7a9f01",
+        "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=-6.2321,106.8497"
+      },
+      {
+        "id": "01936b2e-8c1f-7a3e-9d10-3f2b5c7a9e03",
+        "seq": 2,
+        "route": "MAIN",
+        "label": "ujung Gang Mawar dekat masjid",
+        "lat": -6.2335,
+        "lng": 106.8511,
+        "start": "08:30",
+        "end": "10:30",
+        "reasons": [
+          "titik teduh, aman kalau hujan"
+        ],
+        "confidence": "PERKIRAAN",
+        "isTrial": false,
+        "reported": null,
+        "reportId": null,
+        "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=-6.2335,106.8511"
+      },
+      {
+        "id": "01936b2e-8c1f-7a3e-9d10-3f2b5c7a9e04",
+        "seq": 3,
+        "route": "MAIN",
+        "label": "Lokbin Tebet Timur",
+        "lat": -6.2362,
+        "lng": 106.8571,
+        "start": "11:00",
+        "end": "13:00",
+        "reasons": [
+          "dekat 6 kantor saat jam istirahat"
+        ],
+        "confidence": "DIDUKUNG_LAPORAN",
+        "isTrial": false,
+        "reported": null,
+        "reportId": null,
+        "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=-6.2362,106.8571"
+      },
+      {
+        "id": "01936b2e-8c1f-7a3e-9d10-3f2b5c7a9e05",
+        "seq": 4,
+        "route": "MAIN",
+        "label": "Gang Kenanga belakang puskesmas",
+        "lat": -6.2389,
+        "lng": 106.854,
+        "start": "13:30",
+        "end": "14:30",
+        "reasons": [
+          "titik baru, belum ada laporan"
+        ],
+        "confidence": "PERKIRAAN",
+        "isTrial": true,
+        "reported": null,
+        "reportId": null,
+        "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=-6.2389,106.854"
+      },
+      {
+        "id": "01936b2e-8c1f-7a3e-9d10-3f2b5c7a9e06",
+        "seq": 5,
+        "route": "MAIN",
+        "label": "ujung Gang Melati dekat sekolah",
+        "lat": -6.2298,
+        "lng": 106.8466,
+        "start": "15:00",
+        "end": "17:00",
+        "reasons": [
+          "dekat sekolah saat jam pulang"
+        ],
+        "confidence": "PERKIRAAN",
+        "isTrial": false,
+        "reported": null,
+        "reportId": null,
+        "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=-6.2298,106.8466"
+      },
+      {
+        "id": "01936b2e-8c1f-7a3e-9d10-3f2b5c7a9e07",
+        "seq": 1,
+        "route": "BACKUP",
+        "label": "depan Masjid Al Ikhlas Tebet",
+        "lat": -6.231,
+        "lng": 106.853,
+        "start": "06:00",
+        "end": "08:00",
+        "reasons": [
+          "banyak warga lewat pagi hari"
+        ],
+        "confidence": "PERKIRAAN",
+        "isTrial": false,
+        "reported": null,
+        "reportId": null,
+        "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=-6.231,106.853"
+      },
+      {
+        "id": "01936b2e-8c1f-7a3e-9d10-3f2b5c7a9e08",
+        "seq": 2,
+        "route": "BACKUP",
+        "label": "Gang Dahlia dekat pos ronda",
+        "lat": -6.235,
+        "lng": 106.8489,
+        "start": "08:30",
+        "end": "10:30",
+        "reasons": [
+          "titik teduh, aman kalau hujan"
+        ],
+        "confidence": "PERKIRAAN",
+        "isTrial": false,
+        "reported": null,
+        "reportId": null,
+        "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=-6.235,106.8489"
+      }
+    ],
+    "backupFirstStop": {
+      "label": "depan Masjid Al Ikhlas Tebet",
+      "lat": -6.231,
+      "lng": 106.853
+    }
+  }
+}

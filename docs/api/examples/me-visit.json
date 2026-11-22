@@ -1,0 +1,10 @@
+{
+  "method": "POST",
+  "path": "/api/v1/me/visits",
+  "status": 201,
+  "body": {
+    "id": "01936b2e-8c1f-7a3e-9d10-3f2b5c7a9f03",
+    "date": "2026-11-25",
+    "status": "DI_LUAR_JADWAL"
+  }
+}

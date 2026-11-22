@@ -1,0 +1,6 @@
+{
+  "method": "PUT",
+  "path": "/api/v1/me/days/{date}/outcome",
+  "status": 204,
+  "body": null
+}

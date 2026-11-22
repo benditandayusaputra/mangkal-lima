@@ -1,0 +1,12 @@
+{
+  "method": "POST",
+  "path": "/api/v1/me/reports",
+  "status": 201,
+  "body": {
+    "id": "01936b2e-8c1f-7a3e-9d10-3f2b5c7a9f02",
+    "planStopId": "01936b2e-8c1f-7a3e-9d10-3f2b5c7a9e03",
+    "value": "SEPI",
+    "reason": null,
+    "createdAt": "2026-11-25T10:35:00+07:00"
+  }
+}
