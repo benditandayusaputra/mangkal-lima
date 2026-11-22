@@ -1,6 +1,8 @@
 @import 'tailwindcss';
 @import './lib/styles/tokens.css';
 
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
 @layer base {
 	html {
 		scroll-padding-top: 5rem;
@@ -49,6 +51,18 @@
 		transition:
 			opacity 0.7s ease,
 			transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+	}
+
+	.hero-pattern {
+		background-color: var(--color-pattern);
+		mask-image:
+			url('/ilustrasi/corak.svg'),
+			radial-gradient(ellipse 120% 90% at 40% 0%, #000 40%, transparent 85%);
+		mask-size:
+			176px,
+			100% 100%;
+		mask-repeat: repeat, no-repeat;
+		mask-composite: intersect;
 	}
 
 	[data-reveal='hidden'] {

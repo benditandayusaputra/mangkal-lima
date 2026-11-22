@@ -5,16 +5,21 @@
 
 	const STAGGER_MS = 120;
 	const steps = [
-		{ art: 'keluarga', tone: 'bg-blush', title: 'landing.step1.title', body: 'landing.step1.body' },
+		{
+			art: 'keluarga',
+			tone: 'bg-art-blush',
+			title: 'landing.step1.title',
+			body: 'landing.step1.body'
+		},
 		{
 			art: 'pagi',
-			tone: 'bg-brand-soft',
+			tone: 'bg-art-mint',
 			title: 'landing.step2.title',
 			body: 'landing.step2.body'
 		},
 		{
 			art: 'lapor',
-			tone: 'bg-accent-soft',
+			tone: 'bg-art-sun',
 			title: 'landing.step3.title',
 			body: 'landing.step3.body'
 		}

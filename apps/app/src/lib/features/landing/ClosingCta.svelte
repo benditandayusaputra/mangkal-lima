@@ -19,7 +19,7 @@
 			<div class="flex flex-col gap-3 pt-2 sm:flex-row">
 				<a
 					href={resolve('/(public)/coba')}
-					class="{cta} bg-accent text-ink hover:bg-surface hover:text-ink"
+					class="{cta} bg-accent text-on-accent hover:bg-surface hover:text-ink"
 				>
 					<Icon name="chat" />{t('landing.ctaTry')}
 				</a>

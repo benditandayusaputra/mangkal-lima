@@ -31,7 +31,7 @@
 <dialog
 	bind:this={dialog}
 	aria-labelledby="judul-berhenti"
-	class="m-0 mt-auto w-full max-w-none rounded-t-[30px] bg-surface p-5 pb-8 text-lansia text-ink backdrop:bg-ink/60"
+	class="m-0 mt-auto w-full max-w-none rounded-t-[30px] bg-surface p-5 pb-8 text-lansia text-ink backdrop:bg-black/60"
 >
 	<div class="mx-auto flex max-w-md flex-col gap-4">
 		{#if save === 'saved'}

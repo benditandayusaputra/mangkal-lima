@@ -45,7 +45,7 @@
 	type="button"
 	class="flex min-h-15.5 w-full items-center justify-center gap-2.5 rounded-button text-[21px] font-bold {variant ===
 	'accent'
-		? 'bg-accent text-ink'
+		? 'bg-accent text-on-accent'
 		: 'bg-brand-soft text-brand'}"
 	aria-busy={audio === 'loading'}
 	onclick={() => void toggle()}

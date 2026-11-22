@@ -45,3 +45,27 @@ test('reduced motion shows every section without animation', async ({ page }) =>
 		page.getByRole('heading', { level: 2, name: messages['landing.results.title'] })
 	).toBeVisible();
 });
+
+test('the theme toggle switches to dark and remembers it', async ({ page }) => {
+	await page.goto('/');
+	await page.getByRole('button', { name: messages['theme.dark'] }).click();
+	await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+
+	await page.reload();
+	await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+	await expect(page.getByRole('button', { name: messages['theme.dark'] })).toHaveAttribute(
+		'aria-pressed',
+		'true'
+	);
+});
+
+test('dark landing has no serious or critical axe violations', async ({ page }) => {
+	await page.addInitScript(() => {
+		localStorage.setItem('mangkal-theme', 'dark');
+	});
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await page.goto('/');
+	await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+	const { violations } = await new AxeBuilder({ page }).analyze();
+	expect(violations.filter((v) => BLOCKING_IMPACTS.has(v.impact ?? ''))).toEqual([]);
+});

@@ -1,13 +1,12 @@
 {
 	"app.name": "Mangkal",
-	"app.description": "Jadwal harian dan titik singgah legal untuk pedagang keliling.",
+	"app.description": "Jadwal harian dan titik singgah per jam untuk pedagang keliling.",
 	"a11y.skipLink": "Langsung ke isi utama",
 	"status.offline": "Sinyal sedang hilang.",
 	"status.online": "Sinyal sudah kembali.",
 	"nav.main": "Utama",
 	"nav.home": "Beranda Mangkal",
 	"nav.map": "Peta",
-	"nav.footer": "Tautan informasi",
 	"nav.aboutData": "Tentang data",
 	"nav.privacy": "Privasi",
 	"footer.attribution": "Data peta © OpenStreetMap contributors (ODbL), Foursquare Open Source Places, Overture Maps Foundation, cuaca Open‑Meteo (CC BY 4.0).",
@@ -17,7 +16,7 @@
 	"landing.titleHighlight": "mangkal",
 	"landing.titleMid": "di mana,",
 	"landing.titleEnd": "jam berapa.",
-	"landing.lead": "Tiap pagi jadwal dan titik singgah dikirim lewat WhatsApp, lengkap dengan pesan suara. Makin sering lapor, makin pas jadwalnya.",
+	"landing.lead": "Jadwal dan titik singgah tiba tiap pagi lewat WhatsApp, lengkap dengan pesan suara.",
 	"landing.ctaTry": "Coba sebagai pedagang",
 	"landing.ctaMap": "Lihat peta",
 	"landing.perk.free": "Gratis untuk pedagang",
@@ -301,5 +300,9 @@
 	"errors.noFeasiblePlan": "Maaf, belum ada titik yang cocok hari ini.",
 	"errors.upstreamUnavailable": "Layanan sedang sibuk. Coba lagi sebentar lagi.",
 	"errors.passkeyRequired": "Akun ini harus masuk dengan sidik jari.",
-	"errors.reasonWindowClosed": "Alasan hanya bisa dikirim sampai 24 jam setelah laporan."
+	"errors.reasonWindowClosed": "Alasan hanya bisa dikirim sampai 24 jam setelah laporan.",
+	"theme.dark": "Tema gelap",
+	"footer.explore": "Jelajahi",
+	"footer.info": "Informasi",
+	"footer.copyright": "© 2026 Mangkal"
 }

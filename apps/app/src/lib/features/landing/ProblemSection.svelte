@@ -23,7 +23,7 @@
 		height="400"
 		loading="lazy"
 		decoding="async"
-		class="mx-auto h-auto w-full max-w-md"
+		class="mx-auto h-auto w-full max-w-md dark:rounded-[2.5rem] dark:bg-art-mint dark:p-5"
 	/>
 	<div class="flex flex-col gap-8">
 		<SectionHeading title={t('landing.problem.title')} lead={t('landing.problem.lead')} />

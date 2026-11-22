@@ -26,6 +26,17 @@ for (const path of VENDOR_ROUTES) {
 	});
 }
 
+test('/p in the dark theme has no serious or critical axe violations', async ({ page }) => {
+	await page.addInitScript(() => {
+		localStorage.setItem('mangkal-theme', 'dark');
+	});
+	await mockVendorApi(page);
+	await page.goto('/p');
+	await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+	const { violations } = await new AxeBuilder({ page }).analyze();
+	expect(violations.filter((v) => BLOCKING_IMPACTS.has(v.impact ?? ''))).toEqual([]);
+});
+
 test('a quiet stop is reported with a reason in two taps', async ({ page }) => {
 	const calls = await mockVendorApi(page);
 	await page.goto(`/p/lapor/${SECOND_STOP}`);

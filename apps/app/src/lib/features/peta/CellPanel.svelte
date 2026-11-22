@@ -56,7 +56,7 @@
 	{:else}
 		<div class="flex items-center gap-4">
 			<span
-				class="flex size-16 flex-none flex-col items-center justify-center rounded-card bg-heat-6 text-on-brand"
+				class="flex size-16 flex-none flex-col items-center justify-center rounded-card bg-heat-6 text-white"
 			>
 				<span class="text-2xl leading-none font-extrabold">{explanation.score}</span>
 				<span class="text-xs font-bold">{t('map.cell.score')}</span>
