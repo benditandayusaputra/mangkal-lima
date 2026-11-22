@@ -1,0 +1,12 @@
+{
+  "method": "POST",
+  "path": "/api/v1/auth/register",
+  "status": 201,
+  "body": {
+    "id": "01936b2e-8c1f-7a3e-9d10-3f2b5c7a9f20",
+    "role": "COMPANION",
+    "displayName": "Sari",
+    "hasPasskey": false,
+    "passkeyRequired": false
+  }
+}

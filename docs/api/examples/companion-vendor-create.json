@@ -1,0 +1,32 @@
+{
+  "method": "POST",
+  "path": "/api/v1/companion/vendors",
+  "status": 201,
+  "body": {
+    "id": "01936b2e-8c1f-7a3e-9d10-3f2b5c7a9f14",
+    "nickname": "Pak Darto",
+    "product": "KOPI",
+    "vehicle": "SEPEDA",
+    "ageGroup": "AGE_60_PLUS",
+    "status": "ACTIVE",
+    "hasPasskey": false,
+    "home": {
+      "lat": -6.2297,
+      "lng": 106.8532
+    },
+    "waPhone": "+6281234567890",
+    "workStart": "06:00",
+    "workEnd": "17:00",
+    "workDays": [
+      "MONDAY",
+      "TUESDAY",
+      "WEDNESDAY",
+      "THURSDAY",
+      "FRIDAY",
+      "SATURDAY"
+    ],
+    "remindersEnabled": true,
+    "trialOptIn": false,
+    "sendToCompanion": false
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "method": "POST",
+  "path": "/api/v1/companion/vendors/{id}/login-link",
+  "status": 201,
+  "body": {
+    "url": "https://mangkal.id/m/q3W9xT2mVb7LpR4sKd8NfYh1Zc6Ja0Ue5Gi-Oo_PwEr",
+    "qrSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 21 21\" shape-rendering=\"crispEdges\"><path fill=\"#fff\" d=\"M0 0h21v21H0z\"/><path d=\"M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0zM2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM9 1h2v2H9zM10 5h2v3h-2zM8 9h5v2H8zM14 9h2v3h-2zM9 13h2v2H9zM12 15h3v2h-3zM16 14h3v2h-3zM17 18h3v2h-3zM9 18h3v2H9z\"/></svg>",
+    "expiresAt": "2026-11-25T08:15:00+07:00",
+    "sentToWhatsapp": true
+  }
+}

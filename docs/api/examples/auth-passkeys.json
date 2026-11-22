@@ -1,0 +1,13 @@
+{
+  "method": "GET",
+  "path": "/api/v1/auth/passkeys",
+  "status": 200,
+  "body": [
+    {
+      "id": "pk-01",
+      "label": "HP Android",
+      "createdAt": "2026-11-21T19:30:00+07:00",
+      "lastUsedAt": "2026-11-25T05:02:00+07:00"
+    }
+  ]
+}

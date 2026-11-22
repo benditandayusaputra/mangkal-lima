@@ -1,0 +1,34 @@
+{
+  "method": "GET",
+  "path": "/api/v1/companion/vendors",
+  "status": 200,
+  "body": {
+    "items": [
+      {
+        "id": "01936b2e-8c1f-7a3e-9d10-3f2b5c7a9f11",
+        "nickname": "Pak Darto",
+        "product": "KOPI",
+        "vehicle": "SEPEDA",
+        "hasPasskey": true,
+        "todayStatus": "ACTIVE"
+      },
+      {
+        "id": "01936b2e-8c1f-7a3e-9d10-3f2b5c7a9f12",
+        "nickname": "Bu Narti",
+        "product": "JAJANAN",
+        "vehicle": "GEROBAK",
+        "hasPasskey": true,
+        "todayStatus": "DAY_OFF"
+      },
+      {
+        "id": "01936b2e-8c1f-7a3e-9d10-3f2b5c7a9f13",
+        "nickname": "Pak Udin",
+        "product": "MINUMAN",
+        "vehicle": "MOTOR",
+        "hasPasskey": false,
+        "todayStatus": null
+      }
+    ],
+    "total": 3
+  }
+}

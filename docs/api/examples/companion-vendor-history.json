@@ -1,0 +1,84 @@
+{
+  "method": "GET",
+  "path": "/api/v1/companion/vendors/{id}/history",
+  "status": 200,
+  "body": {
+    "days": [
+      {
+        "date": "2026-11-24",
+        "outcome": "LEBIH_LAKU",
+        "visits": [
+          {
+            "planStopId": "01936b2e-8c1f-7a3e-9d10-3f2b5c7a9d02",
+            "label": "depan SD Tebet Barat 01",
+            "start": "06:00",
+            "end": "08:00",
+            "status": "DIDATANGI",
+            "result": "RAMAI",
+            "reason": null
+          },
+          {
+            "planStopId": "01936b2e-8c1f-7a3e-9d10-3f2b5c7a9d03",
+            "label": "ujung Gang Mawar dekat masjid",
+            "start": "08:30",
+            "end": "10:30",
+            "status": "DIDATANGI",
+            "result": "BIASA",
+            "reason": null
+          },
+          {
+            "planStopId": "01936b2e-8c1f-7a3e-9d10-3f2b5c7a9d04",
+            "label": "Lokbin Tebet Timur",
+            "start": "11:00",
+            "end": "13:00",
+            "status": "DIDATANGI",
+            "result": "SEPI",
+            "reason": "BANYAK_SAINGAN"
+          }
+        ]
+      },
+      {
+        "date": "2026-11-23",
+        "outcome": null,
+        "visits": [
+          {
+            "planStopId": "01936b2e-8c1f-7a3e-9d10-3f2b5c7a9c02",
+            "label": "depan SD Tebet Barat 01",
+            "start": "06:00",
+            "end": "08:00",
+            "status": "DIDATANGI",
+            "result": "RAMAI",
+            "reason": null
+          },
+          {
+            "planStopId": "01936b2e-8c1f-7a3e-9d10-3f2b5c7a9c03",
+            "label": "taman lingkungan RW 05",
+            "start": "09:00",
+            "end": "11:00",
+            "status": "TIDAK_DIDATANGI",
+            "result": null,
+            "reason": "HUJAN"
+          },
+          {
+            "planStopId": null,
+            "label": "Gang Anggrek dekat warung",
+            "start": "11:20",
+            "end": null,
+            "status": "DI_LUAR_JADWAL",
+            "result": "BIASA",
+            "reason": null
+          },
+          {
+            "planStopId": "01936b2e-8c1f-7a3e-9d10-3f2b5c7a9c04",
+            "label": "Lokbin Tebet Timur",
+            "start": "13:00",
+            "end": "15:00",
+            "status": "TIDAK_DIKETAHUI",
+            "result": null,
+            "reason": null
+          }
+        ]
+      }
+    ]
+  }
+}
