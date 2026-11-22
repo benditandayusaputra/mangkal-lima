@@ -14,6 +14,7 @@ Stack: SvelteKit 2, Svelte 5 (runes), TypeScript strict, Tailwind, `adapter-stat
 
 ## Acuan desain
 
+- Standar UI/UX ada di `docs/ui-ux.md`; ikuti checklist di bagian akhirnya untuk setiap layar baru.
 - Acuan tampilan ada di `referensi_desain/index.html` (17 layar). Ikuti tata letak, hierarki, ikon, dan teksnya.
 - Kode di dalam berkas itu React dari CDN dan hanya untuk acuan. Jangan menyalin kode, skrip CDN, atau gaya inline-nya; bangun ulang dengan komponen Svelte dan token di `tokens.css`.
 - Bila acuan bertentangan dengan aturan mode lansia, aksesibilitas, atau PRD bagian 9, aturan yang menang.
@@ -52,7 +53,7 @@ Stack: SvelteKit 2, Svelte 5 (runes), TypeScript strict, Tailwind, `adapter-stat
 ## Performa
 
 - JS awal `/p` maksimal 80 KB gzip. LCP di bawah 2,5 detik pada Slow 4G. CLS di bawah 0,1.
-- MapLibre dan h3-js hanya lewat dynamic import di rute peta, simulator, dan admin zona.
+- MapLibre dan h3-js hanya lewat dynamic import di rute peta dan simulator.
 - Font sistem, tanpa unduh font. Gambar WebP atau AVIF dengan ukuran eksplisit.
 - Geser jam di peta di-debounce 150 ms.
 

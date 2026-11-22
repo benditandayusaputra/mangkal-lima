@@ -1,6 +1,6 @@
 # Mangkal
 
-Website PWA yang memberi pedagang keliling jadwal harian dan titik singgah legal per jam, dikirim lewat WhatsApp atau dibuka di mode lansia, lalu belajar dari laporan Ramai, Biasa, dan Sepi. Karya lomba SEVENT X Software Development kategori Website (SDG 8, target 8.3). Area MVP: Jakarta Selatan, 6 jenis dagangan. Target submit Sabtu 28 November 2026 pagi.
+Website PWA yang memberi pedagang keliling jadwal harian dan titik singgah per jam, dikirim lewat WhatsApp atau dibuka di mode lansia, lalu belajar dari laporan Ramai, Biasa, dan Sepi. Karya lomba SEVENT X Software Development kategori Website (SDG 8, target 8.3). Area MVP: Jakarta Selatan, 6 jenis dagangan. Target submit Sabtu 28 November 2026 pagi.
 
 Nama teknis aplikasi adalah `mangkal-lima`: nama repo, `rootProject.name` di Gradle, nama image Docker, dan nama project Docker Compose. Paket frontend bernama `mangkal-lima-app`. Nama produk yang tampil ke pengguna tetap "Mangkal".
 
@@ -15,6 +15,7 @@ Nama teknis aplikasi adalah `mangkal-lima`: nama repo, `rootProject.name` di Gra
 | `apps/app/PLAN.md` | Checklist milestone frontend F0 sampai F7, dicentang saat tugas selesai |
 | `docs/api/openapi.json`, `docs/api/examples/`, `docs/api/CHANGELOG.md` | Kontrak API, contoh respons, catatan perubahan kontrak |
 | `docs/eval/` | Laporan evaluasi model |
+| `docs/ui-ux.md` | Standar UI/UX: warna dan tema, tipografi, tata letak, komponen, ikon, ilustrasi, gerak, aksesibilitas, microcopy, dan checklist sebelum merge |
 | `referensi_desain/index.html` | Acuan tampilan 17 layar (pedagang, publik, pendamping, admin). Buka di browser. Hanya acuan visual: implementasi tetap Svelte dengan token sendiri |
 | `apps/api/RULES.md`, `apps/app/RULES.md` | Aturan khusus tiap jalur |
 
