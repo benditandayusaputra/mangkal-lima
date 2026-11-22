@@ -17,7 +17,7 @@
 >
 	<div class="flex items-center justify-between gap-3">
 		<span class="flex items-center gap-2 text-xl font-extrabold tracking-tight lowercase">
-			<img src="/favicon.svg" alt="" width="30" height="30" />{t('app.name')}
+			<img src="/logo-mark.png" alt="" width="30" height="30" />{t('app.name')}
 		</span>
 		<span
 			class="flex items-center gap-1.5 rounded-pill bg-brand-strong px-3 py-1 text-base font-bold"

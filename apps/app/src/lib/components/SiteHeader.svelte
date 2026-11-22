@@ -10,8 +10,7 @@
 			aria-label={t('nav.home')}
 			class="flex items-center gap-2 text-ink no-underline hover:text-ink"
 		>
-			<img src="/favicon.svg" alt="" width="36" height="36" />
-			<span class="text-xl font-extrabold tracking-tight lowercase">{t('app.name')}</span>
+			<img src="/logo.png" alt="" width="123" height="40" />
 		</a>
 		<nav aria-label={t('nav.main')}>
 			<a
