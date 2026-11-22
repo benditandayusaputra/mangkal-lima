@@ -67,7 +67,7 @@ Profil `dev` memuat seed dari `data/seed` bila `SEED_ON_START=true`. Untuk menge
 2. `/coba` menyelesaikan satu hari simulasi
 3. Tautan masuk membuka `/p` yang berisi jadwal hari ini
 4. Laporan dari `/p` tersimpan dan tidak ganda
-5. Admin menambah zona larangan, lalu titik di dalamnya hilang dari jadwal berikutnya
+5. Admin menambah acara, lalu jadwal hari ini di sekitarnya dibuat ulang
 6. Pedagang mendaftarkan passkey, keluar, lalu masuk lagi dengan passkey (authenticator virtual)
 7. Laporan Sepi dengan alasan Banyak saingan muncul di `/p/riwayat` dan di `/admin/analisis`
 

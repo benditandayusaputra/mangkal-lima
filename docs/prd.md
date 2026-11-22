@@ -4,7 +4,7 @@ Nov 21, 2026 · @Bendi Tandayu Saputra
 
 ## 1. Ringkasan, tujuan, dan non-tujuan
 
-Mangkal adalah website PWA yang memberi pedagang keliling jadwal dan titik singgah per jam setiap hari, dikirim lewat WhatsApp atau dibuka di mode lansia. Mangkal hanya menyarankan titik yang legal, lalu belajar dari laporan Ramai, Biasa, atau Sepi. Karya ini untuk SEVENT X Software Development kategori Website, subtema SDG 8 (target 8.3, usaha mikro dan sektor informal), dengan target kirim **Sabtu 28 November 2026 pagi**.
+Mangkal adalah website PWA yang memberi pedagang keliling jadwal dan titik singgah per jam setiap hari, dikirim lewat WhatsApp atau dibuka di mode lansia. Mangkal belajar dari laporan Ramai, Biasa, atau Sepi. Karya ini untuk SEVENT X Software Development kategori Website, subtema SDG 8 (target 8.3, usaha mikro dan sektor informal), dengan target kirim **Sabtu 28 November 2026 pagi**.
 
 | Aspek | Keputusan |
 | --- | --- |
@@ -22,7 +22,6 @@ Spring Boot 4.1.0 adalah rilis stabil terbaru sejak 10 Juni 2026, dan cabang 3.5
 | ID | Tujuan | Ukuran |
 | --- | --- | --- |
 | G1 | Pedagang tahu harus ke mana dan jam berapa tanpa mengetik | Jadwal pagi terkirim sebelum 05.15; tiga ketukan cukup untuk semua aksi harian |
-| G2 | Rekomendasi tidak pernah menjerumuskan ke penertiban | Nol pin di trotoar, badan jalan arteri, halte, atau koridor penertiban (uji otomatis) |
 | G3 | Rekomendasi lebih baik dari tebakan | Hit rate 3 teratas di atas pembanding acak pada data wawancara lapangan |
 | G4 | Juri bisa mencoba seluruh alur dari browser | Simulator WhatsApp dan mode lansia berjalan tanpa nomor terdaftar |
 | G5 | Pedagang lansia bisa memakai sendiri | Uji kegunaan 5 lansia: semua menyelesaikan tugas lapor |
@@ -30,7 +29,6 @@ Spring Boot 4.1.0 adalah rilis stabil terbaru sejak 10 Juni 2026, dan cabang 3.5
 **Non-tujuan**
 
 - Tidak melacak posisi pedagang secara langsung dan tidak menampilkan lokasi pedagang perorangan ke publik.
-- Tidak menyarankan berdagang di trotoar, badan jalan, jembatan penyeberangan, atau halte.
 - Tidak memproses CCTV atau citra jalan pada rilis lomba.
 - Tidak menjadi marketplace pembeli atau aplikasi pemesanan.
 - Tidak membuat aplikasi mobile native; PWA sudah cukup.
@@ -44,9 +42,9 @@ Pengguna utama adalah pedagang keliling makanan dan minuman; lansia menjadi pato
 | --- | --- | --- |
 | Pak Darto, 67, jual kopi dengan sepeda di Tebet | Tidak bisa mengetik di HP, terbiasa voice note dan panggilan WhatsApp; pindah 1 sampai 2 kali sehari | Satu pesan pagi berisi suara dan pin; tombol lapor; tidak ada formulir |
 | Mas Rian, 28, jual kopi dengan motor | Pindah 3 sampai 4 kali sehari; sering bertemu pedagang kopi lain di titik yang sama | Rute per jam, titik yang tidak penuh pesaing sejenis |
-| Bu Narti, 61, jual jajanan pakai gerobak | Jarang jauh dari rumah; takut kena penertiban | Jam terbaik dan dua atau tiga titik aman dekat rumah |
+| Bu Narti, 61, jual jajanan pakai gerobak | Jarang jauh dari rumah | Jam terbaik dan dua atau tiga titik dekat rumah |
 | Sari, 30, anak Pak Darto | Mengurus HP bapaknya dari jauh | Mendaftarkan bapaknya, melihat jadwal, mengubah jam kerja |
-| Admin wilayah | Operator Mangkal atau mitra kelurahan | Mengelola zona larangan, koridor penertiban, acara, titik mitra, dan memeriksa laporan |
+| Admin wilayah | Operator Mangkal atau mitra kelurahan | Mengelola acara, titik mitra, dan memeriksa laporan |
 | Juri atau tamu | Membuka link karya dari laptop | Mencoba alur pedagang lewat simulator tanpa mendaftar |
 
 **Peran di sistem**
@@ -56,7 +54,7 @@ Pengguna utama adalah pedagang keliling makanan dan minuman; lansia menjadi pato
 | `GUEST` | Tanpa login | Landing, peta panas agregat, simulator dengan pedagang demo, halaman data dan privasi |
 | `VENDOR` | Tautan sekali pakai dari WhatsApp atau dari pendamping | Melihat jadwal sendiri, mendengarkan, melapor, libur, dagangan habis, mengubah jam kerja |
 | `COMPANION` | Email dan kata sandi | Mendaftarkan dan mengelola pedagang yang ia dampingi, dengan persetujuan pedagang |
-| `ADMIN` | Email dan kata sandi | Zona, koridor, acara, titik singgah, titik mitra, moderasi laporan, membuat ulang jadwal |
+| `ADMIN` | Email dan kata sandi | Acara, titik singgah, titik mitra, moderasi laporan, membuat ulang jadwal |
 | `SUPERADMIN` | Email dan kata sandi | Semua hak admin, kelola akun admin, parameter model |
 
 Satu pedagang boleh punya lebih dari satu pendamping, dan satu pendamping boleh mendampingi beberapa pedagang. Pedagang tanpa HP tetap bisa dilayani: jadwalnya dikirim ke nomor pendamping.
@@ -90,17 +88,17 @@ Yang wajib adalah semua yang dibutuhkan agar juri bisa menjalankan alur pedagang
 | Prioritas | Isi | Kebutuhan fungsional |
 | --- | --- | --- |
 | Wajib | Akun pendamping dan admin, pendaftaran pedagang oleh pendamping, tautan masuk pedagang, login passkey untuk semua peran | FR-01 sampai FR-05, FR-48 sampai FR-51 |
-| Wajib | Grid H3, skor dasar, cuaca, acara, zona larangan sebagai filter, titik singgah legal, penjelasan dan label kepercayaan | FR-06 sampai FR-12 |
+| Wajib | Grid H3, skor dasar, cuaca, acara, titik singgah, penjelasan dan label kepercayaan | FR-06 sampai FR-12 |
 | Wajib | Jadwal harian, rute utama dan cadangan, jangkauan per kendaraan, buat ulang jadwal | FR-13 sampai FR-16 |
 | Wajib | WhatsApp: template pagi, pengingat, tombol laporan, pesan suara, webhook, outbox, batas pesan | FR-18 sampai FR-21, FR-23 sampai FR-25 |
 | Wajib | Mode lansia di website, PWA luring | FR-26 sampai FR-31 |
 | Wajib | Simulator WhatsApp, peta panas, penjelasan sel, halaman data dan atribusi | FR-32 sampai FR-35 |
-| Wajib | Laporan relatif, pembaruan empirical Bayes, anti-laporan palsu, laporan titik bertuan, alasan laporan, riwayat kunjungan | FR-36 sampai FR-39, FR-52 sampai FR-55 |
-| Wajib | Panel admin, alat evaluasi, laporan analisis rekomendasi | FR-40 sampai FR-45, FR-47, FR-57, FR-59 |
+| Wajib | Laporan relatif, pembaruan empirical Bayes, anti-laporan palsu, alasan laporan, riwayat kunjungan | FR-36 sampai FR-38, FR-52 sampai FR-55 |
+| Wajib | Panel admin, alat evaluasi, laporan analisis rekomendasi | FR-42 sampai FR-45, FR-47, FR-57, FR-59 |
 | Sebaiknya | Titik coba opt-in, pendaftaran lewat pesan suara, dasbor metrik admin, ringkasan akhir hari, tindak lanjut titik meleset | FR-17, FR-22, FR-46, FR-56, FR-58 |
 | Ditunda | Deteksi PKL dari CCTV, Google Places dan BestTime secara langsung, BMKG, pembayaran titik mitra, kota lain, aplikasi native, berbagi data ke lembaga keuangan | Disebut sebagai pengembangan lanjutan di proposal |
 
-**Garis potong bila terlambat** (diterapkan berurutan mulai Kamis 26 November malam): FR-58, lalu FR-56, lalu FR-46, lalu FR-22, lalu FR-17, lalu editor poligon di admin diganti unggah GeoJSON, lalu pengingat pindah (FR-19) dimatikan dan hanya template pagi yang dikirim. Simulator, mode lansia, peta panas, zona larangan, dan mesin skor tidak pernah dipotong.
+**Garis potong bila terlambat** (diterapkan berurutan mulai Kamis 26 November malam): FR-58, lalu FR-56, lalu FR-46, lalu FR-22, lalu FR-17, lalu pengingat pindah (FR-19) dimatikan dan hanya template pagi yang dikirim. Simulator, mode lansia, peta panas, dan mesin skor tidak pernah dipotong.
 
 ## 5. User stories dan kriteria penerimaan
 
@@ -114,13 +112,10 @@ Setiap cerita selesai hanya bila semua kriteria penerimaannya lulus sebagai test
 | US-04 | Pedagang | Diingatkan sebelum pindah | Pengingat dengan pin titik berikutnya terkirim 15 menit sebelum jam pindah; bisa dimatikan dari website |
 | US-05 | Pedagang | Melapor ramai atau sepi dengan satu ketukan | Setelah tiap titik, tiga tombol Ramai, Biasa, Sepi; laporan tersimpan sekali walau tombol ditekan berulang |
 | US-06 | Pedagang | Libur atau berhenti saat dagangan habis | Libur membatalkan seluruh jadwal hari itu; Habis membatalkan sisa jadwal; tidak ada pesan lanjutan hari itu |
-| US-07 | Pedagang | Tidak diarahkan ke tempat yang dilarang | Tidak ada pin di trotoar, jalan arteri, halte, jembatan penyeberangan, atau koridor penertiban aktif |
 | US-08 | Pedagang | Jadwal menyesuaikan hujan atau acara | Bila hujan diperkirakan di titik berikutnya atau ada acara baru, jadwal dibuat ulang dan dikirim dengan kalimat alasannya |
 | US-09 | Pedagang lansia | Memakai website tanpa membaca kecil-kecil | Halaman `/p` memenuhi aturan mode lansia di bagian 19; axe tanpa pelanggaran serius |
 | US-10 | Pendamping | Mendaftarkan pedagang tanpa pedagang perlu mengetik | Formulir mengisi dagangan, kendaraan, jam kerja, titik rumah dari peta, nomor WhatsApp opsional, dan persetujuan; pedagang aktif besok paginya |
 | US-11 | Pendamping | Melihat jadwal pedagang yang saya dampingi | Jadwal hari ini dan besok terlihat beserta alasannya; pendamping lain tidak bisa melihat pedagang yang bukan dampingannya |
-| US-12 | Admin | Menambah zona larangan atau koridor penertiban | Zona berlaku sejak waktu yang ditentukan; jadwal yang terdampak dibuat ulang dalam 5 menit |
-| US-13 | Admin | Memverifikasi laporan titik bertuan | Laporan masuk antrean; rekomendasi di sekitar titik ditahan sampai diterima atau ditolak |
 | US-14 | Juri | Mencoba alur pedagang tanpa mendaftar | `/coba` memulai sesi pedagang demo; semua tombol dan pesan sama dengan WhatsApp asli; sesi kedaluwarsa setelah 2 jam |
 | US-15 | Juri | Memahami kenapa sebuah titik direkomendasikan | Mengetuk sel di `/peta` menampilkan komponen skor, pesaing sejenis, cuaca, dan label kepercayaan |
 | US-16 | Tim | Membuktikan akurasi dengan data lapangan | Perintah evaluasi menghasilkan hit rate, korelasi, dan pembandingnya dalam file Markdown di `docs/eval/` |
@@ -154,8 +149,7 @@ Setiap FR punya pemilik sisi (BE, FE, atau keduanya) supaya rencana backend dan 
 | FR-06 | Grid H3 resolusi 9 dan POI Jakarta Selatan dimuat dari seed hasil pipeline data | BE |
 | FR-07 | Skor dasar per sel, jam, jenis dagangan, dan jenis hari dihitung ulang setiap hari pukul 02.00 dan setelah data atau parameter berubah | BE |
 | FR-08 | Pengali cuaca (Open-Meteo, per jam) dan pengali acara diterapkan saat jadwal dibuat | BE |
-| FR-09 | Zona larangan dan koridor penertiban aktif adalah filter keras: titik singgah di dalamnya tidak pernah menjadi kandidat | BE |
-| FR-10 | Pin hanya boleh jatuh di titik singgah legal (jalan lingkungan, lokbin, loksem, titik mitra) | BE |
+| FR-10 | Pin hanya jatuh di titik singgah yang terdaftar (jalan lingkungan, lokbin, loksem, titik mitra) | BE |
 | FR-11 | Setiap titik punya komponen skor dan kalimat alasan yang dibuat dari templat deterministik | BE, FE |
 | FR-12 | Label kepercayaan `PERKIRAAN` atau `DIDUKUNG_LAPORAN` per titik | BE, FE |
 
@@ -166,7 +160,7 @@ Setiap FR punya pemilik sisi (BE, FE, atau keduanya) supaya rencana backend dan 
 | FR-13 | Jadwal harian dibuat pukul 04.30 WIB untuk semua pedagang aktif, berurutan dengan prioritas yang digilir setiap hari | BE |
 | FR-14 | Rute utama dan rute cadangan dengan titik pertama yang berbeda | BE |
 | FR-15 | Jangkauan per kendaraan: gerobak 1 km, sepeda 3 km, motor 6 km dari rumah (bisa diubah admin) | BE |
-| FR-16 | Jadwal dibuat ulang saat cuaca berubah, acara atau zona ditambah, pedagang libur atau habis; versi jadwal naik dan pesan perubahan dikirim | BE |
+| FR-16 | Jadwal dibuat ulang saat cuaca berubah, acara ditambah, pedagang libur atau habis; versi jadwal naik dan pesan perubahan dikirim | BE |
 | FR-17 | Titik coba untuk pedagang yang ikut: maksimal satu per hari, ditandai jelas | BE, FE |
 
 **WhatsApp**
@@ -209,9 +203,8 @@ Setiap FR punya pemilik sisi (BE, FE, atau keduanya) supaya rencana backend dan 
 | FR-36 | Laporan disimpan relatif terhadap rata-rata laporan pedagang itu sendiri | BE |
 | FR-37 | Kualitas sel diperbarui dengan empirical Bayes setiap ada laporan | BE |
 | FR-38 | Bobot satu pedagang per sel dibatasi per minggu; laporan yang menyimpang jauh dari median sel ditandai | BE |
-| FR-39 | Pedagang bisa membagikan lokasi lalu memilih "Dilarang di sini" atau "Ada pungutan"; titik ditahan sampai diverifikasi admin | BE, FE |
 | FR-52 | Alasan laporan Sepi: Orangnya sedikit, Banyak saingan, Hujan, Disuruh pindah atau ada pungutan, Tidak jadi ke sana. Pilihan muncul bertahap, maksimal tiga tombol per pesan atau layar; teks atau pesan suara dalam 10 menit setelah pertanyaan disimpan sebagai alasan Lainnya; alasan boleh dilewati | BE, FE |
-| FR-53 | Alasan menentukan cara laporan dipakai model (aturan di bagian 14): Hujan, Disuruh pindah atau ada pungutan, dan Tidak jadi ke sana tidak menurunkan kualitas sel; Banyak saingan menambah umpan balik kompetisi; Disuruh pindah atau ada pungutan berlanjut ke alur FR-39 | BE |
+| FR-53 | Alasan menentukan cara laporan dipakai model (aturan di bagian 14): Hujan, Disuruh pindah atau ada pungutan, dan Tidak jadi ke sana tidak menurunkan kualitas sel; Banyak saingan menambah umpan balik kompetisi | BE |
 | FR-54 | Riwayat kunjungan: setiap titik jadwal punya status Didatangi, Tidak didatangi, atau Tidak diketahui beserta buktinya; pedagang bisa menandai "Saya jualan di sini" dengan membagikan lokasi, yang disimpan sebagai sel H3 tanpa koordinat mentah | BE, FE |
 | FR-55 | `/p/riwayat` menampilkan 14 hari terakhir (tanggal, tempat, hasil, alasan) dalam huruf besar; pendamping melihat 30 hari di `/pendamping/[id]` | FE, BE |
 | FR-56 | Ringkasan akhir hari: satu pertanyaan "Dibanding hari biasa, hari ini?" dengan tombol Lebih laku, Sama saja, Kurang laku, dikirim 30 menit setelah titik terakhir bila jendela 24 jam terbuka; juga bisa dijawab di `/p/riwayat` | BE, FE |
@@ -220,16 +213,14 @@ Setiap FR punya pemilik sisi (BE, FE, atau keduanya) supaya rencana backend dan 
 
 | ID | Kebutuhan | Sisi |
 | --- | --- | --- |
-| FR-40 | Kelola zona larangan: gambar poligon atau garis di peta, atau unggah GeoJSON | FE, BE |
-| FR-41 | Kelola koridor penertiban dengan tanggal mulai dan selesai | FE, BE |
 | FR-42 | Kelola acara: lokasi, radius, waktu, pengali permintaan | FE, BE |
 | FR-43 | Kelola titik singgah dan titik mitra (pemilik, kapasitas, jam, kontak) | FE, BE |
-| FR-44 | Antrean moderasi laporan titik bertuan dan laporan yang ditandai | FE, BE |
+| FR-44 | Antrean moderasi laporan yang ditandai | FE, BE |
 | FR-45 | Buat ulang jadwal untuk satu pedagang, satu wilayah, atau semua | FE, BE |
 | FR-46 | Dasbor metrik: jumlah pedagang aktif, pesan terkirim, laporan, M1 dan M2 terakhir | FE, BE |
 | FR-47 | Impor CSV wawancara lapangan dan hitung metrik evaluasi | BE |
 | FR-57 | `/admin/analisis`: laporan rekomendasi per minggu dengan filter wilayah, dagangan, dan jam. Isinya kalibrasi (persentil skor dibanding hasil laporan), daftar titik meleset (skor 70 ke atas, minimal 3 laporan yang dihitung, dan lebih dari separuhnya Sepi) beserta alasan terbanyak, sebaran alasan, tingkat kunjungan, tren hasil harian, dan lokasi "Saya jualan di sini" yang sering muncul. Bisa diunduh CSV | FE, BE |
-| FR-58 | Tindak lanjut titik meleset: admin menurunkan prioritas titik, menandai banyak saingan, mengusulkan zona, atau mengabaikan selama 4 minggu; setiap tindakan tercatat, bisa dibatalkan, dan dibaca mesin skor saat jadwal dibuat | FE, BE |
+| FR-58 | Tindak lanjut titik meleset: admin menurunkan prioritas titik, menandai banyak saingan, atau mengabaikan selama 4 minggu; setiap tindakan tercatat, bisa dibatalkan, dan dibaca mesin skor saat jadwal dibuat | FE, BE |
 | FR-59 | `AnalysisJob` setiap Senin 03.30 (dan bisa dipicu admin) menyimpan snapshot laporan analisis di `analysis_reports`; `./gradlew :api:evaluate` ikut menulis M13 sampai M15 bila data pilot ada | BE |
 
 ## 7. Kebutuhan non-fungsional
@@ -271,10 +262,9 @@ Ada empat area: publik, pedagang, pendamping, dan admin. Semua rute di bawah dil
 | `/pendamping/[id]` | Pendamping | Jadwal hari ini dan besok, laporan terakhir, pengaturan, kirim tautan masuk atau tampilkan QR, riwayat kunjungan 30 hari, cabut passkey bila HP hilang |
 | `/akun` | Pendamping, Admin | Passkey milik sendiri (tambah, beri label, hapus), ganti kata sandi pendamping, keluar dari semua perangkat |
 | `/admin` | Admin | Ringkasan dan dasbor metrik |
-| `/admin/zona` | Admin | Peta dengan alat gambar untuk zona larangan dan koridor penertiban, daftar dan masa berlaku |
 | `/admin/titik` | Admin | Titik singgah dan titik mitra |
 | `/admin/acara` | Admin | Acara dengan lokasi, radius, waktu, pengali |
-| `/admin/laporan` | Admin | Antrean moderasi laporan titik bertuan dan laporan yang ditandai |
+| `/admin/laporan` | Admin | Antrean moderasi laporan yang ditandai |
 | `/admin/evaluasi` | Admin | Unggah CSV wawancara, jalankan evaluasi, lihat hasil |
 | `/admin/analisis` | Admin | Laporan rekomendasi mingguan: kalibrasi, titik meleset dan alasannya, sebaran alasan, tingkat kunjungan, hasil harian, unduh CSV, tindak lanjut titik |
 
@@ -378,7 +368,7 @@ Volume: /data/media (audio), /data/graph (GraphHopper), /data/backup
 3. **05.00 dan seterusnya** `OutboxWorker` mengirim template pagi, pengingat pindah, dan pertanyaan laporan sesuai `run_at`.
 4. **Webhook** menerima ketukan tombol, lokasi, atau pesan suara, lalu meneruskannya ke `ConversationService`. Simulator di `/coba` memanggil layanan yang sama lewat `SimulatorChannel`.
 5. **Laporan** memperbarui `cell_quality`, yang dipakai jadwal hari berikutnya.
-6. **Perubahan admin** (zona, koridor, acara) memicu `ReplanService` untuk jadwal hari ini yang terdampak, lalu mengirim `mangkal_jadwal_berubah`.
+6. **Perubahan admin** (acara) memicu `ReplanService` untuk jadwal hari ini yang terdampak, lalu mengirim `mangkal_jadwal_berubah`.
 
 **Keputusan arsitektur**
 
@@ -407,7 +397,7 @@ Satu repo publik bernama `mangkal-lima` berbentuk monorepo: `apps/api` untuk Spr
 |   |   |   +-- auth/                login, logout, tautan masuk, passkey, sesi
 |   |   |   +-- vendor/              profil pedagang, persetujuan, endpoint /me
 |   |   |   +-- companion/           endpoint pendamping
-|   |   |   +-- admin/               zona, koridor, acara, titik singgah, titik mitra, moderasi
+|   |   |   +-- admin/               acara, titik singgah, titik mitra, moderasi
 |   |   |   +-- geo/                 H3 (h3-java), PostGIS, TravelTimeService (GraphHopper)
 |   |   |   +-- scoring/             MURNI: DemandModel, CompetitionModel, Multipliers, ReasonBuilder
 |   |   |   +-- planner/             MURNI: OrienteeringPlanner, PlanRequest, PlanResult
@@ -437,7 +427,7 @@ Satu repo publik bernama `mangkal-lima` berbentuk monorepo: `apps/api` untuk Spr
 |       +-- tests/                   Playwright dan axe
 +-- data/
 |   +-- prep/                        skrip Python (DuckDB, osmium) untuk OSM, Foursquare, Overture
-|   +-- seed/                        CSV hasil: cells, pois, stop_points, zones_osm
+|   +-- seed/                        CSV hasil: cells, pois, stop_points
 |   +-- eval/                        interviews.csv
 +-- docs/                            prd.md, plan.md, api/, eval/ (checklist ada di apps/*/PLAN.md)
 +-- referensi_desain/                acuan tampilan 17 layar (HTML, hanya acuan visual)
@@ -598,22 +588,6 @@ create table partner_spots (
   fee_per_day integer,
   note text
 );
-
-create table zones (
-  id uuid primary key,
-  kind text not null check (kind in ('LARANGAN','KORIDOR_PENERTIBAN','LAPORAN_BERTUAN')),
-  name text not null,
-  geom geography(Geometry,4326) not null,
-  buffer_m integer not null default 0,
-  valid_from timestamptz not null default now(),
-  valid_to timestamptz,
-  status text not null check (status in ('ACTIVE','PENDING','REJECTED')),
-  source text not null check (source in ('OSM','ADMIN','REPORT')),
-  created_by uuid references app_users(id),
-  note text,
-  created_at timestamptz not null default now()
-);
-create index zones_geom_gix on zones using gist (geom);
 
 create table events (
   id uuid primary key,
@@ -882,7 +856,7 @@ create table analysis_actions (
   id uuid primary key,
   stop_point_id uuid not null references stop_points(id) on delete cascade,
   product text,
-  action text not null check (action in ('TURUNKAN_PRIORITAS','TANDAI_SAINGAN','USULKAN_ZONA','ABAIKAN')),
+  action text not null check (action in ('TURUNKAN_PRIORITAS','TANDAI_SAINGAN','ABAIKAN')),
   note text check (char_length(note) <= 280),
   actor_id uuid not null references app_users(id),
   created_at timestamptz not null default now(),
@@ -925,7 +899,6 @@ Kontrak ini menjadi titik temu rencana backend dan frontend. Kontrak v0 (bentuk 
 | API-13 | `POST /api/v1/me/day-off` | Pedagang | Libur hari ini |
 | API-14 | `POST /api/v1/me/sold-out` | Pedagang | Dagangan habis |
 | API-15 | `GET`, `PATCH /api/v1/me/settings` | Pedagang | Jam kerja, pengingat, titik coba |
-| API-16 | `POST /api/v1/me/flags` | Pedagang | Laporkan titik dilarang atau ada pungutan |
 | API-17 | `DELETE /api/v1/me` | Pedagang | Cabut persetujuan dan hapus data |
 | API-18 | `GET /api/v1/me/history?days=14` | Pedagang | Riwayat kunjungan: tanggal, tempat, status, hasil, alasan, hasil harian |
 | API-19 | `POST /api/v1/me/visits`, `PUT /api/v1/me/days/{date}/outcome` | Pedagang | Catat "Saya jualan di sini" (lokasi diubah ke sel H3 di server lalu dibuang) dan hasil akhir hari |
@@ -938,16 +911,14 @@ Kontrak ini menjadi titik temu rencana backend dan frontend. Kontrak v0 (bentuk 
 | API-30 | `GET /api/v1/map/meta` | Publik | Jenis dagangan, jenis hari, batas wilayah, versi model, atribusi |
 | API-31 | `GET /api/v1/map/heat?product=&dayType=&hour=` | Publik | Skor 0 sampai 100 per sel |
 | API-32 | `GET /api/v1/map/cells/{cell}?product=&dayType=&hour=` | Publik | Penjelasan skor satu sel |
-| API-33 | `GET /api/v1/map/zones?bbox=` | Publik | Zona larangan dan koridor aktif (tanpa laporan yang belum diverifikasi) |
 | API-40 | `POST /api/v1/sim/sessions` | Publik | Mulai sesi simulator dengan pedagang demo |
 | API-41 | `POST /api/v1/sim/sessions/{id}/inputs` | Sesi simulator | Kirim ketukan tombol, lokasi, teks, atau contoh suara |
 | API-42 | `POST /api/v1/sim/sessions/{id}/clock` | Sesi simulator | Majukan jam simulasi ke `05:00`, `NEXT_MOVE`, atau `STOP_END` |
 | API-43 | `GET /api/v1/sim/sessions/{id}` | Sesi simulator | Transkrip percakapan |
 | API-44 | `POST /api/v1/sim/sessions/{id}/web-login` | Sesi simulator | Buka mode lansia sebagai pedagang demo |
-| API-50 | `GET`, `POST`, `PATCH`, `DELETE /api/v1/admin/zones`, `POST /api/v1/admin/zones/import` | Admin | Zona larangan dan koridor, termasuk impor GeoJSON |
 | API-51 | `/api/v1/admin/events` (CRUD) | Admin | Acara |
 | API-52 | `/api/v1/admin/stop-points` dan `/api/v1/admin/partners` (CRUD) | Admin | Titik singgah dan titik mitra |
-| API-53 | `GET /api/v1/admin/moderation`, `POST /api/v1/admin/moderation/{id}/approve`, `.../reject` | Admin | Moderasi laporan titik bertuan dan laporan yang ditandai |
+| API-53 | `GET /api/v1/admin/moderation`, `POST /api/v1/admin/moderation/{id}/approve`, `.../reject` | Admin | Moderasi laporan yang ditandai |
 | API-54 | `POST /api/v1/admin/replan` | Admin | Buat ulang jadwal per pedagang, wilayah, atau semua |
 | API-55 | `GET /api/v1/admin/metrics` | Admin | Angka dasbor |
 | API-56 | `POST /api/v1/admin/evaluation/interviews`, `POST /api/v1/admin/evaluation/run` | Admin | Unggah CSV wawancara, jalankan evaluasi |
@@ -1118,12 +1089,12 @@ Nilai awal ini heuristik dan wajib diperbarui dari hasil wawancara 22 November s
 | Tanpa alasan, `SEPI_ORANG`, `LAINNYA` | Ya | Tidak ada |
 | `BANYAK_SAINGAN` | Ya | `competition_feedback.n` (laporan 28 hari terakhir, dihitung ulang tiap malam) menambah pesaing sejenis sebesar `min(n, 3) x 0,5` di `CompetitionModel` |
 | `HUJAN` | Tidak | Dipakai untuk mengkalibrasi pengali cuaca |
-| `DILARANG_ATAU_PUNGUTAN` | Tidak | Berlanjut ke alur laporan titik bertuan (FR-39) |
+| `DILARANG_ATAU_PUNGUTAN` | Tidak | Dicatat untuk analisis, tanpa tindak lanjut otomatis |
 | `TIDAK_SAMPAI` | Tidak | Kunjungan `TIDAK_DIDATANGI`; dibandingkan dengan waktu tempuh di analisis |
 
 **Status kunjungan** (`stop_visits`): laporan apa pun tanpa alasan `TIDAK_SAMPAI` berarti `DIDATANGI` dengan bukti `LAPORAN`; alasan `TIDAK_SAMPAI` berarti `TIDAK_DIDATANGI`; "Saya jualan di sini" berarti `DI_LUAR_JADWAL` dengan bukti `LOKASI` dan hanya sel H3 yang disimpan; `VisitCloseJob` pukul 23.30 menandai titik hari itu yang belum punya catatan sebagai `TIDAK_DIKETAHUI` dengan bukti `TANPA_KABAR`.
 
-**Tindak lanjut admin** (`analysis_actions` yang belum dicabut) dibaca saat jadwal dibuat: `TURUNKAN_PRIORITAS` mengalikan skor titik dengan `action_penalty` (0,7), `TANDAI_SAINGAN` menambah 2 pesaing sejenis di titik itu, `USULKAN_ZONA` membuat zona `LAPORAN_BERTUAN` berstatus `PENDING`, dan `ABAIKAN` menyembunyikan titik dari daftar meleset selama 4 minggu. Semua angka ini ada di `model/params.yml`.
+**Tindak lanjut admin** (`analysis_actions` yang belum dicabut) dibaca saat jadwal dibuat: `TURUNKAN_PRIORITAS` mengalikan skor titik dengan `action_penalty` (0,7), `TANDAI_SAINGAN` menambah 2 pesaing sejenis di titik itu, dan `ABAIKAN` menyembunyikan titik dari daftar meleset selama 4 minggu. Semua angka ini ada di `model/params.yml`.
 
 **`AnalysisJob`** berjalan setiap Senin 03.30 untuk minggu sebelumnya dan bisa dipicu admin. Kalibrasi dihitung per desil persentil skor (proporsi Ramai, Biasa, Sepi di tiap desil); titik meleset memakai definisi FR-57; hasilnya disimpan di `analysis_reports` dan diekspor ke CSV tanpa nama atau nomor pedagang.
 
@@ -1147,9 +1118,8 @@ Untuk satu pedagang, perencana memilih urutan titik dan jam yang memaksimalkan t
 **Pembentukan kandidat**
 
 1. Ambil `stop_points` aktif dalam jangkauan dengan `ST_DWithin(home, geom, radius)`.
-2. Buang titik yang berada dalam zona `LARANGAN` atau `KORIDOR_PENERTIBAN` aktif, atau dalam 100 m dari `LAPORAN_BERTUAN` berstatus `PENDING`.
-3. Per sel, pilih satu titik singgah: titik mitra lebih dulu, lalu yang paling dekat ke pusat permintaan sel, dengan kapasitas yang belum penuh menurut okupansi.
-4. Urutkan sel menurut skor maksimal per jam dalam jam kerja, lalu ambil 30 teratas.
+2. Per sel, pilih satu titik singgah: titik mitra lebih dulu, lalu yang paling dekat ke pusat permintaan sel, dengan kapasitas yang belum penuh menurut okupansi.
+3. Urutkan sel menurut skor maksimal per jam dalam jam kerja, lalu ambil 30 teratas.
 
 **Waktu tempuh.** `TravelTimeService` menghitung matriks waktu tempuh (rumah dan 30 kandidat) dengan GraphHopper, dibulatkan ke atas ke slot 30 menit, dan di-cache di memori per hari. Profil:
 
@@ -1182,7 +1152,7 @@ Kompleksitas sekitar 24 slot x 30 kandidat x 4 titik x 24 lama singgah x 30 tuju
 
 **Keadilan antarpedagang.** Urutan pembuatan jadwal tiap hari diurutkan dengan `hash(vendor_id, tanggal)`. Setiap jadwal yang selesai langsung menambah okupansi `P` untuk pedagang berikutnya dengan dagangan sama.
 
-**Buat ulang di tengah hari.** Titik yang sudah lewat tidak diubah. Perencanaan dimulai dari titik yang sedang berjalan pada jam sekarang. Pemicu: pembaruan cuaca setiap 2 jam dari 06.30 sampai 18.30 yang mengubah pengali lebih dari 0,2, acara atau zona baru di sekitar rute, Libur, dan Habis.
+**Buat ulang di tengah hari.** Titik yang sudah lewat tidak diubah. Perencanaan dimulai dari titik yang sedang berjalan pada jam sekarang. Pemicu: pembaruan cuaca setiap 2 jam dari 06.30 sampai 18.30 yang mengubah pengali lebih dari 0,2, acara baru di sekitar rute, Libur, dan Habis.
 
 **Tanpa solusi.** Bila tidak ada kandidat sama sekali, jadwal berstatus `CANCELLED` dengan alasan `NO_FEASIBLE_PLAN`, dan pedagang menerima: "Hari ini belum ada titik yang cocok di sekitar rumah Bapak. Pakai titik biasa Bapak dulu ya."
 
@@ -1217,12 +1187,11 @@ SimulatorChannel -> simpan ke tabel messages, dikembalikan ke /api/v1/sim
 | `ACTIVE` | `REPORT:{stopId}:{1, 0, -1}` | Simpan laporan (idempoten), ucapkan terima kasih |
 | `ACTIVE` | `REPORT:{stopId}:-1` | Setelah menyimpan, tanya alasan dengan tombol `REASON:{reportId}:SEPI_ORANG`, `REASON:{reportId}:BANYAK_SAINGAN`, `REASON:{reportId}:MORE` |
 | `ACTIVE` | `REASON:{reportId}:MORE` | Tombol kedua: `REASON:{reportId}:HUJAN`, `REASON:{reportId}:DILARANG_ATAU_PUNGUTAN`, `REASON:{reportId}:TIDAK_SAMPAI` |
-| `ACTIVE` | `REASON:{reportId}:{kode}` | Simpan alasan sekali dan paling lambat 24 jam setelah laporan, perbarui kunjungan dan kualitas sel; untuk `DILARANG_ATAU_PUNGUTAN` lanjut meminta lokasi seperti FR-39 |
+| `ACTIVE` | `REASON:{reportId}:{kode}` | Simpan alasan sekali dan paling lambat 24 jam setelah laporan, perbarui kunjungan dan kualitas sel |
 | `ACTIVE` | Teks atau suara dalam 10 menit setelah pertanyaan alasan | Simpan sebagai `LAINNYA` dengan catatan maksimal 280 karakter (suara ditranskripsi bila STT aktif, rekamannya dihapus) |
 | `ACTIVE` | `VISIT_HERE` | Simpan kunjungan `DI_LUAR_JADWAL` dengan sel H3 dari lokasi yang dibagikan |
 | `ACTIVE` | `DAY:{date}:{LEBIH_LAKU, SAMA, KURANG_LAKU}` | Simpan hasil harian (idempoten), ucapkan terima kasih |
-| `ACTIVE` | Lokasi | Tanya "Ada apa di sini?" dengan tombol "Dilarang jualan", "Ada pungutan", "Saya jualan di sini" (`VISIT_HERE`); tidak menekan apa pun berarti batal |
-| `ACTIVE` | `FLAG:DILARANG`, `FLAG:PUNGUTAN` | Buat zona `LAPORAN_BERTUAN` berstatus `PENDING` |
+| `ACTIVE` | Lokasi | Tanya "Jualan di sini?" dengan tombol "Saya jualan di sini" (`VISIT_HERE`); tidak menekan apa pun berarti batal |
 | Semua | Teks atau suara tak dikenali | Pesan bantuan dengan tombol yang relevan |
 
 **Penjadwal pesan** (dibuat `DailyPlanJob` di `outbox_jobs`)
@@ -1271,9 +1240,7 @@ Data disiapkan sekali dengan skrip Python di `data/prep`, hasilnya berupa CSV di
 | 3. POI | Foursquare OS Places, Overture Places, OSM | `pois.csv` | Saring bbox dengan DuckDB; petakan ke kategori internal lewat `category_map.csv`; buang duplikat dengan kategori sama, jarak di bawah 30 m, dan nama mirip (prioritas OSM, lalu Overture, lalu Foursquare) |
 | 4. Sel | Wilayah layanan | `cells.csv` | `h3.geo_to_cells` resolusi 9; batas dan pusat sel dalam WKT; `poi_count` |
 | 5. Titik singgah | Jalan OSM `residential`, `living_street`, `unclassified`, `service` (bukan parkir) | `stop_points.csv` | Sampel tiap 60 m; harus dalam 120 m dari minimal satu POI; minimal 15 m dari jalan `trunk`, `primary`, `secondary`; maksimal 5 titik per sel; label dari POI bernama terdekat dalam 80 m, bila tidak ada pakai nama jalan |
-| 6. Zona dari OSM | Jalan `trunk`, `primary`, `secondary`; halte; jembatan penyeberangan | `zones_osm.csv` | Penyangga 15 m untuk jalan, 20 m untuk halte, 10 m untuk jembatan; `kind = LARANGAN`, `source = OSM` |
-| 7. Koridor penertiban | Daftar koridor yang diberitakan (misalnya lima di Jakarta Selatan pada Februari 2026) | `corridors_admin.csv` | Digambar manual sebagai garis, penyangga 25 m, `kind = KORIDOR_PENERTIBAN` |
-| 8. Libur | Kalender libur nasional | `holidays.csv` | Minimal sampai 31 Desember 2026 |
+| 6. Libur | Kalender libur nasional | `holidays.csv` | Minimal sampai 31 Desember 2026 |
 
 **Format wawancara** `data/eval/interviews.csv`:
 
@@ -1310,7 +1277,7 @@ Target keamanan setara OWASP ASVS level 2 untuk bagian yang relevan. Aturan pela
 | Simulator | Sesi sendiri | Sesi sendiri | Sesi sendiri | Sesi sendiri | Sesi sendiri |
 | Jadwal, laporan, pengaturan pedagang | Tidak | Milik sendiri | Pedagang dampingan | Semua | Semua |
 | Lokasi rumah dan nomor pedagang | Tidak | Milik sendiri | Pedagang dampingan | Semua | Semua |
-| Zona, koridor, acara, titik | Baca zona aktif | Baca zona aktif | Baca zona aktif | Kelola | Kelola |
+| Acara dan titik | Tidak | Tidak | Tidak | Kelola | Kelola |
 | Moderasi, buat ulang jadwal, evaluasi | Tidak | Tidak | Tidak | Ya | Ya |
 | Passkey | Tidak | Milik sendiri | Milik sendiri; cabut milik pedagang dampingan | Milik sendiri | Milik sendiri; reset milik admin |
 | Riwayat kunjungan dan hasil harian | Tidak | Milik sendiri | Pedagang dampingan | Ya, untuk analisis | Ya |
@@ -1346,7 +1313,6 @@ Kepemilikan dicek di service, bukan hanya di controller: setiap kueri pedagang u
 - Persetujuan eksplisit per tujuan (`DATA_PROCESSING`, `WHATSAPP`, `PILOT_STUDY`), dicatat siapa yang memberi dan kapan; pendamping hanya boleh memberi persetujuan setelah menjelaskan ke pedagang, dan pedagang bisa mencabut sendiri.
 - Data minimal: tidak menyimpan NIK, alamat lengkap, atau foto; usia hanya kelompok (`UNDER_60` atau `AGE_60_PLUS`).
 - Peta publik hanya menampilkan skor agregat; okupansi pedagang tidak pernah ditampilkan per sel ke publik.
-- Laporan titik bertuan tidak menyimpan identitas pihak yang memungut.
 - Riwayat kunjungan hanya menyimpan sel H3 (sekitar 0,1 km²), tidak pernah koordinat mentah atau jejak GPS. Lokasi "Saya jualan di sini" hanya diambil saat pedagang menekannya. Peta publik dan CSV analisis tidak memuat nama atau nomor pedagang.
 - Masa simpan mengikuti bagian 12; pencabutan persetujuan menghapus data pribadi dalam 24 jam.
 
@@ -1421,10 +1387,9 @@ Sebuah fitur baru dianggap selesai bila test-nya hijau di CI dan edge case terka
 | ID | Kasus | Perilaku yang benar |
 | --- | --- | --- |
 | EC-01 | Rumah pedagang di luar wilayah layanan | Pendaftaran ditolak dengan `OUTSIDE_SERVICE_AREA` dan pesan yang jelas |
-| EC-02 | Tidak ada titik singgah legal dalam jangkauan | Jadwal `CANCELLED` dengan `NO_FEASIBLE_PLAN` dan pesan sopan |
+| EC-02 | Tidak ada titik singgah dalam jangkauan | Jadwal `CANCELLED` dengan `NO_FEASIBLE_PLAN` dan pesan sopan |
 | EC-03 | Jam kerja melewati tengah malam (misalnya 18.00 sampai 02.00) | Jadwal dibuat untuk tanggal mulai; slot melintasi tanggal dengan benar |
 | EC-04 | Jam kerja kurang dari 60 menit | Ditolak di validasi |
-| EC-05 | Zona larangan baru memotong titik yang sedang berjalan | Pedagang diberi tahu dan diarahkan ke titik berikutnya atau cadangan |
 | EC-06 | Dua pedagang kopi diarahkan ke sel yang sama pada jam sama | Pedagang kedua mendapat skor lebih rendah karena `P`; titik berbeda bila ada alternatif setara |
 | EC-07 | Pedagang tidak pernah melapor | Tidak dianggap sepi; skor bertumpu pada model |
 | EC-08 | Satu akun mengirim laporan Sepi berulang ke satu sel | Bobot laporan keempat dan seterusnya dalam seminggu bernilai 0 |
@@ -1441,7 +1406,6 @@ Sebuah fitur baru dianggap selesai bila test-nya hijau di CI dan edge case terka
 | EC-19 | Pendamping membuka pedagang milik pendamping lain | 404 |
 | EC-20 | Hari libur nasional di hari kerja | Jenis hari `HOLIDAY`, profil kantor dan sekolah turun |
 | EC-21 | Sel dengan POI sangat sedikit | Label `PERKIRAAN` dan alasan tidak mengarang |
-| EC-22 | Laporan titik bertuan di dekat rute hari ini | Titik dalam 100 m ditahan untuk jadwal berikutnya; jadwal yang berjalan tidak diubah kecuali admin memverifikasi |
 | EC-23 | Simulator dibuka banyak tab sekaligus | Tiap tab sesi sendiri; batas 10 sesi per jam per IP |
 | EC-24 | Jam simulator dimajukan melewati semua titik | Simulator menampilkan ringkasan hari dan tombol mulai ulang |
 | EC-25 | Laporan ditekan saat luring di `/p` | Disimpan di IndexedDB, terkirim saat online, tidak ganda |
@@ -1459,7 +1423,6 @@ Sebuah fitur baru dianggap selesai bila test-nya hijau di CI dan edge case terka
 | EC-37 | Alasan dikirim dua kali atau lebih dari 24 jam setelah laporan | Alasan pertama yang dipakai; setelah 24 jam ditolak `REASON_WINDOW_CLOSED` dengan pesan sopan |
 | EC-38 | Laporan Sepi dengan alasan Hujan | Tidak menurunkan kualitas sel; tetap muncul di analisis |
 | EC-39 | Tidak ada laporan untuk satu titik | Kunjungan `TIDAK_DIKETAHUI`; tidak dianggap sepi dan tidak dianggap didatangi |
-| EC-40 | "Saya jualan di sini" berada di dalam zona larangan | Tercatat di riwayat, tetapi titik itu tidak pernah direkomendasikan; analisis menampilkannya sebagai permintaan di zona larangan |
 | EC-41 | Titik dengan kurang dari 3 laporan yang dihitung | Tidak masuk daftar meleset; tampil sebagai "data belum cukup" |
 | EC-42 | Pedagang mencabut persetujuan | Riwayat kunjungan dan hasil harian dianonimkan bersama laporan dalam 24 jam (EC-27) |
 

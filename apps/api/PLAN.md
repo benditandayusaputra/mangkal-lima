@@ -40,8 +40,8 @@ Jalur backend memegang `apps/api`, migrasi basis data, `data/` (pipeline dan see
 ## B2. Perencana rute (Senin 23 November malam)
 
 - [ ] **B2.1 `TravelTimeService` di modul `geo`.** Matriks waktu tempuh rumah dan kandidat dengan implementasi GraphHopper (tertanam atau HTTP, sesuai ADR-08), profil gerobak, sepeda, dan motor, CH/LM aktif, dibulatkan ke slot 30 menit dan di-cache per hari.
-- [ ] **B2.2 Penyaring kandidat.** Hanya titik legal (`stop_points` dan `partner_spots`) dalam jangkauan kendaraan (gerobak 1 km, sepeda 3 km, motor 6 km), dengan aturan zona PRD bagian 15. Zona `LARANGAN` selalu dibuang. Cukup satu kueri spasial yang memakai indeks GiST.
-- [ ] **B2.3 Paket `planner` murni.** DP orienteering dengan jendela waktu per slot 30 menit (PRD bagian 15): batas jumlah titik per kendaraan, minimal tinggal 60 menit, λ 15%, rute cadangan, titik coba, dan urutan keadilan `hash(vendor_id, date)`. Test: EC-02, EC-03, EC-04, EC-06, ditambah uji properti bahwa jadwal tidak pernah memuat titik di zona larangan.
+- [ ] **B2.2 Penyaring kandidat.** Hanya titik singgah terdaftar (`stop_points` dan `partner_spots`) dalam jangkauan kendaraan (gerobak 1 km, sepeda 3 km, motor 6 km), dengan aturan PRD bagian 15. Cukup satu kueri spasial yang memakai indeks GiST.
+- [ ] **B2.3 Paket `planner` murni.** DP orienteering dengan jendela waktu per slot 30 menit (PRD bagian 15): batas jumlah titik per kendaraan, minimal tinggal 60 menit, λ 15%, rute cadangan, titik coba, dan urutan keadilan `hash(vendor_id, date)`. Test: EC-02, EC-03, EC-04, EC-06.
 - [ ] **B2.4 `DailyPlanJob` dan `ReplanService` (modul `plan`).** Job pukul 04.30 memproses pedagang sesuai urutan keadilan dengan virtual threads dan idempoten per tanggal (indeks unik sebagian untuk jadwal ACTIVE). `ReplanService` menjadi satu pintu untuk semua pemicu buat ulang.
 - [ ] **B2.5 Endpoint jadwal.** Jadwal hari ini dan penjelasan titik dari kelompok API-10 sampai API-17. Simulator memakai jalur yang sama.
 - [ ] **B2.6 Bekukan kontrak v1.** Perbarui `docs/api/openapi.json` dan contohnya, beri tag `contract-v1`, lalu kabari jalur frontend.
@@ -73,18 +73,18 @@ Jalur backend memegang `apps/api`, migrasi basis data, `data/` (pipeline dan see
 
 ## B5. Laporan, pembelajaran, cuaca, acara, admin (Kamis 26 November malam)
 
-- [ ] **B5.1 Laporan (modul `report`).** Dari tombol WhatsApp `REPORT:{stopId}:{1,0,-1}` dan dari API `/p`. Unik per (`vendor_id`, `plan_stop_id`), bobot laporan berulang mengikuti EC-08. Tombol `FLAG:DILARANG` dan `FLAG:PUNGUTAN` membuat zona `LAPORAN_BERTUAN` berstatus `PENDING`. Test: EC-07, EC-08, EC-09, EC-22.
+- [ ] **B5.1 Laporan (modul `report`).** Dari tombol WhatsApp `REPORT:{stopId}:{1,0,-1}` dan dari API `/p`. Unik per (`vendor_id`, `plan_stop_id`), bobot laporan berulang mengikuti EC-08. Test: EC-07, EC-08, EC-09.
 - [ ] **B5.2 Kualitas sel.** `cell_quality` dihitung ulang dengan Empirical Bayes setiap ada laporan dan setiap malam. Label `DIDUKUNG_LAPORAN` mengikuti aturan keyakinan PRD bagian 14 (EC-21).
 - [ ] **B5.3 Cuaca (modul `weather`).** Job Open-Meteo per jam mengisi `weather_hourly`. Bila gagal, pengali bernilai 1,0 dan alasan tidak menyebut cuaca (EC-14).
 - [ ] **B5.4 Acara dan hari libur.** CRUD admin untuk `events` dan `holidays`, jenis hari `HOLIDAY` (EC-20).
-- [ ] **B5.5 Buat ulang jadwal.** Setiap 2 jam dari 06.30 sampai 18.30, ditambah pemicu zona baru, Libur, dan Habis lewat `ReplanService`. Jadwal yang sudah terkirim memakai versi model lama sampai ada pemicu (EC-05, EC-28).
+- [ ] **B5.5 Buat ulang jadwal.** Setiap 2 jam dari 06.30 sampai 18.30, ditambah pemicu acara baru, Libur, dan Habis lewat `ReplanService`. Jadwal yang sudah terkirim memakai versi model lama sampai ada pemicu (EC-28).
 - [ ] **B5.6 API admin (API-50 sampai API-57).** Zona dengan unggahan GeoJSON maksimal 2 MB yang divalidasi utuh sebelum disimpan (EC-26), titik singgah, acara, moderasi laporan, picu job, dan riwayat evaluasi. Setiap aksi admin tercatat di `audit_logs`.
 - [ ] **B5.7 STT (opsional).** Chirp untuk pendaftaran suara. Dilewati bila D-03 belum beres.
 - [ ] **B5.8 Ekstraksi profil (opsional).** `LlmProfileExtractor` memakai `LLM_BASE_URL`, `LLM_MODEL`, dan `LLM_API_KEY`, dengan fallback pengurai berbasis aturan. Nama penyedia tidak muncul di kode.
 - [ ] **B5.9 Alasan dan riwayat kunjungan (FR-52 sampai FR-56).** Migrasi `V4`, `PATCH` alasan di API-12, tombol `REASON`, `VISIT_HERE`, dan `DAY` di `ConversationService`, aturan `counts_for_quality` dan `competition_feedback` (PRD bagian 14), `VisitCloseJob` pukul 23.30, API-18, API-19, API-24, dan pekerjaan outbox `ASK_DAY_OUTCOME`. Test: EC-37 sampai EC-40, EC-42.
 - [ ] **B5.10 Analisis rekomendasi (FR-57 sampai FR-59).** `AnalysisJob` Senin 03.30 dan picu manual, kueri kalibrasi dan titik meleset dengan `JdbcClient`, snapshot `analysis_reports`, ekspor CSV tanpa identitas pedagang, API-58, API-59, dan `analysis_actions` yang dibaca mesin skor. Test: EC-41, ditambah satu uji integrasi dengan data pilot buatan yang sengaja berisi titik meleset.
 
-- [ ] **Selesai bila:** laporan dari WhatsApp mengubah `q̂` dan jadwal berikutnya, zona baru dari admin langsung membuang titik di dalamnya, audit log terisi, alasan Sepi diperlakukan sesuai PRD bagian 14, dan API-58 menemukan titik meleset di data uji.
+- [ ] **Selesai bila:** laporan dari WhatsApp mengubah `q̂` dan jadwal berikutnya, acara baru dari admin langsung membuat ulang jadwal yang terdampak, audit log terisi, alasan Sepi diperlakukan sesuai PRD bagian 14, dan API-58 menemukan titik meleset di data uji.
 
 ## B6. Freeze dan pengerasan (Jumat 27 November malam)
 
