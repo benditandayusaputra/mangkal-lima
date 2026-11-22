@@ -31,6 +31,7 @@ Jalur frontend memegang `apps/app`. Rujukan utamanya PRD bagian 8 (rute), 9 (kon
 - [x] **F1.3 Alternatif teks peta.** Tabel 10 sel teratas untuk pembaca layar, dan semua kontrol bisa dipakai dengan keyboard.
 - [x] **F1.4 Atribusi.** Atribusi OSM dan sumber tile dari `TILE_STYLE_URL` tampil di peta.
 - [x] **F1.5 Landing bergambar.** Tujuh ilustrasi SVG statis di `static/ilustrasi/` bergaya logo (garis hijau tua, oranye, putih), dengan figur manusia dari Open Peeps (CC0) yang garisnya diwarnai ulang. Animasinya ringan dan mati saat pengguna memilih kurangi gerakan. Bagian masalah, pratinjau peta peluang laku, linimasa uji lapangan, dan ajakan penutup ditambahkan. Tipografi memakai skala `text-display`, `text-heading`, `text-title`, dan `text-lead` di token, dan tiap bagian muncul pelan saat di-scroll (mati saat kurangi gerakan).
+- [x] **F1.6 Tema terang dan gelap (FR-60).** Token warna diganti lewat `data-theme` di `<html>`; `static/theme.js` memasang tema sebelum halaman tampil (mengikuti sistem bila belum ada pilihan); tombol di header publik menyimpan pilihan di `localStorage`; logo punya versi terang untuk latar gelap; ilustrasi tampil di atas panel terang; kontras tema gelap dicek dengan axe di `/` dan `/p`.
 
 - [ ] **Selesai bila:** `/peta` memakai API asli (G1), bundle landing tidak memuat MapLibre, dan Lighthouse landing memenuhi anggaran PRD bagian 19.
 

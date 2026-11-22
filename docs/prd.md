@@ -195,6 +195,7 @@ Setiap FR punya pemilik sisi (BE, FE, atau keduanya) supaya rencana backend dan 
 | FR-33 | `/peta` menampilkan peta panas skor per jam per jenis dagangan; tidak pernah menampilkan lokasi pedagang perorangan | FE, BE |
 | FR-34 | Mengetuk sel menampilkan penjelasan skor | FE, BE |
 | FR-35 | `/tentang-data` memuat atribusi OSM, Foursquare, Overture, Open-Meteo, dan cara kerja skor | FE |
+| FR-60 | Tema terang dan gelap: kunjungan pertama mengikuti pengaturan sistem, tombol di header publik menggantinya, pilihan disimpan di perangkat dan ikut berlaku di `/p`; tema dipasang oleh skrip kecil di `<head>` sebelum halaman tampil supaya tidak berkedip | FE |
 
 **Laporan dan pembelajaran**
 
@@ -1333,6 +1334,8 @@ Halaman pedagang harus cepat di HP Android kelas bawah dengan sinyal lemah, dan 
 | Fokus | Urutan fokus logis, cincin fokus terlihat, semua aksi bisa lewat keyboard dan pembaca layar |
 
 Semua halaman lain memenuhi WCAG 2.2 AA, termasuk target sentuh minimal 24 x 24 px, label formulir, pesan galat yang terhubung ke kolomnya, dan alternatif teks untuk peta panas (tabel 10 sel teratas di bawah peta).
+
+**Tema.** Aturan kontras di atas berlaku untuk tema terang dan gelap (FR-60). Di tema gelap, ilustrasi bergaris hijau tua tampil di atas panel terang supaya garisnya tetap terlihat, dan footer tetap gelap di kedua tema.
 
 **Anggaran performa**
 
