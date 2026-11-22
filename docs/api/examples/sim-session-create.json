@@ -1,0 +1,19 @@
+{
+  "method": "POST",
+  "path": "/api/v1/sim/sessions",
+  "status": 201,
+  "body": {
+    "id": "01936b2e-5a00-7000-8000-000000000001",
+    "token": "sim-token-contoh",
+    "persona": "PAK_DARTO",
+    "simClock": "2026-11-25T04:30:00+07:00",
+    "expiresAt": "2026-11-25T06:30:00+07:00",
+    "messages": [
+      {
+        "kind": "TEXT",
+        "text": "Halo, Pak Darto. Jadwal hari ini sudah dibuat dan dikirim jam 05.00.",
+        "buttons": []
+      }
+    ]
+  }
+}

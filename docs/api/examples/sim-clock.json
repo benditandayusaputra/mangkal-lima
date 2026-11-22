@@ -1,0 +1,21 @@
+{
+  "method": "POST",
+  "path": "/api/v1/sim/sessions/{id}/clock",
+  "status": 200,
+  "body": {
+    "simClock": "2026-11-25T05:00:00+07:00",
+    "dayFinished": false,
+    "messages": [
+      {
+        "kind": "TEMPLATE",
+        "text": "Selamat pagi, Pak Darto. Hari ini mulai di depan SD Tebet Barat 01, jam 06.00 sampai 08.00. Ada 5 titik hari ini.",
+        "buttons": [
+          { "id": "LISTEN", "title": "Dengarkan" },
+          { "id": "DAY_OFF", "title": "Libur hari ini" }
+        ],
+        "location": { "lat": -6.2321, "lng": 106.8497 },
+        "label": "depan SD Tebet Barat 01"
+      }
+    ]
+  }
+}
