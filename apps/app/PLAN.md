@@ -113,12 +113,26 @@ Jalur frontend memegang `apps/app`. Rujukan utamanya PRD bagian 8 (rute), 9 (kon
 
 ## F5. Admin, tentang data, privasi (Kamis 26 November malam)
 
-- [ ] **F5.2 `/admin/titik`, `/admin/acara`, `/admin/laporan`.** Tabel dengan paginasi server, formulir tambah dan ubah, dan moderasi laporan yang ditandai.
-- [ ] **F5.3 `/admin` dan `/admin/evaluasi`.** Ringkasan (pedagang aktif, laporan hari ini, status job) dan riwayat evaluasi M1 dan M2 dalam bentuk tabel serta grafik sederhana.
-- [ ] **F5.4 `/tentang-data` dan `/privasi`.** Sumber data dan atribusinya, metode skor dalam bahasa awam, batasan, serta kebijakan privasi sesuai UU PDP. Keduanya di-prerender.
-- [ ] **F5.5 `/admin/analisis`.** Filter minggu, wilayah, dagangan, dan jam; kartu ringkasan (M13 sampai M15); grafik kalibrasi per desil skor beserta tabel angkanya; tabel titik meleset dengan alasan terbanyak dan tombol tindak lanjut (turunkan prioritas, tandai saingan, abaikan); tombol buat snapshot dan unduh CSV. Semua tabel memakai paginasi server.
+- [x] **F5.2 `/admin/titik`, `/admin/acara`, `/admin/laporan`.** Tabel dengan paginasi server, formulir tambah dan ubah, dan moderasi laporan yang ditandai.
+- [x] **F5.3 `/admin` dan `/admin/evaluasi`.** Ringkasan (pedagang aktif, laporan hari ini, status job) dan riwayat evaluasi M1 dan M2 dalam bentuk tabel serta grafik sederhana.
+- [x] **F5.4 `/tentang-data` dan `/privasi`.** Sumber data dan atribusinya, metode skor dalam bahasa awam, batasan, serta kebijakan privasi sesuai UU PDP. Keduanya di-prerender.
+- [x] **F5.5 `/admin/analisis`.** Filter minggu, wilayah, dagangan, dan jam; kartu ringkasan (M13 sampai M15); grafik kalibrasi per desil skor beserta tabel angkanya; tabel titik meleset dengan alasan terbanyak dan tombol tindak lanjut (turunkan prioritas, tandai saingan, abaikan); tombol buat snapshot dan unduh CSV. Semua tabel memakai paginasi server.
 
 - [ ] **Selesai bila:** admin menambah acara dan jadwal hari ini di sekitarnya dibuat ulang (smoke test nomor 5), dan `/admin/analisis` menampilkan titik meleset dari data uji.
+
+**Catatan integrasi API F5** (semua halaman admin memakai mock dari `docs/api/examples/admin-*.json`; di mode `VITE_API_MOCK=1` masuk sebagai admin dengan email yang diawali `admin`; cek satu per satu saat backend B5 siap):
+
+- [ ] Kontrak belum punya daftar riwayat evaluasi (`GET /admin/evaluation/runs`). `/admin/evaluasi` hanya menampilkan hasil run di sesi itu, sedangkan M1 dan M2 terakhir tampil dari `GET /admin/metrics` di `/admin`. Grafik riwayat M1 dan M2 menunggu endpoint itu.
+- [ ] Nama metrik di `EvalRunView.metrics` diasumsikan `m1_hit_rate_top3`, `m1_random_baseline`, `m1_poi_baseline`, dan `m2_spearman` untuk label; nama lain tampil apa adanya.
+- [ ] `GET /admin/analysis` belum punya parameter jam, jadi filter jam di F5.5 belum ada. Wilayah diisi teks bebas karena belum ada daftar wilayah.
+- [ ] `missedStops`, `calibration`, dan `reasons` di `AnalysisView` berupa daftar penuh tanpa paginasi; tabel tindak lanjut dan snapshot memakai paginasi server.
+- [ ] Arti `m13` dan `m15` di `AnalysisSummary` ditampilkan sebagai persen (selisih Ramai atau Biasa skor tinggi dibanding rendah, dan porsi hari Lebih laku); `m14` dipakai bila ada, bila tidak `visitRate`.
+- [ ] Tindak lanjut dikirim dengan `product` dari filter dagangan (kosong berarti semua). Label titik di tabel tindak lanjut diambil dari titik meleset minggu yang sedang dibuka; di luar itu tampil ID titik.
+- [ ] Unduh CSV memakai tautan langsung ke `/api/v1/admin/analysis/reports/{id}.csv` dengan cookie sesi; pastikan backend mengirim `Content-Disposition: attachment`.
+- [ ] Lokasi titik, titik mitra, dan acara diisi sebagai lintang dan bujur, belum dengan pemilih peta. Kapasitas titik mitra tidak ada di `PartnerView`, jadi kosong saat diubah.
+- [ ] Waktu acara dikirim sebagai waktu Jakarta (`+07:00`) dari `datetime-local`.
+- [ ] Unggah CSV wawancara memakai `multipart/form-data` dengan header CSRF; ukuran dicek maksimal 2 MB di browser sebelum dikirim.
+- [ ] Kelola akun admin (`/api/v1/admin/users`) belum punya halaman karena tidak termasuk F5.
 
 ## F6. Aksesibilitas, performa, uji lansia (Jumat 27 November malam)
 

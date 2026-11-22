@@ -8,6 +8,8 @@ const UNAUTHORIZED = 401;
 const GONE = 410;
 const NO_CONTENT = 204;
 const EXPIRED_TOKEN_PREFIX = 'expired';
+const ADMIN_EMAIL_PREFIX = 'admin';
+const ADMIN = { ...loginExample.body, role: 'ADMIN', displayName: 'Admin Tebet', hasPasskey: true };
 
 function problem(status: number, code: string): HttpResponse<string> {
 	return new HttpResponse(JSON.stringify({ status, code }), {
@@ -26,7 +28,11 @@ export function authHandlers(): HttpHandler[] {
 		http.get('/api/v1/auth/me', () =>
 			user === undefined ? problem(UNAUTHORIZED, 'UNAUTHENTICATED') : HttpResponse.json(user)
 		),
-		http.post('/api/v1/auth/login', () => signIn(loginExample.body, loginExample.status)),
+		http.post('/api/v1/auth/login', async ({ request }) => {
+			const { email } = (await request.json()) as { email: string };
+			const user = email.startsWith(ADMIN_EMAIL_PREFIX) ? ADMIN : loginExample.body;
+			return signIn(user, loginExample.status);
+		}),
 		http.post('/api/v1/auth/register', async ({ request }) => {
 			const { displayName } = (await request.json()) as { displayName: string };
 			return signIn({ ...registerExample.body, displayName }, registerExample.status);

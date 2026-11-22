@@ -1,0 +1,152 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test, type Page } from '@playwright/test';
+import messages from '../src/lib/i18n/id.json' with { type: 'json' };
+import { ADMIN, COMPANION, mockAuthApi } from './auth-api-mock';
+
+const BLOCKING_IMPACTS = new Set(['serious', 'critical']);
+const ADMIN_ROUTES = [
+	'/admin',
+	'/admin/titik',
+	'/admin/acara',
+	'/admin/laporan',
+	'/admin/evaluasi',
+	'/admin/analisis'
+];
+
+async function expectNoBlockingViolations(page: Page): Promise<void> {
+	await expect(page).toHaveTitle(/Mangkal/);
+	await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+	const { violations } = await new AxeBuilder({ page }).analyze();
+	expect(violations.filter((v) => BLOCKING_IMPACTS.has(v.impact ?? ''))).toEqual([]);
+}
+
+for (const path of ADMIN_ROUTES) {
+	test(`${path} has no serious or critical axe violations`, async ({ page }) => {
+		await mockAuthApi(page, ADMIN);
+		await page.goto(path);
+		await expect(page.getByText(messages['admin.loading'])).toHaveCount(0);
+		await expectNoBlockingViolations(page);
+	});
+}
+
+test('/admin/analisis in the dark theme has no serious or critical axe violations', async ({
+	page
+}) => {
+	await page.addInitScript(() => {
+		localStorage.setItem('mangkal-theme', 'dark');
+	});
+	await mockAuthApi(page, ADMIN);
+	await page.goto('/admin/analisis');
+	await expect(page.getByRole('heading', { name: 'Lokbin Tebet Timur, 11.00' })).toBeVisible();
+	await expectNoBlockingViolations(page);
+});
+
+test('the summary shows metrics and job status', { tag: '@smoke' }, async ({ page }) => {
+	await mockAuthApi(page, ADMIN);
+	await page.goto('/admin');
+	await expect(page.getByText(messages['admin.metrics.activeVendors'])).toBeVisible();
+	await expect(page.getByRole('rowheader', { name: 'DailyPlanJob' })).toBeVisible();
+	await page.getByRole('button', { name: messages['admin.replan.submit'] }).click();
+	await expect(page.getByText('18 jadwal masuk antrean.')).toBeVisible();
+});
+
+test('companions cannot open the admin area', async ({ page }) => {
+	await mockAuthApi(page, COMPANION);
+	await page.goto('/admin');
+	await page.waitForURL('**/pendamping');
+});
+
+test('a new event is saved with Jakarta times', { tag: '@smoke' }, async ({ page }) => {
+	const auth = await mockAuthApi(page, ADMIN);
+	await page.goto('/admin/acara');
+	await page.getByRole('button', { name: messages['admin.events.add'] }).click();
+	await page.getByLabel(messages['admin.events.name']).fill('Bazar RW 05');
+	await page.getByLabel(messages['admin.form.lat']).fill('-6.2289');
+	await page.getByLabel(messages['admin.form.lng']).fill('106.851');
+	await page.getByLabel(messages['admin.events.startsAt']).fill('2026-11-28T16:00');
+	await page.getByLabel(messages['admin.events.endsAt']).fill('2026-11-28T15:00');
+	await page.getByRole('button', { name: messages['admin.action.save'] }).click();
+	await expect(page.getByRole('alert')).toHaveText(messages['admin.form.error.time']);
+
+	await page.getByLabel(messages['admin.events.endsAt']).fill('2026-11-28T21:00');
+	await page.getByRole('button', { name: messages['admin.action.save'] }).click();
+	await expect(page.getByText(messages['admin.events.saved'])).toBeVisible();
+	const sent = auth.calls.find((call) => call.method === 'POST' && call.path.endsWith('/events'));
+	expect(sent?.body).toMatchObject({
+		name: 'Bazar RW 05',
+		center: { lat: -6.2289, lng: 106.851 },
+		startsAt: '2026-11-28T16:00:00+07:00',
+		endsAt: '2026-11-28T21:00:00+07:00'
+	});
+});
+
+test('stop points can be edited and deleted', async ({ page }) => {
+	const auth = await mockAuthApi(page, ADMIN);
+	await page.goto('/admin/titik');
+	await page.getByRole('button', { name: 'Ubah Lokbin Tebet Timur' }).click();
+	await page.getByLabel(messages['admin.points.label']).fill('Lokbin Tebet Timur sisi utara');
+	await page.getByRole('button', { name: messages['admin.action.save'] }).click();
+	await expect(page.getByText(messages['admin.action.saved'])).toBeVisible();
+	expect(auth.calls.some((call) => call.method === 'PUT')).toBe(true);
+
+	await page.getByRole('button', { name: 'Hapus depan SD Tebet Barat 01' }).click();
+	await page.getByRole('button', { name: messages['admin.action.yesDelete'] }).click();
+	await expect.poll(() => auth.calls.some((call) => call.method === 'DELETE')).toBe(true);
+});
+
+test('a flagged report can be approved', async ({ page }) => {
+	const auth = await mockAuthApi(page, ADMIN);
+	await page.goto('/admin/laporan');
+	await page.getByRole('button', { name: messages['admin.moderation.approve'] }).first().click();
+	await expect(page.getByText(messages['admin.moderation.approved'])).toBeVisible();
+	expect(auth.calls.some((call) => call.path.endsWith('/approve'))).toBe(true);
+});
+
+test('interviews upload and the evaluation shows M1 and M2', async ({ page }) => {
+	await mockAuthApi(page, ADMIN);
+	await page.goto('/admin/evaluasi');
+	await page.getByLabel(messages['admin.eval.file']).setInputFiles({
+		name: 'interviews.csv',
+		mimeType: 'text/csv',
+		buffer: Buffer.from('interviewed_on,respondent_code\n2026-11-22,R01\n')
+	});
+	await page.getByRole('button', { name: messages['admin.eval.upload'] }).click();
+	await expect(page.getByText('46 baris masuk.')).toBeVisible();
+	await page.getByRole('button', { name: messages['admin.eval.run'] }).click();
+	await expect(page.getByRole('rowheader', { name: 'M1 hit rate 3 teratas' })).toBeVisible();
+});
+
+test('missed stops get a follow-up and the week can be snapshotted', async ({ page }) => {
+	const auth = await mockAuthApi(page, ADMIN);
+	await page.goto('/admin/analisis');
+	const missed = page.getByRole('listitem').filter({ hasText: 'Lokbin Tebet Timur, 11.00' });
+	await missed
+		.getByRole('button', { name: messages['admin.analysis.action.TURUNKAN_PRIORITAS'] })
+		.click();
+	await expect(missed.getByText(messages['admin.analysis.actionDone'])).toBeVisible();
+	expect(
+		auth.calls.find((call) => call.method === 'POST' && call.path.endsWith('/analysis/actions'))
+			?.body
+	).toMatchObject({ action: 'TURUNKAN_PRIORITAS' });
+
+	await page.getByRole('button', { name: messages['admin.analysis.snapshot'] }).click();
+	await expect(page.getByText(messages['admin.analysis.snapshotDone'])).toBeVisible();
+	await expect(page.getByRole('link', { name: /Unduh CSV/ }).first()).toHaveAttribute(
+		'href',
+		/\/api\/v1\/admin\/analysis\/reports\/.+\.csv$/
+	);
+});
+
+for (const path of ['/tentang-data', '/privasi']) {
+	test(`${path} has no serious or critical axe violations`, async ({ page }) => {
+		await page.emulateMedia({ reducedMotion: 'reduce' });
+		await page.goto(path);
+		await expectNoBlockingViolations(page);
+	});
+}
+
+test('/tentang-data credits every data source', async ({ page }) => {
+	await page.goto('/tentang-data');
+	await expect(page.getByText(messages['aboutData.sources.osm.license'])).toBeVisible();
+	await expect(page.getByText(messages['aboutData.sources.weather.license'])).toBeVisible();
+});

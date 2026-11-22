@@ -20,6 +20,12 @@ export interface AuthMock {
 
 export const COMPANION = loginExample.body as MockUser;
 export const VENDOR = consumeExample.body as MockUser;
+export const ADMIN: MockUser = {
+	...COMPANION,
+	role: 'ADMIN',
+	displayName: 'Admin Tebet',
+	hasPasskey: true
+};
 export const WRONG_PASSWORD = 'bukan-sandi-sari';
 export const LINK_TOKEN = 'q3W9xT2mVb7LpR4sKd8NfYh1Zc6Ja0Ue5Gi-Oo_PwEr';
 export const EXPIRED_TOKEN = `expired${'x'.repeat(36)}`;
@@ -102,7 +108,7 @@ export async function mockAuthApi(page: Page, initial?: MockUser): Promise<AuthM
 	const session: AuthMock = { user: initial, calls: [] };
 	await page.route('**/api/v1/map/meta', (route) => route.fulfill({ json: metaExample.body }));
 	await page.route('https://tiles.openfreemap.org/**', (route) => route.abort());
-	const examples = [...readExamples('companion-'), ...readExamples('auth-passkey')];
+	const examples = ['companion-', 'auth-passkey', 'admin-'].flatMap(readExamples);
 	await routeExamples(page, examples, session.calls);
 	await routeSession(page, session);
 	await routeWebAuthn(page, session);

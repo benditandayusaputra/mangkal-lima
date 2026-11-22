@@ -1,5 +1,5 @@
 import { readFileSync, readdirSync } from 'node:fs';
-import type { Page, Route } from '@playwright/test';
+import type { Page, Request, Route } from '@playwright/test';
 
 export interface Example {
 	readonly method: string;
@@ -47,6 +47,14 @@ export async function mockVendorApi(page: Page): Promise<ApiCall[]> {
 	return calls;
 }
 
+function requestBody(request: Request): unknown {
+	try {
+		return request.postDataJSON() as unknown;
+	} catch {
+		return request.postData();
+	}
+}
+
 export async function routeExamples(
 	page: Page,
 	examples: readonly Example[],
@@ -59,7 +67,7 @@ export async function routeExamples(
 			calls.push({
 				method: request.method(),
 				path: new URL(request.url()).pathname,
-				body: request.postDataJSON() as unknown
+				body: requestBody(request)
 			});
 			if (example.status === 204 || example.body === null)
 				return route.fulfill({ status: example.status });
