@@ -9,7 +9,7 @@
 	const { title, lead }: Props = $props();
 </script>
 
-<div use:reveal class="flex max-w-2xl flex-col gap-3">
+<div use:reveal class="flex max-w-3xl flex-col gap-3">
 	<h2 class="text-heading">{title}</h2>
-	<p class="text-lead text-ink-muted">{lead}</p>
+	<p class="max-w-2xl text-lead text-ink-muted">{lead}</p>
 </div>

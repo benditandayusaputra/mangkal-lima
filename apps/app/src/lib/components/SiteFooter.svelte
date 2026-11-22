@@ -17,9 +17,9 @@
 				<a class={link} href={resolve('/(public)/privasi')}>{t('nav.privacy')}</a>
 			</nav>
 		</div>
-		<div class="flex max-w-3xl flex-col gap-2 border-t border-on-ink-muted/20 pt-5">
-			<p>{t('footer.attribution')}</p>
-			<p>{t('footer.credit')}</p>
+		<div class="flex flex-col gap-2 border-t border-on-ink-muted/20 pt-5">
+			<p class="max-w-4xl">{t('footer.attribution')}</p>
+			<p class="max-w-4xl">{t('footer.credit')}</p>
 		</div>
 	</div>
 </footer>

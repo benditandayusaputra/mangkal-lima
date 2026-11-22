@@ -52,7 +52,7 @@
 					</span>
 					<span class="flex flex-col gap-1">
 						<span class="text-sm font-semibold text-brand">{t(milestone.when)}</span>
-						<span class="text-lg leading-snug font-bold">{t(milestone.what)}</span>
+						<span class="text-lg leading-snug font-bold text-balance">{t(milestone.what)}</span>
 					</span>
 				</li>
 			{/each}

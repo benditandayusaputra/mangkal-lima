@@ -40,9 +40,9 @@
 						>
 							<Icon name={point.icon} />
 						</span>
-						<span class="text-lg leading-snug font-bold">{t(point.title)}</span>
+						<span class="text-lg leading-snug font-bold text-balance">{t(point.title)}</span>
 					</span>
-					<span class="leading-relaxed text-ink-muted">{t(point.body)}</span>
+					<span class="leading-relaxed text-pretty text-ink-muted">{t(point.body)}</span>
 				</li>
 			{/each}
 		</ul>
