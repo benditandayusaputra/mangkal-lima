@@ -5,6 +5,7 @@ import messages from '../src/lib/i18n/id.json' with { type: 'json' };
 const BLOCKING_IMPACTS = new Set(['serious', 'critical']);
 
 test('landing has no serious or critical axe violations', { tag: '@smoke' }, async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: 'reduce' });
 	await page.goto('/');
 	await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
 	const { violations } = await new AxeBuilder({ page }).analyze();
@@ -21,6 +22,7 @@ test('skip link moves focus to the main content', async ({ page }) => {
 
 test('client navigation moves focus to the page heading', async ({ page }) => {
 	await page.goto('/');
+	await page.waitForLoadState('networkidle');
 	await page.getByRole('link', { name: messages['nav.privacy'] }).click();
 	await expect(
 		page.getByRole('heading', { level: 1, name: messages['privacy.title'] })
@@ -48,6 +50,7 @@ test('reduced motion shows every section without animation', async ({ page }) =>
 
 test('the theme toggle switches to dark and remembers it', async ({ page }) => {
 	await page.goto('/');
+	await page.waitForLoadState('networkidle');
 	await page.getByRole('button', { name: messages['theme.dark'] }).click();
 	await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 
