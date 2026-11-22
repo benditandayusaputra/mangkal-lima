@@ -26,3 +26,22 @@ test('client navigation moves focus to the page heading', async ({ page }) => {
 		page.getByRole('heading', { level: 1, name: messages['privacy.title'] })
 	).toBeFocused();
 });
+
+test('sections fade in as the visitor scrolls down', async ({ page }) => {
+	await page.goto('/');
+	const heading = page.getByRole('heading', { level: 2, name: messages['landing.legal.title'] });
+	const block = heading.locator('..');
+	await expect(block).toHaveAttribute('data-reveal', 'hidden');
+
+	await heading.scrollIntoViewIfNeeded();
+	await expect(block).toHaveAttribute('data-reveal', 'shown');
+});
+
+test('reduced motion shows every section without animation', async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await page.goto('/');
+	await expect(page.locator('[data-reveal]')).toHaveCount(0);
+	await expect(
+		page.getByRole('heading', { level: 2, name: messages['landing.results.title'] })
+	).toBeVisible();
+});

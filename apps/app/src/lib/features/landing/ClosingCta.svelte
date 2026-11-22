@@ -2,23 +2,21 @@
 	import { resolve } from '$app/paths';
 	import Icon from '#lib/components/Icon.svelte';
 	import { t } from '#lib/i18n/messages.ts';
+	import { reveal } from '#lib/util/reveal.ts';
 
 	const cta =
-		'flex min-h-14 items-center justify-center gap-2.5 rounded-button px-5 text-[17px] font-bold no-underline';
+		'flex min-h-14 items-center justify-center gap-2.5 rounded-button px-6 text-[17px] font-bold no-underline';
 </script>
 
-<section class="mx-auto max-w-6xl px-5 py-14">
+<section class="mx-auto max-w-6xl px-5 py-16 md:py-24">
 	<div
-		class="grid items-center gap-6 overflow-hidden rounded-[32px] bg-brand px-6 pt-8 text-on-brand md:grid-cols-[6fr_5fr] md:px-10 md:pt-0"
+		use:reveal
+		class="grid items-center gap-6 overflow-hidden rounded-[32px] bg-brand px-6 pt-10 text-on-brand md:grid-cols-[6fr_5fr] md:px-12 md:pt-0"
 	>
-		<div class="flex flex-col gap-4 md:py-12">
-			<h2 class="text-[clamp(28px,4vw,40px)] leading-tight font-extrabold tracking-tight">
-				{t('landing.closing.title')}
-			</h2>
-			<p class="max-w-[40ch] text-lg leading-relaxed text-on-brand-muted">
-				{t('landing.closing.body')}
-			</p>
-			<div class="flex flex-wrap gap-3 pt-1">
+		<div class="flex flex-col gap-4 md:py-14">
+			<h2 class="max-w-[16ch] text-heading">{t('landing.closing.title')}</h2>
+			<p class="max-w-[40ch] text-lead text-on-brand-muted">{t('landing.closing.body')}</p>
+			<div class="flex flex-wrap gap-3 pt-2">
 				<a
 					href={resolve('/(public)/coba')}
 					class="{cta} bg-accent text-ink hover:bg-surface hover:text-ink"

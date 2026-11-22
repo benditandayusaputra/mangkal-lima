@@ -30,7 +30,7 @@ Jalur frontend memegang `apps/app`. Rujukan utamanya PRD bagian 8 (rute), 9 (kon
 - [x] **F1.2 Peta `/peta`.** MapLibre dan h3-js dimuat dengan dynamic import hanya di rute ini. Heat layer dibangun dari ID sel hex dengan `cellToBoundary`, kontrol jenis dagangan, jam, dan jenis hari, legenda, serta panel detail sel yang memakai endpoint penjelasan.
 - [x] **F1.3 Alternatif teks peta.** Tabel 10 sel teratas untuk pembaca layar, dan semua kontrol bisa dipakai dengan keyboard.
 - [x] **F1.4 Atribusi.** Atribusi OSM dan sumber tile dari `TILE_STYLE_URL` tampil di peta.
-- [x] **F1.5 Landing bergambar.** Tujuh ilustrasi SVG statis di `static/ilustrasi/` bergaya logo (garis hijau tua, oranye, putih), dengan figur manusia dari Open Peeps (CC0) yang garisnya diwarnai ulang. Animasinya ringan dan mati saat pengguna memilih kurangi gerakan. Bagian masalah, linimasa uji lapangan, dan ajakan penutup ditambahkan, serta setiap jenis titik punya ikon sendiri.
+- [x] **F1.5 Landing bergambar.** Tujuh ilustrasi SVG statis di `static/ilustrasi/` bergaya logo (garis hijau tua, oranye, putih), dengan figur manusia dari Open Peeps (CC0) yang garisnya diwarnai ulang. Animasinya ringan dan mati saat pengguna memilih kurangi gerakan. Bagian masalah, linimasa uji lapangan, dan ajakan penutup ditambahkan, serta setiap jenis titik punya ikon sendiri. Tipografi memakai skala `text-display`, `text-heading`, `text-title`, dan `text-lead` di token, dan tiap bagian muncul pelan saat di-scroll (mati saat kurangi gerakan).
 
 - [ ] **Selesai bila:** `/peta` memakai API asli (G1), bundle landing tidak memuat MapLibre, dan Lighthouse landing memenuhi anggaran PRD bagian 19.
 
