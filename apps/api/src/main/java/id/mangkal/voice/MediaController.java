@@ -1,6 +1,5 @@
 package id.mangkal.voice;
 
-import id.mangkal.common.ApiException;
 import java.util.UUID;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -12,8 +11,14 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/media")
 class MediaController {
 
+    private final AudioService audio;
+
+    MediaController(AudioService audio) {
+        this.audio = audio;
+    }
+
     @GetMapping(path = "/audio/{id}.ogg", produces = "audio/ogg")
     byte[] audio(@PathVariable UUID id, @RequestParam long exp, @RequestParam String sig) {
-        throw ApiException.notImplemented();
+        return audio.read(id, exp, sig);
     }
 }
