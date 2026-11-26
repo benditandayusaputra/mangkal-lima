@@ -1,12 +1,14 @@
 package id.mangkal.admin;
 
-import id.mangkal.common.ApiException;
+import id.mangkal.auth.MangkalUser;
 import id.mangkal.common.PageQuery;
 import id.mangkal.common.PageView;
+import id.mangkal.common.Paging;
 import jakarta.validation.Valid;
 import java.util.UUID;
 import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -18,20 +20,26 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/v1/admin/moderation")
 class AdminModerationController {
 
+    private final AdminModerationService moderation;
+
+    AdminModerationController(AdminModerationService moderation) {
+        this.moderation = moderation;
+    }
+
     @GetMapping
     PageView<ModerationItem> listModeration(@Valid @ParameterObject PageQuery page) {
-        throw ApiException.notImplemented();
+        return moderation.list(Paging.size(page), Paging.offset(page));
     }
 
     @PostMapping("/{id}/approve")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    void approve(@PathVariable UUID id) {
-        throw ApiException.notImplemented();
+    void approve(@AuthenticationPrincipal MangkalUser actor, @PathVariable UUID id) {
+        moderation.approve(actor.id(), id);
     }
 
     @PostMapping("/{id}/reject")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    void reject(@PathVariable UUID id) {
-        throw ApiException.notImplemented();
+    void reject(@AuthenticationPrincipal MangkalUser actor, @PathVariable UUID id) {
+        moderation.reject(actor.id(), id);
     }
 }

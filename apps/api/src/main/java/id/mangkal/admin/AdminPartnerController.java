@@ -1,12 +1,15 @@
 package id.mangkal.admin;
 
-import id.mangkal.common.ApiException;
+import id.mangkal.auth.MangkalUser;
+import id.mangkal.common.Ids;
 import id.mangkal.common.PageQuery;
 import id.mangkal.common.PageView;
+import id.mangkal.common.Paging;
 import jakarta.validation.Valid;
 import java.util.UUID;
 import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -21,25 +24,34 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/v1/admin/partners")
 class AdminPartnerController {
 
+    private final AdminStopPointService stops;
+
+    AdminPartnerController(AdminStopPointService stops) {
+        this.stops = stops;
+    }
+
     @GetMapping
     PageView<PartnerView> listPartners(@Valid @ParameterObject PageQuery page) {
-        throw ApiException.notImplemented();
+        return stops.partners(Paging.size(page), Paging.offset(page));
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    PartnerView createPartner(@Valid @RequestBody PartnerRequest request) {
-        throw ApiException.notImplemented();
+    PartnerView createPartner(@AuthenticationPrincipal MangkalUser actor, @Valid @RequestBody PartnerRequest request) {
+        return stops.savePartner(actor.id(), Ids.newId(), request);
     }
 
     @PutMapping("/{id}")
-    PartnerView updatePartner(@PathVariable UUID id, @Valid @RequestBody PartnerRequest request) {
-        throw ApiException.notImplemented();
+    PartnerView updatePartner(
+            @AuthenticationPrincipal MangkalUser actor,
+            @PathVariable UUID id,
+            @Valid @RequestBody PartnerRequest request) {
+        return stops.updatePartner(actor.id(), id, request);
     }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    void deletePartner(@PathVariable UUID id) {
-        throw ApiException.notImplemented();
+    void deletePartner(@AuthenticationPrincipal MangkalUser actor, @PathVariable UUID id) {
+        stops.deletePartner(actor.id(), id);
     }
 }
