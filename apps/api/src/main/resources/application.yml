@@ -1,6 +1,10 @@
 spring:
   application:
     name: mangkal-lima
+  config:
+    import:
+      - "optional:file:.env[.properties]"
+      - "optional:file:../../.env[.properties]"
   threads:
     virtual:
       enabled: true
@@ -25,6 +29,7 @@ spring:
       initialize-schema: never
     timeout: 8h
   jackson:
+    time-zone: Asia/Jakarta
     deserialization:
       FAIL_ON_UNKNOWN_PROPERTIES: true
   mvc:
@@ -70,3 +75,28 @@ mangkal:
   tile-style-url: ${TILE_STYLE_URL:https://tiles.openfreemap.org/styles/liberty}
   rate-limit:
     general-per-minute: 120
+  service-area:
+    west: 106.74
+    south: -6.37
+    east: 106.89
+    north: -6.20
+  seed:
+    on-start: ${SEED_ON_START:false}
+    directory: ${SEED_DIRECTORY:data/seed}
+  jobs:
+    enabled: ${JOBS_ENABLED:true}
+  media:
+    signing-key: ${MEDIA_SIGNING_KEY}
+    directory: ${MEDIA_DIRECTORY:/data/media}
+  whatsapp:
+    phone-number-id: ${WA_PHONE_NUMBER_ID:}
+    access-token: ${WA_ACCESS_TOKEN:}
+    app-secret: ${WA_APP_SECRET:}
+    verify-token: ${WA_VERIFY_TOKEN:}
+    graph-version: v21.0
+  tts:
+    credentials-file: ${GOOGLE_APPLICATION_CREDENTIALS:}
+  llm:
+    base-url: ${LLM_BASE_URL:}
+    model: ${LLM_MODEL:}
+    api-key: ${LLM_API_KEY:}

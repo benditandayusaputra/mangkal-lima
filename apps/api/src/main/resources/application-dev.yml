@@ -6,3 +6,8 @@ spring:
 
 mangkal:
   app-base-url: ${APP_BASE_URL:http://localhost:5173}
+  passkey-extra-origins:
+    - http://localhost:5173
+  media:
+    signing-key: ${MEDIA_SIGNING_KEY:dev-only-media-signing-key}
+    directory: ${MEDIA_DIRECTORY:build/media}
