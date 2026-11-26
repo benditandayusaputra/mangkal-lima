@@ -1,0 +1,75 @@
+time-profiles:
+  outside-window: 0.05
+  profiles:
+    KANTOR:
+      WEEKDAY: [{from-hour: 7, to-hour: 8, weight: 0.5}, {from-hour: 11, to-hour: 13, weight: 1.0}, {from-hour: 16, to-hour: 18, weight: 0.7}]
+      SATURDAY: [{from-hour: 9, to-hour: 15, weight: 0.2}]
+      SUNDAY: [{from-hour: 0, to-hour: 24, weight: 0.05}]
+      HOLIDAY: [{from-hour: 0, to-hour: 24, weight: 0.05}]
+      RAMADAN: [{from-hour: 11, to-hour: 13, weight: 0.1}, {from-hour: 20, to-hour: 22, weight: 0.6}]
+    SEKOLAH:
+      WEEKDAY: [{from-hour: 6, to-hour: 7, weight: 0.9}, {from-hour: 9, to-hour: 10, weight: 0.6}, {from-hour: 12, to-hour: 14, weight: 1.0}]
+      SATURDAY: [{from-hour: 6, to-hour: 7, weight: 0.4}, {from-hour: 11, to-hour: 12, weight: 0.5}]
+      SUNDAY: [{from-hour: 0, to-hour: 24, weight: 0}]
+      HOLIDAY: [{from-hour: 0, to-hour: 24, weight: 0}]
+      RAMADAN: [{from-hour: 11, to-hour: 13, weight: 0.1}, {from-hour: 20, to-hour: 22, weight: 0.6}]
+    KAMPUS:
+      WEEKDAY: [{from-hour: 9, to-hour: 12, weight: 0.6}, {from-hour: 12, to-hour: 13, weight: 1.0}, {from-hour: 13, to-hour: 17, weight: 0.6}, {from-hour: 18, to-hour: 20, weight: 0.5}]
+      SATURDAY: [{from-hour: 9, to-hour: 15, weight: 0.3}]
+      SUNDAY: [{from-hour: 0, to-hour: 24, weight: 0.1}]
+      HOLIDAY: [{from-hour: 0, to-hour: 24, weight: 0.1}]
+      RAMADAN: [{from-hour: 11, to-hour: 13, weight: 0.1}, {from-hour: 20, to-hour: 22, weight: 0.6}]
+    KOS:
+      WEEKDAY: [{from-hour: 6, to-hour: 8, weight: 0.5}, {from-hour: 18, to-hour: 22, weight: 1.0}]
+      SATURDAY: [{from-hour: 8, to-hour: 11, weight: 0.6}, {from-hour: 18, to-hour: 22, weight: 1.0}]
+      SUNDAY: [{from-hour: 8, to-hour: 11, weight: 0.6}, {from-hour: 18, to-hour: 22, weight: 1.0}]
+      HOLIDAY: [{from-hour: 8, to-hour: 11, weight: 0.6}, {from-hour: 18, to-hour: 22, weight: 1.0}]
+      RAMADAN: [{from-hour: 2, to-hour: 4, weight: 0.6}, {from-hour: 11, to-hour: 13, weight: 0.1}, {from-hour: 15, to-hour: 18, weight: 1.0}, {from-hour: 20, to-hour: 22, weight: 0.6}]
+    PERMUKIMAN:
+      WEEKDAY: [{from-hour: 6, to-hour: 8, weight: 0.6}, {from-hour: 16, to-hour: 20, weight: 0.8}]
+      SATURDAY: [{from-hour: 7, to-hour: 10, weight: 0.7}, {from-hour: 16, to-hour: 20, weight: 0.8}]
+      SUNDAY: [{from-hour: 6, to-hour: 10, weight: 0.8}, {from-hour: 16, to-hour: 20, weight: 0.8}]
+      HOLIDAY: [{from-hour: 6, to-hour: 10, weight: 0.8}, {from-hour: 16, to-hour: 20, weight: 0.8}]
+      RAMADAN: [{from-hour: 2, to-hour: 4, weight: 0.6}, {from-hour: 11, to-hour: 13, weight: 0.1}, {from-hour: 15, to-hour: 18, weight: 1.0}, {from-hour: 20, to-hour: 22, weight: 0.6}]
+    TAMAN:
+      WEEKDAY: [{from-hour: 6, to-hour: 8, weight: 0.4}, {from-hour: 16, to-hour: 18, weight: 0.5}]
+      SATURDAY: [{from-hour: 6, to-hour: 10, weight: 0.8}, {from-hour: 16, to-hour: 18, weight: 0.7}]
+      SUNDAY: [{from-hour: 6, to-hour: 10, weight: 1.0}, {from-hour: 15, to-hour: 18, weight: 0.8}]
+      HOLIDAY: [{from-hour: 6, to-hour: 10, weight: 1.0}, {from-hour: 15, to-hour: 18, weight: 0.8}]
+      RAMADAN: [{from-hour: 11, to-hour: 13, weight: 0.1}, {from-hour: 15, to-hour: 18, weight: 1.0}, {from-hour: 20, to-hour: 22, weight: 0.6}]
+    PASAR:
+      WEEKDAY: [{from-hour: 5, to-hour: 9, weight: 1.0}, {from-hour: 9, to-hour: 12, weight: 0.6}]
+      SATURDAY: [{from-hour: 5, to-hour: 9, weight: 1.0}, {from-hour: 9, to-hour: 12, weight: 0.6}]
+      SUNDAY: [{from-hour: 5, to-hour: 9, weight: 1.0}, {from-hour: 9, to-hour: 12, weight: 0.6}]
+      HOLIDAY: [{from-hour: 5, to-hour: 9, weight: 1.0}, {from-hour: 9, to-hour: 12, weight: 0.6}]
+      RAMADAN: [{from-hour: 11, to-hour: 13, weight: 0.1}, {from-hour: 20, to-hour: 22, weight: 0.6}]
+    TRANSIT:
+      WEEKDAY: [{from-hour: 6, to-hour: 9, weight: 1.0}, {from-hour: 16, to-hour: 19, weight: 1.0}]
+      SATURDAY: [{from-hour: 8, to-hour: 18, weight: 0.4}]
+      SUNDAY: [{from-hour: 8, to-hour: 18, weight: 0.3}]
+      HOLIDAY: [{from-hour: 8, to-hour: 18, weight: 0.3}]
+      RAMADAN: [{from-hour: 11, to-hour: 13, weight: 0.1}, {from-hour: 20, to-hour: 22, weight: 0.6}]
+    IBADAH:
+      WEEKDAY: [{from-hour: 18, to-hour: 19, weight: 0.4}]
+      SATURDAY: [{from-hour: 18, to-hour: 19, weight: 0.4}]
+      SUNDAY: [{from-hour: 7, to-hour: 11, weight: 0.8}]
+      HOLIDAY: [{from-hour: 7, to-hour: 11, weight: 0.8}]
+      RAMADAN: [{from-hour: 11, to-hour: 13, weight: 0.1}, {from-hour: 20, to-hour: 22, weight: 0.6}]
+    RUMAH_SAKIT:
+      WEEKDAY: [{from-hour: 8, to-hour: 14, weight: 0.8}, {from-hour: 16, to-hour: 20, weight: 0.6}]
+      SATURDAY: [{from-hour: 8, to-hour: 14, weight: 0.6}]
+      SUNDAY: [{from-hour: 8, to-hour: 14, weight: 0.5}]
+      HOLIDAY: [{from-hour: 8, to-hour: 14, weight: 0.5}]
+      RAMADAN: [{from-hour: 11, to-hour: 13, weight: 0.1}, {from-hour: 20, to-hour: 22, weight: 0.6}]
+    OLAHRAGA:
+      WEEKDAY: [{from-hour: 16, to-hour: 20, weight: 0.8}]
+      SATURDAY: [{from-hour: 6, to-hour: 10, weight: 0.8}, {from-hour: 15, to-hour: 20, weight: 0.8}]
+      SUNDAY: [{from-hour: 6, to-hour: 10, weight: 1.0}]
+      HOLIDAY: [{from-hour: 6, to-hour: 10, weight: 1.0}]
+      RAMADAN: [{from-hour: 11, to-hour: 13, weight: 0.1}, {from-hour: 20, to-hour: 22, weight: 0.6}]
+    MAL_MINIMARKET:
+      WEEKDAY: [{from-hour: 10, to-hour: 21, weight: 0.5}]
+      SATURDAY: [{from-hour: 10, to-hour: 21, weight: 0.7}]
+      SUNDAY: [{from-hour: 10, to-hour: 21, weight: 0.8}]
+      HOLIDAY: [{from-hour: 10, to-hour: 21, weight: 0.8}]
+      RAMADAN: [{from-hour: 11, to-hour: 13, weight: 0.1}, {from-hour: 20, to-hour: 22, weight: 0.6}]

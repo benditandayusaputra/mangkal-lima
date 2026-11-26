@@ -1,0 +1,55 @@
+model:
+  demand:
+    decay-meters: 200
+    radius-meters: 600
+    attraction: 1.0
+  competition:
+    radius-meters: 300
+    decay-meters: 150
+    open-from-hour: 7
+    open-to-hour: 21
+    neighbor-occupancy-weight: 0.5
+    feedback-cap: 3
+    feedback-weight: 0.5
+  quality:
+    beta: 0.5
+    kappa: 5
+    weekly-report-cap: 3
+    outlier-threshold: 1.5
+    outlier-min-reports: 5
+    confidence-min-reports: 5
+    confidence-min-pois: 3
+  weather:
+    heavy-rain-probability: 60
+    heavy-rain-millimeters: 1.0
+    light-rain-probability: 30
+    heavy-rain-multiplier: 0.55
+    light-rain-multiplier: 0.85
+    sheltered-heavy-rain-multiplier: 0.9
+    sheltered-light-rain-multiplier: 1.0
+  actions:
+    priority-penalty: 0.7
+    flagged-competitors: 2
+  planner:
+    slot-minutes: 30
+    max-slots: 24
+    min-stay-slots: 2
+    move-cost-share: 0.15
+    candidate-limit: 30
+    trial-max-loss-share: 0.15
+    trial-lookback-days: 14
+    replan-weather-delta: 0.2
+    road-factor: 1.3
+  vehicles:
+    GEROBAK:
+      range-meters: 1000
+      max-stops: 2
+      speed-meters-per-minute: 50
+    SEPEDA:
+      range-meters: 3000
+      max-stops: 3
+      speed-meters-per-minute: 166.7
+    MOTOR:
+      range-meters: 6000
+      max-stops: 4
+      speed-meters-per-minute: 333.3
