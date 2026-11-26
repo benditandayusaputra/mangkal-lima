@@ -1,0 +1,8 @@
+# Perubahan kontrak API
+
+## 2026-11-26
+
+- Semua endpoint API-01 sampai API-63 kini diimplementasikan; tidak ada lagi respons 501.
+- Tambahan (tidak memecah): `POST /api/v1/admin/jobs/{job}` dengan `job` salah satu `BASE_SCORES`, `DAILY_PLANS`, `WEATHER`, `QUALITY`. Memicu job yang biasanya terjadwal, mengembalikan `202` dengan `JobStatusView`. Hanya admin dan superadmin.
+- Tambahan (tidak memecah): enum `AdminJob` di skema.
+- Enum `ProductType`, `VehicleType`, dan `Confidence` dipindah antarpaket Java; nama dan nilai skema OpenAPI tidak berubah.

@@ -407,6 +407,32 @@
         "tags" : [ "admin-event-controller" ]
       }
     },
+    "/api/v1/admin/jobs/{job}" : {
+      "post" : {
+        "operationId" : "runJob",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "job",
+          "required" : true,
+          "schema" : {
+            "$ref" : "#/components/schemas/AdminJob"
+          }
+        } ],
+        "responses" : {
+          "202" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/JobStatusView"
+                }
+              }
+            },
+            "description" : "Accepted"
+          }
+        },
+        "tags" : [ "admin-job-controller" ]
+      }
+    },
     "/api/v1/admin/metrics" : {
       "get" : {
         "operationId" : "metrics",
@@ -2059,6 +2085,10 @@
   },
   "components" : {
     "schemas" : {
+      "AdminJob" : {
+        "type" : "string",
+        "enum" : [ "BASE_SCORES", "DAILY_PLANS", "WEATHER", "QUALITY" ]
+      },
       "AdminMetrics" : {
         "type" : "object",
         "properties" : {
