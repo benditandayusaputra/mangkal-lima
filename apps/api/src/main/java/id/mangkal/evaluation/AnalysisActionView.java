@@ -1,6 +1,6 @@
 package id.mangkal.evaluation;
 
-import id.mangkal.vendor.ProductType;
+import id.mangkal.scoring.ProductType;
 import java.time.OffsetDateTime;
 import java.util.UUID;
 import org.jspecify.annotations.Nullable;

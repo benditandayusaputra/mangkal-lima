@@ -1,6 +1,8 @@
 package id.mangkal.vendor;
 
 import id.mangkal.geo.GeoPoint;
+import id.mangkal.planner.VehicleType;
+import id.mangkal.scoring.ProductType;
 import java.time.DayOfWeek;
 import java.util.List;
 import java.util.UUID;

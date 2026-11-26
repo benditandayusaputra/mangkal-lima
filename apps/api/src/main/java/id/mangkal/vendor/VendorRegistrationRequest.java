@@ -2,6 +2,8 @@ package id.mangkal.vendor;
 
 import id.mangkal.common.Patterns;
 import id.mangkal.geo.GeoPoint;
+import id.mangkal.planner.VehicleType;
+import id.mangkal.scoring.ProductType;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotBlank;

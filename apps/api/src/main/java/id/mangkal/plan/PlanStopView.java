@@ -1,6 +1,7 @@
 package id.mangkal.plan;
 
 import id.mangkal.report.ReportValue;
+import id.mangkal.scoring.Confidence;
 import java.util.List;
 import java.util.UUID;
 import org.jspecify.annotations.Nullable;
