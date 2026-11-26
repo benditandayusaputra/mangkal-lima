@@ -82,14 +82,12 @@ class PlatformIntegrationTest extends PostgisContainerTest {
     }
 
     @Test
-    void stubEndpointReturnsNotImplementedProblem() throws Exception {
-        mvc.perform(post("/api/v1/sim/sessions")
-                        .with(csrf())
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"persona\":\"PAK_DARTO\"}"))
-                .andExpect(status().isNotImplemented())
-                .andExpect(jsonPath("$.code").value("NOT_IMPLEMENTED"))
-                .andExpect(jsonPath("$.title").value("Fitur ini belum tersedia"));
+    void unknownSimulatorSessionIsNotFoundProblem() throws Exception {
+        mvc.perform(get("/api/v1/sim/sessions/00000000-0000-7000-8000-000000000000")
+                        .header("X-Sim-Token", "wrong"))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.code").value("NOT_FOUND"))
+                .andExpect(jsonPath("$.title").value("Data tidak ditemukan"));
     }
 
     @Test
