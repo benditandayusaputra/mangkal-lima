@@ -1,8 +1,9 @@
 package id.mangkal.companion;
 
-import id.mangkal.common.ApiException;
+import id.mangkal.auth.MangkalUser;
 import id.mangkal.common.PageQuery;
 import id.mangkal.common.PageView;
+import id.mangkal.common.Paging;
 import id.mangkal.plan.PlanView;
 import id.mangkal.report.HistoryView;
 import id.mangkal.vendor.LoginLinkView;
@@ -18,6 +19,7 @@ import java.util.UUID;
 import org.jspecify.annotations.Nullable;
 import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -33,52 +35,69 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/v1/companion/vendors")
 class CompanionController {
 
+    private final CompanionService companion;
+
+    CompanionController(CompanionService companion) {
+        this.companion = companion;
+    }
+
     @GetMapping
-    PageView<VendorSummary> listVendors(@Valid @ParameterObject PageQuery page) {
-        throw ApiException.notImplemented();
+    PageView<VendorSummary> listVendors(
+            @AuthenticationPrincipal MangkalUser user, @Valid @ParameterObject PageQuery page) {
+        return companion.list(user.id(), Paging.size(page), Paging.offset(page));
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    VendorDetail registerVendor(@Valid @RequestBody VendorRegistrationRequest request) {
-        throw ApiException.notImplemented();
+    VendorDetail registerVendor(
+            @AuthenticationPrincipal MangkalUser user, @Valid @RequestBody VendorRegistrationRequest request) {
+        return companion.register(user.id(), request);
     }
 
     @GetMapping("/{id}")
-    VendorDetail vendor(@PathVariable UUID id) {
-        throw ApiException.notImplemented();
+    VendorDetail vendor(@AuthenticationPrincipal MangkalUser user, @PathVariable UUID id) {
+        return companion.detail(user.id(), id);
     }
 
     @PatchMapping("/{id}")
-    VendorDetail updateVendor(@PathVariable UUID id, @Valid @RequestBody VendorUpdateRequest request) {
-        throw ApiException.notImplemented();
+    VendorDetail updateVendor(
+            @AuthenticationPrincipal MangkalUser user,
+            @PathVariable UUID id,
+            @Valid @RequestBody VendorUpdateRequest request) {
+        return companion.update(user.id(), id, request);
     }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.ACCEPTED)
-    void deleteVendor(@PathVariable UUID id) {
-        throw ApiException.notImplemented();
+    void deleteVendor(@AuthenticationPrincipal MangkalUser user, @PathVariable UUID id) {
+        companion.delete(user.id(), id);
     }
 
     @GetMapping("/{id}/plan")
-    PlanView vendorPlan(@PathVariable UUID id, @RequestParam(required = false) @Nullable LocalDate date) {
-        throw ApiException.notImplemented();
+    PlanView vendorPlan(
+            @AuthenticationPrincipal MangkalUser user,
+            @PathVariable UUID id,
+            @RequestParam(required = false) @Nullable LocalDate date) {
+        return companion.plan(user.id(), id, date);
     }
 
     @PostMapping("/{id}/login-link")
     @ResponseStatus(HttpStatus.CREATED)
-    LoginLinkView createLoginLink(@PathVariable UUID id) {
-        throw ApiException.notImplemented();
+    LoginLinkView createLoginLink(@AuthenticationPrincipal MangkalUser user, @PathVariable UUID id) {
+        return companion.loginLink(user.id(), id);
     }
 
     @GetMapping("/{id}/history")
-    HistoryView vendorHistory(@PathVariable UUID id, @RequestParam(defaultValue = "30") @Min(1) @Max(30) int days) {
-        throw ApiException.notImplemented();
+    HistoryView vendorHistory(
+            @AuthenticationPrincipal MangkalUser user,
+            @PathVariable UUID id,
+            @RequestParam(defaultValue = "30") @Min(1) @Max(30) int days) {
+        return companion.history(user.id(), id, days);
     }
 
     @DeleteMapping("/{id}/passkeys")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    void revokeVendorPasskeys(@PathVariable UUID id) {
-        throw ApiException.notImplemented();
+    void revokeVendorPasskeys(@AuthenticationPrincipal MangkalUser user, @PathVariable UUID id) {
+        companion.revokePasskeys(user.id(), id);
     }
 }

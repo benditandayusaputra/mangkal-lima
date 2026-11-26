@@ -7,9 +7,19 @@ import org.springframework.test.context.DynamicPropertySource;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 import org.testcontainers.utility.DockerImageName;
 
-@SpringBootTest(properties = "mangkal.app-base-url=http://localhost:5173")
+@SpringBootTest(
+        properties = {
+            "mangkal.app-base-url=http://localhost:5173",
+            "mangkal.jobs.enabled=false",
+            "mangkal.media.signing-key=test-media-signing-key",
+            "mangkal.media.directory=build/test-media",
+            "mangkal.whatsapp.app-secret=" + PostgisContainerTest.WHATSAPP_SECRET,
+            "mangkal.whatsapp.verify-token=test-verify-token"
+        })
 @AutoConfigureMockMvc
 public abstract class PostgisContainerTest {
+
+    protected static final String WHATSAPP_SECRET = "test-whatsapp-secret";
 
     private static final PostgreSQLContainer POSTGIS = new PostgreSQLContainer(
             DockerImageName.parse("postgis/postgis:16-3.4").asCompatibleSubstituteFor("postgres"));
