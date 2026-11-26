@@ -18,7 +18,7 @@ class RateLimitFilterTest {
     private static final int LIMIT = 2;
 
     private final RateLimitFilter filter = new RateLimitFilter(
-            new Problems(new StaticMessageSource(), JsonMapper.builder().build()), LIMIT);
+            new Problems(new StaticMessageSource(), JsonMapper.builder().build()), new RateLimiter(LIMIT));
 
     @Test
     void requestsWithinLimitPassThrough() throws ServletException, IOException {

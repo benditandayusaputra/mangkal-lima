@@ -1,9 +1,5 @@
 package id.mangkal.common;
 
-import com.github.benmanes.caffeine.cache.Cache;
-import com.github.benmanes.caffeine.cache.Caffeine;
-import io.github.bucket4j.Bucket;
-import io.github.bucket4j.ConsumptionProbe;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -11,53 +7,69 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
 import java.time.Duration;
-import java.util.concurrent.TimeUnit;
+import java.util.List;
+import java.util.Optional;
 import org.springframework.http.HttpHeaders;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 class RateLimitFilter extends OncePerRequestFilter {
 
     private static final String API_PREFIX = "/api/";
-    private static final Duration WINDOW = Duration.ofMinutes(1);
-    private static final Duration IDLE_EXPIRY = Duration.ofMinutes(10);
+    private static final List<PathRule> IP_RULES = List.of(
+            new PathRule("/api/v1/auth/login", RateLimitPolicy.LOGIN_PER_IP),
+            new PathRule("/api/v1/auth/register", RateLimitPolicy.REGISTER_PER_IP),
+            new PathRule("/api/v1/sim/sessions", RateLimitPolicy.SIMULATOR_PER_IP),
+            new PathRule("/webauthn/authenticate/options", RateLimitPolicy.PASSKEY_PER_IP),
+            new PathRule("/login/webauthn", RateLimitPolicy.PASSKEY_PER_IP),
+            new PathRule("/webauthn/register", RateLimitPolicy.PASSKEY_PER_IP));
 
     private final Problems problems;
-    private final int requestsPerWindow;
-    private final Cache<String, Bucket> buckets =
-            Caffeine.newBuilder().expireAfterAccess(IDLE_EXPIRY).build();
+    private final RateLimiter limiter;
 
-    RateLimitFilter(Problems problems, int requestsPerWindow) {
+    RateLimitFilter(Problems problems, RateLimiter limiter) {
         this.problems = problems;
-        this.requestsPerWindow = requestsPerWindow;
+        this.limiter = limiter;
     }
 
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) {
-        return !request.getRequestURI().startsWith(API_PREFIX);
+        String path = request.getRequestURI();
+        return !path.startsWith(API_PREFIX) && IP_RULES.stream().noneMatch(rule -> rule.matches(request));
     }
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain)
             throws ServletException, IOException {
-        ConsumptionProbe probe =
-                buckets.get(clientKey(request), key -> newBucket()).tryConsumeAndReturnRemaining(1);
-        if (probe.isConsumed()) {
+        Optional<Duration> wait = specificLimit(request).or(() -> generalLimit(request));
+        if (wait.isEmpty()) {
             chain.doFilter(request, response);
             return;
         }
-        long retryAfterSeconds = Math.max(1, TimeUnit.NANOSECONDS.toSeconds(probe.getNanosToWaitForRefill()));
-        response.setHeader(HttpHeaders.RETRY_AFTER, Long.toString(retryAfterSeconds));
+        response.setHeader(
+                HttpHeaders.RETRY_AFTER, Long.toString(Math.max(1, wait.get().toSeconds())));
         problems.write(response, ErrorCode.RATE_LIMITED);
     }
 
-    private Bucket newBucket() {
-        return Bucket.builder()
-                .addLimit(limit -> limit.capacity(requestsPerWindow).refillGreedy(requestsPerWindow, WINDOW))
-                .build();
+    private Optional<Duration> specificLimit(HttpServletRequest request) {
+        return IP_RULES.stream()
+                .filter(rule -> rule.matches(request))
+                .findFirst()
+                .flatMap(rule -> limiter.tryConsume(rule.policy(), request.getRemoteAddr()));
     }
 
-    private static String clientKey(HttpServletRequest request) {
+    private Optional<Duration> generalLimit(HttpServletRequest request) {
+        if (!request.getRequestURI().startsWith(API_PREFIX)) {
+            return Optional.empty();
+        }
         HttpSession session = request.getSession(false);
-        return session != null ? "session:" + session.getId() : "ip:" + request.getRemoteAddr();
+        String key = session != null ? "session:" + session.getId() : "ip:" + request.getRemoteAddr();
+        return limiter.tryConsume(RateLimitPolicy.GENERAL, key);
+    }
+
+    private record PathRule(String path, RateLimitPolicy policy) {
+
+        boolean matches(HttpServletRequest request) {
+            return "POST".equals(request.getMethod()) && path.equals(request.getRequestURI());
+        }
     }
 }

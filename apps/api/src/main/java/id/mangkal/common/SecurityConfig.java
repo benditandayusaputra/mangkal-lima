@@ -23,22 +23,26 @@ class SecurityConfig {
     private static final int ARGON2_MEMORY_KIB = 19_456;
     private static final int ARGON2_ITERATIONS = 2;
     private static final String WEBHOOK_PATH = "/webhooks/whatsapp";
+    private static final String RELYING_PARTY_NAME = "Mangkal";
     private static final String PERMISSIONS_POLICY = "geolocation=(self), camera=(), microphone=(), "
             + "publickey-credentials-create=(self), publickey-credentials-get=(self)";
 
     @Bean
-    SecurityFilterChain securityFilterChain(HttpSecurity http, Problems problems, MangkalProperties properties) {
+    SecurityFilterChain securityFilterChain(
+            HttpSecurity http, Problems problems, MangkalProperties properties, RateLimiter limiter) {
         return http.authorizeHttpRequests(SecurityConfig::authorize)
                 .csrf(csrf -> csrf.spa().ignoringRequestMatchers(WEBHOOK_PATH))
                 .addFilterAfter(new CsrfCookieFilter(), CsrfFilter.class)
-                .addFilterAfter(
-                        new RateLimitFilter(problems, properties.rateLimit().generalPerMinute()),
-                        CsrfCookieFilter.class)
+                .addFilterAfter(new RateLimitFilter(problems, limiter), CsrfCookieFilter.class)
                 .exceptionHandling(errors -> errors.authenticationEntryPoint(
                                 (request, response, exception) -> problems.write(response, ErrorCode.UNAUTHENTICATED))
                         .accessDeniedHandler(
                                 (request, response, exception) -> problems.write(response, ErrorCode.FORBIDDEN)))
                 .headers(headers -> securityHeaders(headers, properties.tileOrigin()))
+                .webAuthn(passkeys -> passkeys.rpName(RELYING_PARTY_NAME)
+                        .rpId(properties.passkeyRelyingPartyId())
+                        .allowedOrigins(properties.passkeyOrigins())
+                        .disableDefaultRegistrationPage(true))
                 .formLogin(AbstractHttpConfigurer::disable)
                 .httpBasic(AbstractHttpConfigurer::disable)
                 .logout(AbstractHttpConfigurer::disable)
@@ -57,6 +61,10 @@ class SecurityConfig {
             AuthorizeHttpRequestsConfigurer<HttpSecurity>.AuthorizationManagerRequestMatcherRegistry rules) {
         rules.requestMatchers("/api/v1/auth/register", "/api/v1/auth/login", "/api/v1/auth/link/consume")
                 .permitAll()
+                .requestMatchers("/webauthn/authenticate/options", "/login/webauthn")
+                .permitAll()
+                .requestMatchers("/webauthn/**")
+                .authenticated()
                 .requestMatchers("/api/v1/auth/**")
                 .authenticated()
                 .requestMatchers("/api/v1/me/**")
