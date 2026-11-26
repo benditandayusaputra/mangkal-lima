@@ -45,6 +45,7 @@ dependencies {
     implementation("com.github.ben-manes.caffeine:caffeine")
     implementation("com.bucket4j:bucket4j_jdk17-core:8.22.0")
     implementation("com.uber:h3:4.5.1")
+    implementation("io.nayuki:qrcodegen:1.8.0")
     implementation("org.jspecify:jspecify:1.0.1")
     runtimeOnly("org.postgresql:postgresql")
     runtimeOnly("org.bouncycastle:bcprov-jdk18on:1.87")
