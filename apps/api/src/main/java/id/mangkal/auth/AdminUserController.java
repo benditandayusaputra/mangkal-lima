@@ -1,12 +1,13 @@
 package id.mangkal.auth;
 
-import id.mangkal.common.ApiException;
 import id.mangkal.common.PageQuery;
 import id.mangkal.common.PageView;
+import id.mangkal.common.Paging;
 import jakarta.validation.Valid;
 import java.util.UUID;
 import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -21,31 +22,44 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/v1/admin/users")
 class AdminUserController {
 
+    private final AdminUserService admins;
+    private final PasskeyService passkeys;
+
+    AdminUserController(AdminUserService admins, PasskeyService passkeys) {
+        this.admins = admins;
+        this.passkeys = passkeys;
+    }
+
     @GetMapping
     PageView<AdminUserView> listAdminUsers(@Valid @ParameterObject PageQuery page) {
-        throw ApiException.notImplemented();
+        return admins.list(Paging.page(page), Paging.size(page));
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    AdminUserView createAdminUser(@Valid @RequestBody AdminUserRequest request) {
-        throw ApiException.notImplemented();
+    AdminUserView createAdminUser(
+            @AuthenticationPrincipal MangkalUser actor, @Valid @RequestBody AdminUserRequest request) {
+        return admins.create(actor.id(), request);
     }
 
     @PatchMapping("/{id}")
-    AdminUserView updateAdminUser(@PathVariable UUID id, @Valid @RequestBody AdminUserUpdateRequest request) {
-        throw ApiException.notImplemented();
+    AdminUserView updateAdminUser(
+            @AuthenticationPrincipal MangkalUser actor,
+            @PathVariable UUID id,
+            @Valid @RequestBody AdminUserUpdateRequest request) {
+        return admins.update(actor.id(), id, request);
     }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    void deleteAdminUser(@PathVariable UUID id) {
-        throw ApiException.notImplemented();
+    void deleteAdminUser(@AuthenticationPrincipal MangkalUser actor, @PathVariable UUID id) {
+        admins.delete(actor.id(), id);
     }
 
     @DeleteMapping("/{id}/passkeys")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    void resetAdminPasskeys(@PathVariable UUID id) {
-        throw ApiException.notImplemented();
+    void resetAdminPasskeys(@AuthenticationPrincipal MangkalUser actor, @PathVariable UUID id) {
+        admins.requireAdmin(id);
+        passkeys.revokeAll(actor.id(), id);
     }
 }
