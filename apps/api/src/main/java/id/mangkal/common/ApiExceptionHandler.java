@@ -33,7 +33,15 @@ class ApiExceptionHandler extends ResponseEntityExceptionHandler {
 
     @ExceptionHandler(ApiException.class)
     ResponseEntity<Object> handleApi(ApiException exception) {
-        return respond(problems.create(exception.code()), HttpHeaders.EMPTY);
+        HttpHeaders headers = new HttpHeaders();
+        exception
+                .retryAfter()
+                .ifPresent(wait -> headers.set(HttpHeaders.RETRY_AFTER, Long.toString(Math.max(1, wait.toSeconds()))));
+        ProblemDetail problem = problems.create(exception.code());
+        if (!exception.fieldErrors().isEmpty()) {
+            problem.setProperty("errors", exception.fieldErrors());
+        }
+        return respond(problem, headers);
     }
 
     @ExceptionHandler(Exception.class)
