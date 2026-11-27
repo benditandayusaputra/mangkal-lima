@@ -15,6 +15,8 @@ import id.mangkal.PostgisContainerTest;
 import id.mangkal.TestFixtures;
 import id.mangkal.geo.H3Grid;
 import jakarta.servlet.http.Cookie;
+import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.junit.jupiter.api.BeforeEach;
@@ -117,6 +119,29 @@ class CompanionFlowIntegrationTest extends PostgisContainerTest {
                 .query(Integer.class)
                 .single();
         assertThat(revoked).isEqualTo(1);
+    }
+
+    @Test
+    void tomorrowsPlanPreviewIsNotSaved() throws Exception {
+        Cookie companion = registerCompanion();
+        Cookie stranger = registerCompanion();
+        String vendorId = registerVendor(companion, "Bu Tini");
+        LocalDate tomorrow = LocalDate.now(ZoneId.of("Asia/Jakarta")).plusDays(1);
+
+        mvc.perform(get("/api/v1/companion/vendors/" + vendorId + "/plan/preview")
+                        .cookie(companion))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.date").value(tomorrow.toString()));
+        mvc.perform(get("/api/v1/companion/vendors/" + vendorId + "/plan/preview")
+                        .cookie(stranger))
+                .andExpect(status().isNotFound());
+
+        Integer saved = jdbc.sql("select count(*) from daily_plans where vendor_id = :vendor and plan_date = :date")
+                .param("vendor", UUID.fromString(vendorId))
+                .param("date", tomorrow)
+                .query(Integer.class)
+                .single();
+        assertThat(saved).isZero();
     }
 
     @Test

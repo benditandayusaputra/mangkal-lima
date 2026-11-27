@@ -95,7 +95,12 @@
 			status={detail.linkState}
 			onsend={() => detail.sendLink()}
 		/>
-		<VendorPlanCard plan={detail.plan} />
+		<VendorPlanCard
+			plan={detail.plan}
+			tomorrow={detail.tomorrow}
+			tomorrowLoad={detail.tomorrowLoad}
+			onshowtomorrow={() => void detail.loadTomorrow()}
+		/>
 		<HistoryCard history={detail.history} />
 		<VendorSettingsCard {vendor} />
 		<DangerCard

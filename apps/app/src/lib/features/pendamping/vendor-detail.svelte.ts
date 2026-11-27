@@ -5,6 +5,7 @@ import {
 	fetchVendor,
 	fetchVendorHistory,
 	fetchVendorPlan,
+	fetchVendorPlanPreview,
 	revokeVendorConsent,
 	revokeVendorPasskeys,
 	type LoginLink,
@@ -13,6 +14,7 @@ import {
 
 export type DetailLoad = 'loading' | 'ready' | 'notFound' | 'error';
 export type ActionState = 'idle' | 'busy' | 'done' | 'failed';
+export type PreviewLoad = 'idle' | 'loading' | 'ready' | 'none' | 'error';
 
 async function optional<T>(request: Promise<T>): Promise<T | undefined> {
 	try {
@@ -27,6 +29,8 @@ export class VendorDetailState {
 	vendor = $state<VendorDetail>();
 	plan = $state<Plan>();
 	history = $state<History>();
+	tomorrow = $state<Plan>();
+	tomorrowLoad = $state<PreviewLoad>('idle');
 	load = $state<DetailLoad>('loading');
 	link = $state<LoginLink>();
 	linkState = $state<ActionState>('idle');
@@ -53,6 +57,17 @@ export class VendorDetailState {
 			this.load = 'ready';
 		} catch (error) {
 			this.load = error instanceof ApiError && error.code === 'NOT_FOUND' ? 'notFound' : 'error';
+		}
+	}
+
+	async loadTomorrow(): Promise<void> {
+		if (this.tomorrowLoad !== 'idle' && this.tomorrowLoad !== 'error') return;
+		this.tomorrowLoad = 'loading';
+		try {
+			this.tomorrow = await optional(fetchVendorPlanPreview(this.#id));
+			this.tomorrowLoad = this.tomorrow ? 'ready' : 'none';
+		} catch {
+			this.tomorrowLoad = 'error';
 		}
 	}
 

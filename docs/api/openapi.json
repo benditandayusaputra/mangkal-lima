@@ -1385,6 +1385,33 @@
         "tags" : [ "companion-controller" ]
       }
     },
+    "/api/v1/companion/vendors/{id}/plan/preview" : {
+      "get" : {
+        "operationId" : "vendorPlanPreview",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PlanView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "companion-controller" ]
+      }
+    },
     "/api/v1/map/cells/{cell}" : {
       "get" : {
         "operationId" : "cell",

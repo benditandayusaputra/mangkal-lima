@@ -46,6 +46,10 @@ export async function fetchVendorPlan(id: string) {
 	return present((await api.GET('/api/v1/companion/vendors/{id}/plan', byId(id))).data);
 }
 
+export async function fetchVendorPlanPreview(id: string) {
+	return present((await api.GET('/api/v1/companion/vendors/{id}/plan/preview', byId(id))).data);
+}
+
 export async function fetchVendorHistory(id: string) {
 	const { data } = await api.GET('/api/v1/companion/vendors/{id}/history', {
 		params: { path: { id }, query: { days: HISTORY_DAYS } }

@@ -2,6 +2,7 @@
 
 ## 2026-11-27
 
+- Tambahan (tidak memecah): `GET /api/v1/companion/vendors/{id}/plan/preview` mengembalikan `PlanView` perkiraan jadwal besok. Jadwal dihitung dengan planner yang sama tetapi tidak disimpan dan tidak mengirim pesan, sehingga `planId` dan `id` titiknya tidak bisa dipakai di endpoint lain. Bila jadwal besok sudah ada, jadwal itu yang dikembalikan. `404` bila besok bukan hari kerja pedagang.
 - Tambahan (tidak memecah): `VendorUpdateRequest` (`PATCH /api/v1/companion/vendors/{id}`) kini menerima `removeWaPhone` untuk menghapus nomor WhatsApp dan `consentWhatsapp` untuk memberi atau mencabut persetujuan WhatsApp. Mengirim `waPhone` bersama `removeWaPhone: true` ditolak `422`. Perubahan persetujuan dicatat di audit log.
 - Tambahan (tidak memecah): `VendorDetail` kini memuat `consentWhatsapp` (wajib).
 - Tambahan (tidak memecah): `PartnerView` kini memuat `sheltered` (wajib) dan `capacity` (opsional), sehingga formulir ubah titik mitra tidak lagi mengosongkan keduanya.

@@ -12,6 +12,8 @@ import java.time.OffsetDateTime;
 import java.util.Optional;
 import java.util.UUID;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.support.TransactionTemplate;
 
 @Service
 public class PlanService {
@@ -22,6 +24,7 @@ public class PlanService {
     private final PlanQueryService queries;
     private final ModelVersionRegistry versions;
     private final ActiveModel model;
+    private final TransactionTemplate discarded;
     private final Clock clock;
 
     PlanService(
@@ -31,6 +34,7 @@ public class PlanService {
             PlanQueryService queries,
             ModelVersionRegistry versions,
             ActiveModel model,
+            PlatformTransactionManager transactions,
             Clock clock) {
         this.plans = plans;
         this.composer = composer;
@@ -38,6 +42,7 @@ public class PlanService {
         this.queries = queries;
         this.versions = versions;
         this.model = model;
+        this.discarded = new TransactionTemplate(transactions);
         this.clock = clock;
     }
 
@@ -57,6 +62,14 @@ public class PlanService {
                 version);
         PlanRow plan = writer.write(new PlanDraft(vendor, date, composed, PlanChange.INITIAL, null, null), version);
         return Optional.of(queries.toView(plan));
+    }
+
+    public Optional<PlanView> preview(UUID vendorId, LocalDate date) {
+        Optional<PlanView> plan = discarded.execute(status -> {
+            status.setRollbackOnly();
+            return generateIfMissing(vendorId, date);
+        });
+        return plan == null ? Optional.empty() : plan;
     }
 
     public LocalDate currentDate(UUID vendorId) {

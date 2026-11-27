@@ -81,6 +81,11 @@ class CompanionController {
         return companion.plan(user.id(), id, date);
     }
 
+    @GetMapping("/{id}/plan/preview")
+    PlanView vendorPlanPreview(@AuthenticationPrincipal MangkalUser user, @PathVariable UUID id) {
+        return companion.preview(user.id(), id);
+    }
+
     @PostMapping("/{id}/login-link")
     @ResponseStatus(HttpStatus.CREATED)
     LoginLinkView createLoginLink(@AuthenticationPrincipal MangkalUser user, @PathVariable UUID id) {

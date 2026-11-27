@@ -1,6 +1,7 @@
 package id.mangkal.companion;
 
 import id.mangkal.auth.PasskeyService;
+import id.mangkal.common.ApiException;
 import id.mangkal.common.Jakarta;
 import id.mangkal.common.PageView;
 import id.mangkal.plan.PlanQueryService;
@@ -78,6 +79,12 @@ class CompanionService {
     PlanView plan(UUID companionId, UUID vendorId, @Nullable LocalDate date) {
         vendors.requireCompanionOf(companionId, vendorId);
         return planQueries.require(vendorId, date == null ? planService.currentDate(vendorId) : date);
+    }
+
+    PlanView preview(UUID companionId, UUID vendorId) {
+        vendors.requireCompanionOf(companionId, vendorId);
+        LocalDate tomorrow = planService.currentDate(vendorId).plusDays(1);
+        return planService.preview(vendorId, tomorrow).orElseThrow(ApiException::notFound);
     }
 
     LoginLinkView loginLink(UUID companionId, UUID vendorId) {

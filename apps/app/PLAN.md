@@ -107,7 +107,7 @@ Jalur frontend memegang `apps/app`. Rujukan utamanya PRD bagian 8 (rute), 9 (kon
 - [ ] Admin dengan `passkeyRequired` dan belum punya passkey diarahkan ke `/akun` setelah masuk; `PASSKEY_REQUIRED` saat login kata sandi tampil sebagai pesan.
 - [x] Penjaga rute memanggil `GET /auth/me` di setiap grup; tamu mendapat `401 UNAUTHENTICATED` (dicek di produksi), galat jaringan tidak memblokir.
 - [ ] `/pendamping` memuat satu halaman berisi 100 pedagang (`size=100`), belum ada paginasi.
-- [ ] `/pendamping/[id]` menampilkan jadwal hari ini dan sekarang bisa mencabut persetujuan (`DELETE`, FR-05, `202`). Jadwal besok (`?date=`) belum dibuat.
+- [ ] `/pendamping/[id]` menampilkan jadwal hari ini dan sekarang bisa mencabut persetujuan (`DELETE`, FR-05, `202`). Tab Besok menampilkan perkiraan jadwal besok dari `GET /plan/preview`, dimuat saat tab dibuka.
 - [x] `/pendamping/[id]/ubah` mengubah data dan pengaturan pedagang (`PATCH`). Mengosongkan nomor WhatsApp menghapusnya (`removeWaPhone`), dan persetujuan WhatsApp bisa diberi atau dicabut (`consentWhatsapp`).
 - [x] QR dari `LoginLinkView.qrSvg` berupa teks `<svg>` mentah dan ditampilkan sebagai `<img>` data URI (tanpa `{@html}`); CSP `img-src` mengizinkan `data:`.
 - [ ] `/akun`: ganti kata sandi dan "keluar dari semua perangkat" belum ada endpoint-nya di kontrak; yang tersedia hanya keluar dari perangkat ini.

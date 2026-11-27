@@ -88,6 +88,32 @@ test('the detail page sends a login link and shows the QR', async ({ page }) => 
 	await expectNoBlockingViolations(page);
 });
 
+test("the detail page previews tomorrow's plan", async ({ page }) => {
+	const auth = await mockAuthApi(page, COMPANION);
+	await page.goto(`/pendamping/${DARTO_ID}`);
+	expect(auth.calls.some((call) => call.path.endsWith('/plan/preview'))).toBe(false);
+	await page.getByRole('button', { name: messages['companion.plan.tomorrow'] }).click();
+	await expect(
+		page.getByRole('heading', { level: 2, name: messages['companion.plan.tomorrowTitle'] })
+	).toBeVisible();
+	await expect(page.getByText(messages['companion.plan.estimate'])).toBeVisible();
+	await expectNoBlockingViolations(page);
+	await page.getByRole('button', { name: messages['companion.plan.today'] }).click();
+	await expect(
+		page.getByRole('heading', { level: 2, name: messages['companion.plan.title'] })
+	).toBeVisible();
+});
+
+test('tomorrow off work says so', async ({ page }) => {
+	await mockAuthApi(page, COMPANION);
+	await page.route('**/api/v1/companion/vendors/*/plan/preview', (route) =>
+		route.fulfill(problem(404, 'NOT_FOUND'))
+	);
+	await page.goto(`/pendamping/${DARTO_ID}`);
+	await page.getByRole('button', { name: messages['companion.plan.tomorrow'] }).click();
+	await expect(page.getByText(messages['companion.plan.tomorrowOff'])).toBeVisible();
+});
+
 test('a lost phone can have its passkeys revoked', { tag: '@ec-32' }, async ({ page }) => {
 	const auth = await mockAuthApi(page, COMPANION);
 	await page.goto(`/pendamping/${DARTO_ID}`);
