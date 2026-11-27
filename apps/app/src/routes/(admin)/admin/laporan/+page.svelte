@@ -53,6 +53,7 @@
 	load={list.load}
 	empty={list.items.length === 0}
 	emptyText={t('admin.moderation.empty')}
+	boxed
 	onretry={() => void list.refresh()}
 >
 	<ul class="flex flex-col gap-3">

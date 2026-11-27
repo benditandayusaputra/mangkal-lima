@@ -131,6 +131,7 @@ test('a companion withdraws consent for a vendor', async ({ page }) => {
 	await page.getByRole('button', { name: messages['companion.consent.action'] }).click();
 	await page.getByRole('button', { name: messages['companion.consent.yes'] }).click();
 	await page.waitForURL(/\/pendamping$/);
+	await expect(page.getByText(messages['companion.consent.done'])).toBeVisible();
 	expect(
 		auth.calls.some(
 			(call) => call.method === 'DELETE' && call.path.endsWith(`/companion/vendors/${DARTO_ID}`)

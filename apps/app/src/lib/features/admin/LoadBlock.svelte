@@ -8,11 +8,19 @@
 		readonly load: PagedLoad;
 		readonly empty: boolean;
 		readonly emptyText?: string;
+		readonly boxed?: boolean;
 		readonly onretry: () => void;
 		readonly children: Snippet;
 	}
 
-	const { load, empty, emptyText = t('admin.empty'), onretry, children }: Props = $props();
+	const {
+		load,
+		empty,
+		emptyText = t('admin.empty'),
+		boxed = false,
+		onretry,
+		children
+	}: Props = $props();
 </script>
 
 {#if load === 'loading'}
@@ -35,7 +43,7 @@
 		</button>
 	</div>
 {:else if empty}
-	<p class="text-ink-muted">{emptyText}</p>
+	<p class="text-ink-muted {boxed ? 'rounded-card bg-surface p-5 shadow-card' : ''}">{emptyText}</p>
 {:else}
 	{@render children()}
 {/if}

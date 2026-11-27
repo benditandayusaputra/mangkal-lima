@@ -22,7 +22,8 @@
 	});
 
 	async function withdrawConsent(): Promise<void> {
-		if (await detail.withdrawConsent()) await goto(resolve('/(companion)/pendamping'));
+		if (await detail.withdrawConsent())
+			await goto(resolve('/(companion)/pendamping'), { state: { withdrawn: true } });
 	}
 </script>
 

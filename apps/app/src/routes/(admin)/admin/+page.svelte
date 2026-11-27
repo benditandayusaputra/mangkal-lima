@@ -14,18 +14,26 @@
 	let metrics = $state<AdminMetrics>();
 	let load = $state<PagedLoad>('loading');
 
-	async function refresh(): Promise<void> {
-		load = 'loading';
+	const METRICS_REFRESH_MS = 15_000;
+
+	async function refresh(silent = false): Promise<void> {
+		if (!silent) load = 'loading';
 		try {
 			metrics = await fetchMetrics();
 			load = 'ready';
 		} catch {
-			load = 'error';
+			if (!silent) load = 'error';
 		}
 	}
 
 	onMount(() => {
 		void refresh();
+		const timer = setInterval(() => {
+			if (document.visibilityState === 'visible') void refresh(true);
+		}, METRICS_REFRESH_MS);
+		return () => {
+			clearInterval(timer);
+		};
 	});
 
 	const metric = (value: number | null | undefined) =>
@@ -108,5 +116,5 @@
 	{/if}
 </LoadBlock>
 
-<JobRunner onstarted={() => void refresh()} />
+<JobRunner onstarted={() => void refresh(true)} />
 <ReplanForm />

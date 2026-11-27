@@ -9,6 +9,7 @@ declare global {
 		interface PageState {
 			registered?: boolean;
 			updated?: boolean;
+			withdrawn?: boolean;
 		}
 	}
 }

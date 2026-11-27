@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { resolve } from '$app/paths';
+	import { page } from '$app/state';
 	import Icon from '#lib/components/Icon.svelte';
 	import VendorCard from '#lib/features/pendamping/VendorCard.svelte';
 	import { listVendors, type VendorSummary } from '#lib/features/pendamping/companion-api.ts';
@@ -35,6 +36,15 @@
 </svelte:head>
 
 <div class="flex flex-col gap-6">
+	{#if page.state.withdrawn === true}
+		<p
+			role="status"
+			class="flex items-start gap-3 rounded-card bg-success-soft p-4 font-bold text-success"
+		>
+			<Icon name="check" class="mt-0.5" />
+			{t('companion.consent.done')}
+		</p>
+	{/if}
 	<div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
 		<div class="flex flex-col gap-1">
 			{#if data.user}
