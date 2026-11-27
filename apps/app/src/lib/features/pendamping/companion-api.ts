@@ -6,6 +6,7 @@ type Schemas = components['schemas'];
 export type VendorSummary = Schemas['VendorSummary'];
 export type VendorDetail = Schemas['VendorDetail'];
 export type VendorRegistration = Schemas['VendorRegistrationRequest'];
+export type VendorUpdate = Schemas['VendorUpdateRequest'];
 export type LoginLink = Schemas['LoginLinkView'];
 export type AgeGroup = Schemas['AgeGroup'];
 export type PlanStatus = Schemas['PlanStatus'];
@@ -34,6 +35,11 @@ export async function registerVendor(body: VendorRegistration): Promise<VendorDe
 
 export async function fetchVendor(id: string): Promise<VendorDetail> {
 	return present((await api.GET('/api/v1/companion/vendors/{id}', byId(id))).data);
+}
+
+export async function updateVendor(id: string, body: VendorUpdate): Promise<VendorDetail> {
+	const { data } = await api.PATCH('/api/v1/companion/vendors/{id}', { ...byId(id), body });
+	return present(data);
 }
 
 export async function fetchVendorPlan(id: string) {

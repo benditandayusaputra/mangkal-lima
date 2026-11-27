@@ -112,6 +112,43 @@ test('a companion withdraws consent for a vendor', async ({ page }) => {
 	).toBe(true);
 });
 
+test('a companion edits the vendor settings', async ({ page }) => {
+	const auth = await mockAuthApi(page, COMPANION);
+	await page.goto(`/pendamping/${DARTO_ID}`);
+	await page.getByRole('link', { name: messages['companion.edit.open'] }).click();
+	await expect(
+		page.getByRole('heading', { level: 1, name: messages['companion.edit.title'] })
+	).toBeVisible();
+	await expect(page.getByLabel(messages['companion.form.nickname'])).toHaveValue('Pak Darto');
+	await expectNoBlockingViolations(page);
+
+	await page.getByLabel(messages['companion.form.start']).fill('07:00');
+	await page.getByLabel(messages['companion.form.end']).fill('16:00');
+	await page.getByLabel(messages['companion.edit.reminders']).uncheck();
+	await page.getByRole('button', { name: messages['companion.edit.submit'] }).click();
+
+	await expect(page.getByText(messages['companion.edit.saved'])).toBeVisible();
+	const sent = auth.calls.find((call) => call.method === 'PATCH');
+	expect(sent?.path).toBe(`/api/v1/companion/vendors/${DARTO_ID}`);
+	expect(sent?.body).toMatchObject({
+		nickname: 'Pak Darto',
+		workStart: '07:00',
+		workEnd: '16:00',
+		remindersEnabled: false,
+		waPhone: '+6281234567890'
+	});
+});
+
+test('a saved WhatsApp number cannot be blanked', async ({ page }) => {
+	const auth = await mockAuthApi(page, COMPANION);
+	await page.goto(`/pendamping/${DARTO_ID}/ubah`);
+	await page.getByLabel(messages['companion.form.phone']).fill('');
+	await page.getByRole('button', { name: messages['companion.edit.submit'] }).click();
+	await expect(page.getByRole('alert')).toHaveText(messages['errors.validationFailed']);
+	await expect(page.getByText(messages['companion.form.error.phoneKept'])).toBeVisible();
+	expect(auth.calls.some((call) => call.method === 'PATCH')).toBe(false);
+});
+
 test("another companion's vendor is not found", { tag: '@ec-19' }, async ({ page }) => {
 	await mockAuthApi(page, COMPANION);
 	await page.route('**/api/v1/companion/vendors/*', (route) =>

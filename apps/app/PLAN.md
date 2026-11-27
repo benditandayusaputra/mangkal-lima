@@ -107,7 +107,8 @@ Jalur frontend memegang `apps/app`. Rujukan utamanya PRD bagian 8 (rute), 9 (kon
 - [ ] Admin dengan `passkeyRequired` dan belum punya passkey diarahkan ke `/akun` setelah masuk; `PASSKEY_REQUIRED` saat login kata sandi tampil sebagai pesan.
 - [x] Penjaga rute memanggil `GET /auth/me` di setiap grup; tamu mendapat `401 UNAUTHENTICATED` (dicek di produksi), galat jaringan tidak memblokir.
 - [ ] `/pendamping` memuat satu halaman berisi 100 pedagang (`size=100`), belum ada paginasi.
-- [ ] `/pendamping/[id]` menampilkan jadwal hari ini dan sekarang bisa mencabut persetujuan (`DELETE`, FR-05, `202`). Jadwal besok (`?date=`) dan ubah pengaturan (`PATCH`) belum dibuat.
+- [ ] `/pendamping/[id]` menampilkan jadwal hari ini dan sekarang bisa mencabut persetujuan (`DELETE`, FR-05, `202`). Jadwal besok (`?date=`) belum dibuat.
+- [x] `/pendamping/[id]/ubah` mengubah data dan pengaturan pedagang (`PATCH`). Nomor WhatsApp yang tersimpan tidak bisa dikosongkan karena API memperlakukan nilai kosong sebagai tidak berubah, dan persetujuan WhatsApp tidak bisa ditambah dari sini.
 - [x] QR dari `LoginLinkView.qrSvg` berupa teks `<svg>` mentah dan ditampilkan sebagai `<img>` data URI (tanpa `{@html}`); CSP `img-src` mengizinkan `data:`.
 - [ ] `/akun`: ganti kata sandi dan "keluar dari semua perangkat" belum ada endpoint-nya di kontrak; yang tersedia hanya keluar dari perangkat ini.
 - [x] Nomor WhatsApp dinormalkan di frontend ke format `+62`; pola backend `^\+[1-9]\d{7,14}$` sama dengan frontend. Jam kerja minimal 60 menit juga dicek di form pendamping seperti di backend.

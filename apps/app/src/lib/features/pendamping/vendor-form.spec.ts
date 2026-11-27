@@ -1,9 +1,14 @@
 import { describe, expect, it } from 'vitest';
+import vendorExample from '../../../../../../docs/api/examples/companion-vendor.json' with { type: 'json' };
+import type { VendorDetail } from './companion-api';
 import {
+	editForm,
 	emptyForm,
 	normalizePhone,
 	toRegistration,
+	toUpdate,
 	validate,
+	validateEdit,
 	type VendorForm
 } from './vendor-form';
 
@@ -80,5 +85,33 @@ describe('toRegistration', () => {
 
 	it('returns nothing while the form has errors', () => {
 		expect(toRegistration(filled({ consentData: false }))).toBeUndefined();
+	});
+});
+
+describe('editing a vendor', () => {
+	const vendor = vendorExample.body as VendorDetail;
+
+	it('starts from the saved settings and sends them back unchanged', () => {
+		expect(toUpdate(editForm(vendor))).toEqual({
+			nickname: vendor.nickname,
+			product: vendor.product,
+			vehicle: vendor.vehicle,
+			ageGroup: vendor.ageGroup,
+			home: vendor.home,
+			workStart: vendor.workStart,
+			workEnd: vendor.workEnd,
+			workDays: vendor.workDays,
+			waPhone: vendor.waPhone,
+			sendToCompanion: vendor.sendToCompanion,
+			remindersEnabled: vendor.remindersEnabled,
+			trialOptIn: vendor.trialOptIn
+		});
+	});
+
+	it('refuses to blank a saved number because the API cannot clear it', () => {
+		const form = { ...editForm(vendor), phone: '' };
+		expect(validateEdit(form).phone).toBe('companion.form.error.phoneKept');
+		expect(toUpdate(form)).toBeUndefined();
+		expect(validateEdit({ ...editForm({ ...vendor, waPhone: undefined }), phone: '' })).toEqual({});
 	});
 });

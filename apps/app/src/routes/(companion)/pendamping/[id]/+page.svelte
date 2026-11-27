@@ -15,6 +15,7 @@
 
 	const detail = new VendorDetailState(page.params.id ?? '');
 	const justRegistered = page.state.registered === true;
+	const justUpdated = page.state.updated === true;
 
 	onMount(() => {
 		void detail.refresh();
@@ -78,6 +79,14 @@
 			>
 				<Icon name="check" class="mt-0.5" />
 				{t('companion.detail.registered')}
+			</p>
+		{:else if justUpdated}
+			<p
+				role="status"
+				class="flex items-start gap-3 rounded-card bg-success-soft p-4 font-bold text-success"
+			>
+				<Icon name="check" class="mt-0.5" />
+				{t('companion.edit.saved')}
 			</p>
 		{/if}
 		<LoginLinkCard

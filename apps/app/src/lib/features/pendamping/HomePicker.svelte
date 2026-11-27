@@ -43,6 +43,7 @@
 					onpick: (point) => (value = point)
 				});
 				view = created;
+				if (value) created.show(value);
 			})
 			.catch(() => (mapFailed = true));
 		return () => {

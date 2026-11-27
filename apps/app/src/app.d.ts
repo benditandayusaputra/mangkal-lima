@@ -8,6 +8,7 @@ declare global {
 	namespace App {
 		interface PageState {
 			registered?: boolean;
+			updated?: boolean;
 		}
 	}
 }

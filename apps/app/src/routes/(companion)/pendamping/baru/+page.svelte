@@ -4,27 +4,18 @@
 	import { resolve } from '$app/paths';
 	import { messageKeyForCode, ApiError } from '#lib/api/errors.ts';
 	import Icon from '#lib/components/Icon.svelte';
-	import ChoiceChips from '#lib/components/form/ChoiceChips.svelte';
-	import TextField from '#lib/components/form/TextField.svelte';
-	import { PRODUCTS, VEHICLES } from '#lib/features/pedagang/vendor-api.ts';
 	import ConsentFields from '#lib/features/pendamping/ConsentFields.svelte';
-	import FormStep from '#lib/features/pendamping/FormStep.svelte';
-	import HomePicker from '#lib/features/pendamping/HomePicker.svelte';
-	import WorkFields from '#lib/features/pendamping/WorkFields.svelte';
+	import VendorFields from '#lib/features/pendamping/VendorFields.svelte';
 	import { registerVendor } from '#lib/features/pendamping/companion-api.ts';
 	import { emptyForm, toRegistration, validate } from '#lib/features/pendamping/vendor-form.ts';
 	import { t, type MessageKey } from '#lib/i18n/messages.ts';
 
-	const NICKNAME_MAX = 40;
-	const STEP = { about: 1, hours: 2, home: 3, contact: 4 } as const;
-
-	const form = $state(emptyForm());
+	let form = $state(emptyForm());
 	let submitted = $state(false);
 	let busy = $state(false);
 	let failure = $state<MessageKey>();
 	let alertBox = $state<HTMLParagraphElement>();
 	const errors = $derived(submitted ? validate(form) : {});
-	const fieldError = (key: MessageKey | undefined) => (key ? t(key) : undefined);
 
 	async function report(key: MessageKey): Promise<void> {
 		failure = key;
@@ -70,78 +61,7 @@
 	</div>
 
 	<form class="flex flex-col gap-5" novalidate onsubmit={submit}>
-		<FormStep id="langkah-1" step={STEP.about} title={t('companion.form.about')}>
-			<TextField
-				id="nama-panggilan"
-				label={t('companion.form.nickname')}
-				hint={t('companion.form.nicknameHint')}
-				error={fieldError(errors.nickname)}
-				maxlength={NICKNAME_MAX}
-				bind:value={form.nickname}
-			/>
-			<ChoiceChips
-				name="dagangan"
-				legend={t('companion.form.product')}
-				choices={PRODUCTS.map((value) => ({ value, label: t(`product.${value}`) }))}
-				error={fieldError(errors.product)}
-				bind:value={form.product}
-			/>
-			<ChoiceChips
-				name="kendaraan"
-				legend={t('companion.form.vehicle')}
-				choices={VEHICLES.map((value) => ({
-					value,
-					label: t(`vehicle.${value}`),
-					hint: t(`vehicle.range.${value}`)
-				}))}
-				error={fieldError(errors.vehicle)}
-				bind:value={form.vehicle}
-			/>
-			<ChoiceChips
-				name="usia"
-				legend={t('companion.form.age')}
-				choices={[
-					{ value: 'UNDER_60', label: t('age.UNDER_60') },
-					{ value: 'AGE_60_PLUS', label: t('age.AGE_60_PLUS') }
-				]}
-				error={fieldError(errors.ageGroup)}
-				bind:value={form.ageGroup}
-			/>
-		</FormStep>
-
-		<FormStep id="langkah-2" step={STEP.hours} title={t('companion.form.hours')}>
-			<WorkFields
-				{errors}
-				bind:start={form.workStart}
-				bind:end={form.workEnd}
-				bind:days={form.workDays}
-			/>
-		</FormStep>
-
-		<FormStep id="langkah-3" step={STEP.home} title={t('companion.form.home')}>
-			<HomePicker error={fieldError(errors.home)} bind:value={form.home} />
-		</FormStep>
-
-		<FormStep id="langkah-4" step={STEP.contact} title={t('companion.form.contact')}>
-			<TextField
-				id="nomor-wa"
-				label={t('companion.form.phone')}
-				hint={t('companion.form.phoneHint')}
-				error={fieldError(errors.phone)}
-				type="tel"
-				autocomplete="off"
-				inputmode="tel"
-				bind:value={form.phone}
-			/>
-			<label class="flex cursor-pointer items-start gap-3">
-				<input
-					type="checkbox"
-					bind:checked={form.sendToCompanion}
-					class="mt-1 size-6 flex-none accent-brand"
-				/>
-				<span>{t('companion.form.sendToCompanion')}</span>
-			</label>
-		</FormStep>
+		<VendorFields bind:form {errors} />
 
 		<section
 			aria-labelledby="judul-setuju"

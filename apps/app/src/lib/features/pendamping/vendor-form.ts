@@ -6,7 +6,7 @@ import type {
 	WorkDay
 } from '#lib/features/pedagang/vendor-api.ts';
 import { isValidWorkRange } from '#lib/features/pedagang/work-hours.ts';
-import type { AgeGroup, VendorRegistration } from './companion-api';
+import type { AgeGroup, VendorDetail, VendorRegistration, VendorUpdate } from './companion-api';
 
 export interface VendorForm {
 	nickname: string;
@@ -22,6 +22,12 @@ export interface VendorForm {
 	consentData: boolean;
 	consentWhatsapp: boolean;
 	consentPilot: boolean;
+}
+
+export interface VendorEditForm extends VendorForm {
+	remindersEnabled: boolean;
+	trialOptIn: boolean;
+	keepPhone: boolean;
 }
 
 export type FormField =
@@ -105,10 +111,10 @@ export function validate(form: VendorForm): FormErrors {
 	return errors;
 }
 
-export function toRegistration(form: VendorForm): VendorRegistration | undefined {
+function profile(form: VendorForm, errors: FormErrors) {
 	const { product, vehicle, ageGroup, home } = form;
 	if (product === undefined || vehicle === undefined || ageGroup === undefined) return undefined;
-	if (home === undefined || Object.keys(validate(form)).length > 0) return undefined;
+	if (home === undefined || Object.keys(errors).length > 0) return undefined;
 	return {
 		nickname: form.nickname.trim(),
 		product,
@@ -119,7 +125,50 @@ export function toRegistration(form: VendorForm): VendorRegistration | undefined
 		workEnd: form.workEnd,
 		workDays: WORK_DAYS.filter((day) => form.workDays.includes(day)),
 		waPhone: normalizePhone(form.phone) ?? undefined,
-		sendToCompanion: form.sendToCompanion,
+		sendToCompanion: form.sendToCompanion
+	};
+}
+
+export function editForm(vendor: VendorDetail): VendorEditForm {
+	return {
+		nickname: vendor.nickname,
+		product: vendor.product,
+		vehicle: vendor.vehicle,
+		ageGroup: vendor.ageGroup,
+		workStart: vendor.workStart,
+		workEnd: vendor.workEnd,
+		workDays: [...vendor.workDays],
+		home: { ...vendor.home },
+		phone: vendor.waPhone ?? '',
+		sendToCompanion: vendor.sendToCompanion,
+		consentData: true,
+		consentWhatsapp: true,
+		consentPilot: false,
+		remindersEnabled: vendor.remindersEnabled,
+		trialOptIn: vendor.trialOptIn,
+		keepPhone: vendor.waPhone != null
+	};
+}
+
+export function validateEdit(form: VendorEditForm): FormErrors {
+	const errors = validate(form);
+	if (form.keepPhone && normalizePhone(form.phone) === undefined) {
+		errors.phone = 'companion.form.error.phoneKept';
+	}
+	return errors;
+}
+
+export function toUpdate(form: VendorEditForm): VendorUpdate | undefined {
+	const fields = profile(form, validateEdit(form));
+	if (fields === undefined) return undefined;
+	return { ...fields, remindersEnabled: form.remindersEnabled, trialOptIn: form.trialOptIn };
+}
+
+export function toRegistration(form: VendorForm): VendorRegistration | undefined {
+	const fields = profile(form, validate(form));
+	if (fields === undefined) return undefined;
+	return {
+		...fields,
 		consentDataProcessing: form.consentData,
 		consentWhatsapp: form.consentWhatsapp,
 		consentPilotStudy: form.consentPilot

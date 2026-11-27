@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
+	import Icon from '#lib/components/Icon.svelte';
 	import { clockLabel } from '#lib/features/pedagang/format.ts';
 	import { t } from '#lib/i18n/messages.ts';
 	import DetailCard from './DetailCard.svelte';
@@ -44,4 +46,11 @@
 			</div>
 		{/each}
 	</dl>
+	<a
+		href={resolve('/(companion)/pendamping/[id]/ubah', { id: vendor.id })}
+		class="flex min-h-12 items-center justify-center gap-2 rounded-button bg-brand-soft px-4 font-bold text-brand"
+	>
+		<Icon name="sliders" />
+		{t('companion.edit.open')}
+	</a>
 </DetailCard>
