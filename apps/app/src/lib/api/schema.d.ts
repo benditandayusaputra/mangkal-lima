@@ -1282,6 +1282,8 @@ export interface components {
         };
         PartnerView: {
             active: boolean;
+            /** Format: int32 */
+            capacity?: number;
             contact?: string;
             /** Format: int32 */
             feePerDay?: number;
@@ -1291,6 +1293,7 @@ export interface components {
             openFrom?: string;
             openTo?: string;
             ownerName: string;
+            sheltered: boolean;
             /** Format: uuid */
             stopPointId: string;
         };

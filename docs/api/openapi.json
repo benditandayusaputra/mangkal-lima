@@ -3101,6 +3101,10 @@
           "active" : {
             "type" : "boolean"
           },
+          "capacity" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
           "contact" : {
             "type" : "string"
           },
@@ -3126,12 +3130,15 @@
           "ownerName" : {
             "type" : "string"
           },
+          "sheltered" : {
+            "type" : "boolean"
+          },
           "stopPointId" : {
             "type" : "string",
             "format" : "uuid"
           }
         },
-        "required" : [ "active", "label", "location", "ownerName", "stopPointId" ]
+        "required" : [ "active", "label", "location", "ownerName", "sheltered", "stopPointId" ]
       },
       "PasskeyLabelRequest" : {
         "type" : "object",

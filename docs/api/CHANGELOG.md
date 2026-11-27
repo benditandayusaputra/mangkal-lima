@@ -1,5 +1,9 @@
 # Perubahan kontrak API
 
+## 2026-11-27
+
+- Tambahan (tidak memecah): `PartnerView` kini memuat `sheltered` (wajib) dan `capacity` (opsional), sehingga formulir ubah titik mitra tidak lagi mengosongkan keduanya.
+
 ## 2026-11-26
 
 - Semua endpoint API-01 sampai API-63 kini diimplementasikan; tidak ada lagi respons 501.

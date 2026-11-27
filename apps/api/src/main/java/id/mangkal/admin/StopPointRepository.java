@@ -23,7 +23,7 @@ class StopPointRepository {
             """;
     private static final String PARTNER_COLUMNS = """
             select s.id, s.label, ST_Y(s.geom::geometry) as lat, ST_X(s.geom::geometry) as lng, s.active,
-                   p.owner_name, p.contact, p.open_from, p.open_to, p.fee_per_day, p.note
+                   s.sheltered, s.capacity, p.owner_name, p.contact, p.open_from, p.open_to, p.fee_per_day, p.note
             from stop_points s join partner_spots p on p.stop_point_id = s.id
             """;
 
@@ -148,6 +148,8 @@ class StopPointRepository {
                 rs.getObject("id", UUID.class),
                 rs.getString("label"),
                 new GeoPoint(rs.getDouble("lat"), rs.getDouble("lng")),
+                rs.getBoolean("sheltered"),
+                rs.getObject("capacity", Integer.class),
                 rs.getString("owner_name"),
                 rs.getString("contact"),
                 openFrom == null ? null : Jakarta.clockTime(openFrom),

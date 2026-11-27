@@ -190,6 +190,8 @@ export function partnerForm(partner: Partner): PartnerForm {
 		openFrom: partner.openFrom ?? '',
 		openTo: partner.openTo ?? '',
 		note: partner.note ?? '',
+		capacity: partner.capacity ?? null,
+		sheltered: partner.sheltered,
 		active: partner.active
 	};
 }

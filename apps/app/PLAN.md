@@ -130,7 +130,8 @@ Jalur frontend memegang `apps/app`. Rujukan utamanya PRD bagian 8 (rute), 9 (kon
 - [x] `m13` (bisa negatif), `m14`, dan `m15` dikirim sebagai pecahan 0 sampai 1 dan ditampilkan sebagai persen.
 - [ ] Tindak lanjut dikirim dengan `product` dari filter dagangan (kosong berarti semua). Label titik di tabel tindak lanjut diambil dari titik meleset minggu yang sedang dibuka; di luar itu tampil ID titik.
 - [x] Unduh CSV memakai tautan langsung dengan atribut `download`; backend mengirim `text/csv` tanpa `Content-Disposition`, jadi nama berkasnya `{id}.csv`.
-- [ ] Lokasi titik, titik mitra, dan acara diisi sebagai lintang dan bujur, belum dengan pemilih peta. `PartnerView` belum memuat `capacity` dan `sheltered`, sehingga mengubah titik mitra mengosongkan keduanya. Perlu perubahan backend.
+- [ ] Lokasi titik, titik mitra, dan acara diisi sebagai lintang dan bujur, belum dengan pemilih peta.
+- [x] `PartnerView` memuat `capacity` dan `sheltered`, dan formulir ubah titik mitra mengisinya dari data tersimpan.
 - [x] Waktu acara dikirim sebagai waktu Jakarta (`+07:00`) dari `datetime-local` dan diterima sebagai `OffsetDateTime`.
 - [x] Unggah CSV wawancara memakai field `file` dan header CSRF; batas multipart Spring dinaikkan ke 2 MB supaya sama dengan cek di browser.
 - [x] Kelola akun admin di `/admin/akun` (hanya superadmin, menu tersembunyi untuk admin biasa): tambah akun, nonaktifkan atau aktifkan, reset sidik jari, dan hapus. Menghapus admin yang pernah membuat acara atau tindak lanjut bisa gagal karena foreign key; nonaktifkan dulu.

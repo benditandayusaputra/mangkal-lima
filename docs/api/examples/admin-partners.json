@@ -13,6 +13,8 @@
           "lat": -6.2331,
           "lng": 106.8541
         },
+        "sheltered": true,
+        "capacity": 3,
         "openFrom": "06:00",
         "openTo": "14:00",
         "feePerDay": 0,

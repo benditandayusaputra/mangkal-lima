@@ -5,10 +5,13 @@ import {
 	emptyStopPoint,
 	fromJakartaInput,
 	jakartaInput,
+	partnerForm,
 	toEventRequest,
 	toPartnerRequest,
 	toStopPointRequest
 } from './admin-forms';
+import partnersExample from '../../../../../../docs/api/examples/admin-partners.json' with { type: 'json' };
+import type { Partner } from './admin-api';
 import { shiftWeek, weekOf } from './week';
 
 const TEBET = { lat: -6.2297, lng: 106.8532 };
@@ -88,6 +91,18 @@ describe('toStopPointRequest and toPartnerRequest', () => {
 				location: TEBET
 			}
 		});
+	});
+});
+
+describe('partnerForm', () => {
+	it('keeps shelter and capacity so an edit does not wipe them', () => {
+		const [partner] = partnersExample.body.items as Partner[];
+		expect(partner).toBeDefined();
+		if (partner === undefined) return;
+		const form = partnerForm(partner);
+		expect([form.sheltered, form.capacity]).toEqual([true, 3]);
+		const request = toPartnerRequest(form);
+		expect(request).toMatchObject({ value: { sheltered: true, capacity: 3 } });
 	});
 });
 

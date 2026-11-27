@@ -8,6 +8,8 @@ public record PartnerView(
         UUID stopPointId,
         String label,
         GeoPoint location,
+        boolean sheltered,
+        @Nullable Integer capacity,
         String ownerName,
         @Nullable String contact,
         @Nullable String openFrom,
