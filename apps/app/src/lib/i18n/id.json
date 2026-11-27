@@ -664,6 +664,7 @@
 	"admin.action.save": "Simpan",
 	"admin.action.saving": "Menyimpan...",
 	"admin.action.saved": "Tersimpan.",
+	"admin.action.deleted": "Sudah dihapus.",
 	"admin.action.actions": "Aksi",
 	"admin.form.lat": "Lintang",
 	"admin.form.lng": "Bujur",

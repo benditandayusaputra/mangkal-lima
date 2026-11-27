@@ -97,6 +97,11 @@ function createMap(options: HeatMapOptions): MapLibreMap {
 	map.addControl(
 		new AttributionControl({ compact: true, customAttribution: [...options.attributions] })
 	);
+	map.once('load', () => {
+		options.container
+			.querySelector('.maplibregl-ctrl-attrib')
+			?.classList.remove('maplibregl-compact-show');
+	});
 	map.addControl(new NavigationControl({ showCompass: false }), 'bottom-right');
 	listenForSelection(map, options.onSelect);
 	return map;

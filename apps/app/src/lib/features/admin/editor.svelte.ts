@@ -8,6 +8,8 @@ export class Editor<Form, Request> {
 	error = $state<MessageKey>();
 	busy = $state(false);
 	saved = $state(false);
+	removed = $state(false);
+	removeError = $state<MessageKey>();
 	readonly #toRequest: (form: Form) => Result<Request>;
 
 	constructor(toRequest: (form: Form) => Result<Request>) {
@@ -19,6 +21,8 @@ export class Editor<Form, Request> {
 		this.editingId = id;
 		this.error = undefined;
 		this.saved = false;
+		this.removed = false;
+		this.removeError = undefined;
 	}
 
 	close(): void {
@@ -37,6 +41,7 @@ export class Editor<Form, Request> {
 		try {
 			await send(result.value, this.editingId);
 			this.close();
+			this.removed = false;
 			this.saved = true;
 			return true;
 		} catch (error) {
@@ -44,6 +49,21 @@ export class Editor<Form, Request> {
 			return false;
 		} finally {
 			this.busy = false;
+		}
+	}
+
+	async remove(send: () => Promise<unknown>): Promise<boolean> {
+		this.saved = false;
+		this.removed = false;
+		this.removeError = undefined;
+		try {
+			await send();
+			this.removed = true;
+			return true;
+		} catch (error) {
+			this.removeError =
+				error instanceof ApiError ? messageKeyForCode(error.code) : 'errors.generic';
+			return false;
 		}
 	}
 }

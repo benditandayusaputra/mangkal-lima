@@ -5,6 +5,7 @@
 	import AdminForm from '#lib/features/admin/AdminForm.svelte';
 	import AdminHeading from '#lib/features/admin/AdminHeading.svelte';
 	import ConfirmDelete from '#lib/features/admin/ConfirmDelete.svelte';
+	import EditorNotice from '#lib/features/admin/EditorNotice.svelte';
 	import EventFields from '#lib/features/admin/EventFields.svelte';
 	import LoadBlock from '#lib/features/admin/LoadBlock.svelte';
 	import Pager from '#lib/features/admin/Pager.svelte';
@@ -27,8 +28,7 @@
 	}
 
 	async function remove(id: string): Promise<void> {
-		await deleteEvent(id).catch(() => undefined);
-		await list.refresh();
+		if (await editor.remove(() => deleteEvent(id))) await list.refresh();
 	}
 
 	const small =
@@ -67,9 +67,12 @@
 		<EventFields form={editor.form} />
 	</AdminForm>
 {/if}
-{#if editor.saved}
-	<p role="status" class="font-bold text-success">{t('admin.events.saved')}</p>
-{/if}
+<EditorNotice
+	saved={editor.saved}
+	removed={editor.removed}
+	failure={editor.removeError}
+	savedLabel="admin.events.saved"
+/>
 
 <AdminCard id="daftar-acara" title={t('admin.events.title')}>
 	<LoadBlock load={list.load} empty={list.items.length === 0} onretry={() => void list.refresh()}>

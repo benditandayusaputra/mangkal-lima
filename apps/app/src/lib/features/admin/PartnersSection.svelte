@@ -6,6 +6,7 @@
 	import AdminCard from './AdminCard.svelte';
 	import AdminForm from './AdminForm.svelte';
 	import ConfirmDelete from './ConfirmDelete.svelte';
+	import EditorNotice from './EditorNotice.svelte';
 	import LoadBlock from './LoadBlock.svelte';
 	import Pager from './Pager.svelte';
 	import PartnerFields from './PartnerFields.svelte';
@@ -26,8 +27,7 @@
 	}
 
 	async function remove(id: string): Promise<void> {
-		await deletePartner(id).catch(() => undefined);
-		await list.refresh();
+		if (await editor.remove(() => deletePartner(id))) await list.refresh();
 	}
 
 	const hours = (from?: string, to?: string) =>
@@ -62,9 +62,7 @@
 			<PartnerFields form={editor.form} />
 		</AdminForm>
 	{/if}
-	{#if editor.saved}
-		<p role="status" class="font-bold text-success">{t('admin.action.saved')}</p>
-	{/if}
+	<EditorNotice saved={editor.saved} removed={editor.removed} failure={editor.removeError} />
 	<LoadBlock load={list.load} empty={list.items.length === 0} onretry={() => void list.refresh()}>
 		<div class="overflow-x-auto">
 			<table class="w-full text-left text-sm">

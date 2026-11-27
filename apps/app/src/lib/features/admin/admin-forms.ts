@@ -87,6 +87,9 @@ export function toLocation(form: LocationForm): Result<{ lat: number; lng: numbe
 	return { value: { lat: form.lat, lng: form.lng } };
 }
 
+const DEFAULT_EVENT_HOURS = 3;
+const HOUR_MS = 3_600_000;
+
 export function emptyEvent(now: number): EventForm {
 	const start = jakartaInput(now);
 	return {
@@ -96,7 +99,7 @@ export function emptyEvent(now: number): EventForm {
 		radiusM: 500,
 		multiplier: 1.5,
 		startsAt: start,
-		endsAt: start
+		endsAt: jakartaInput(now + DEFAULT_EVENT_HOURS * HOUR_MS)
 	};
 }
 

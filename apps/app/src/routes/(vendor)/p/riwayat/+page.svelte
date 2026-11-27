@@ -38,7 +38,7 @@
 			alert
 		/>
 	{:else}
-		{#if !history.todayAnswered}
+		{#if !history.todayAnswered || history.outcome === 'saved'}
 			<DayOutcomeCard
 				status={history.outcome}
 				onanswer={(outcome: DayOutcome) => void history.answerToday(outcome)}

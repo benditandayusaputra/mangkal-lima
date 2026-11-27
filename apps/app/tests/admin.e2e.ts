@@ -2,6 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import messages from '../src/lib/i18n/id.json' with { type: 'json' };
 import { ADMIN, COMPANION, SUPERADMIN, mockAuthApi } from './auth-api-mock';
+import { problem } from './vendor-api-mock';
 
 const BLOCKING_IMPACTS = new Set(['serious', 'critical']);
 const ADMIN_ROUTES = [
@@ -44,7 +45,9 @@ test('/admin/analisis in the dark theme has no serious or critical axe violation
 test('the summary shows metrics and job status', { tag: '@smoke' }, async ({ page }) => {
 	await mockAuthApi(page, ADMIN);
 	await page.goto('/admin');
-	await expect(page.getByText(messages['admin.metrics.activeVendors'])).toBeVisible();
+	await expect(
+		page.getByText(messages['admin.metrics.activeVendors'], { exact: true })
+	).toBeVisible();
 	await expect(
 		page.getByRole('rowheader', { name: messages['admin.jobs.name.DAILY_PLAN'] })
 	).toBeVisible();
@@ -56,6 +59,27 @@ test('companions cannot open the admin area', async ({ page }) => {
 	await mockAuthApi(page, COMPANION);
 	await page.goto('/admin');
 	await page.waitForURL('**/pendamping');
+});
+
+test('deleting an event says so, and a failed delete is reported', async ({ page }) => {
+	const auth = await mockAuthApi(page, ADMIN);
+	await page.goto('/admin/acara');
+	await page.getByRole('button', { name: messages['admin.action.delete'] }).first().click();
+	await page.getByRole('button', { name: messages['admin.action.yesDelete'] }).click();
+	await expect(page.getByText(messages['admin.action.deleted'])).toBeVisible();
+	expect(
+		auth.calls.some((call) => call.method === 'DELETE' && call.path.includes('/events/'))
+	).toBe(true);
+
+	await page.route('**/api/v1/admin/events/*', (route) =>
+		route.request().method() === 'DELETE'
+			? route.fulfill(problem(500, 'UNEXPECTED'))
+			: route.fallback()
+	);
+	await page.getByRole('button', { name: messages['admin.action.delete'] }).first().click();
+	await page.getByRole('button', { name: messages['admin.action.yesDelete'] }).click();
+	await expect(page.getByRole('alert')).toHaveText(messages['errors.generic']);
+	await expect(page.getByText(messages['admin.action.deleted'])).toHaveCount(0);
 });
 
 test('a new event is saved with Jakarta times', { tag: '@smoke' }, async ({ page }) => {

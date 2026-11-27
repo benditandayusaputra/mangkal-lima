@@ -16,6 +16,13 @@ import { shiftWeek, weekOf } from './week';
 
 const TEBET = { lat: -6.2297, lng: 106.8532 };
 
+describe('emptyEvent', () => {
+	it('ends three hours after it starts so the form is valid as soon as it has a name and place', () => {
+		const form = emptyEvent(Date.parse('2026-11-25T01:00:00Z'));
+		expect([form.startsAt, form.endsAt]).toEqual(['2026-11-25T08:00', '2026-11-25T11:00']);
+	});
+});
+
 describe('Jakarta date inputs', () => {
 	it('round trips an instant through the datetime-local value', () => {
 		expect(jakartaInput('2026-11-25T09:30:00Z')).toBe('2026-11-25T16:30');

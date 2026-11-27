@@ -35,6 +35,11 @@ export function createHomeMap(options: HomeMapOptions): HomeMapView {
 	map.addControl(
 		new AttributionControl({ compact: true, customAttribution: [...options.attributions] })
 	);
+	map.once('load', () => {
+		options.container
+			.querySelector('.maplibregl-ctrl-attrib')
+			?.classList.remove('maplibregl-compact-show');
+	});
 	map.addControl(new NavigationControl({ showCompass: false }), 'bottom-right');
 	map.on('moveend', (event) => {
 		if (!('originalEvent' in event) || event.originalEvent === undefined) return;

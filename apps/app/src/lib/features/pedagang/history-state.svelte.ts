@@ -36,6 +36,7 @@ export class HistoryState {
 		this.outcome = 'busy';
 		try {
 			await recordDayOutcome(this.today, outcome);
+			this.days = this.days.map((day) => (day.date === this.today ? { ...day, outcome } : day));
 			this.outcome = 'saved';
 		} catch {
 			this.outcome = 'failed';
