@@ -33,17 +33,19 @@ export class PetaState {
 
 	async init(): Promise<void> {
 		this.metaStatus = 'loading';
+		const heat = this.loadHeat();
 		try {
 			const meta = await fetchMeta();
 			this.meta = meta;
 			this.metaStatus = 'ready';
 			if (!meta.products.includes(this.filter.product)) {
 				this.filter = { ...this.filter, product: meta.products[0] ?? DEFAULT_PRODUCT };
+				await this.loadHeat();
 			}
-			await this.loadHeat();
 		} catch {
 			this.metaStatus = 'error';
 		}
+		await heat;
 	}
 
 	setProduct(product: ProductType): void {

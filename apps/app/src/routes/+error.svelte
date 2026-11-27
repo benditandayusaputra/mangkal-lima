@@ -18,11 +18,23 @@
 <SiteHeader />
 <main id="main" tabindex="-1" class="mx-auto flex max-w-3xl flex-col gap-4 px-5 pt-12 pb-20">
 	<h1 class="text-heading">{title}</h1>
-	<a
-		href={resolve('/(public)')}
-		class="flex min-h-11 items-center gap-1.5 self-start font-bold text-brand"
-	>
-		<Icon name="chevronLeft" size="md" />
-		{t('nav.home')}
-	</a>
+	<p class="text-lead text-ink-muted">
+		{page.status === NOT_FOUND ? t('errors.pageNotFoundBody') : t('errors.genericBody')}
+	</p>
+	<div class="flex flex-col gap-3 sm:flex-row">
+		<a
+			href={resolve('/(public)')}
+			class="flex min-h-12 items-center justify-center gap-2 rounded-button bg-brand px-5 font-bold text-on-brand no-underline"
+		>
+			<Icon name="home" size="md" />
+			{t('nav.home')}
+		</a>
+		<a
+			href={resolve('/(public)/peta')}
+			class="flex min-h-12 items-center justify-center gap-2 rounded-button border-[1.5px] border-line px-5 font-bold text-ink no-underline"
+		>
+			<Icon name="map" size="md" />
+			{t('errors.openMap')}
+		</a>
+	</div>
 </main>

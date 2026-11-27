@@ -20,6 +20,7 @@ const MAIN_LAYER = 'route-main';
 const LINE_WIDTH = 4;
 const BACKUP_MARK = 'C';
 const FIT_PADDING = 48;
+const FIT_MAX_ZOOM = 15;
 const FOCUS_ZOOM = 16;
 
 const PIN =
@@ -100,7 +101,7 @@ function fit(map: MapLibreMap, stops: readonly PlanStop[]): void {
 	if (stops.length === 0) return;
 	const bounds = new LngLatBounds();
 	for (const stop of stops) bounds.extend([stop.lng, stop.lat]);
-	map.fitBounds(bounds, { padding: FIT_PADDING, animate: false });
+	map.fitBounds(bounds, { padding: FIT_PADDING, maxZoom: FIT_MAX_ZOOM, animate: false });
 }
 
 function baseMap(options: RouteMapOptions): MapLibreMap {
