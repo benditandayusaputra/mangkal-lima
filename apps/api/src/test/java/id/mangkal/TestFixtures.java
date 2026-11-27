@@ -66,7 +66,7 @@ public final class TestFixtures {
                 insert into stop_points (id, kind, label, geom, cell, sheltered, source)
                 values (:id, 'JALAN_LINGKUNGAN', :label, ST_SetSRID(ST_MakePoint(:lng, :lat), 4326)::geography, :cell,
                         false, 'OSM')
-                on conflict do nothing
+                on conflict (id) do update set active = true
                 """)
                 .param("id", stableId("stop", cell))
                 .param("label", "Gang " + Long.toHexString(cell).substring(9))

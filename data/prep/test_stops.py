@@ -13,8 +13,8 @@ def lnglat(x: float, y: float) -> shapely.Point:
     return ORIGIN.to_lnglat(shapely.Point(x, y))
 
 
-def poi(name: str, x: float, y: float) -> RawPoi:
-    return RawPoi(f'node/{name}', name, 'SEKOLAH', '', lnglat(x, y))
+def poi(name: str, x: float, y: float, source: str = 'OSM') -> RawPoi:
+    return RawPoi(source, f'{source}/{name}', name, 'SEKOLAH', '', lnglat(x, y))
 
 
 def road(way_id: int, name: str, start: tuple[float, float], end: tuple[float, float]) -> Road:
@@ -37,6 +37,11 @@ class StopRulesTest(unittest.TestCase):
     def test_label_uses_the_nearest_named_landmark(self):
         stops = self.build([road(1, 'Gang Mawar', (0, 0), (60, 0))], [poi('SD Tebet 01', 30, 10)])
         self.assertEqual([stop.label for stop in stops], ['depan SD Tebet 01'])
+
+    def test_osm_landmark_is_preferred_over_a_closer_overture_one(self):
+        pois = [poi('Warung Baung', 30, 2, 'OVERTURE'), poi('Masjid Al Ikhlas', 30, 60)]
+        stops = self.build([road(1, 'Gang Mawar', (0, 0), (60, 0))], pois)
+        self.assertEqual([stop.label for stop in stops], ['dekat Masjid Al Ikhlas'])
 
     def test_far_landmark_falls_back_to_the_road_name(self):
         stops = self.build([road(1, 'Gang Mawar', (0, 0), (60, 0))], [poi('SD Tebet 01', 30, 100)])

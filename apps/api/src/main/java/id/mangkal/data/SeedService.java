@@ -4,6 +4,7 @@ import id.mangkal.common.CsvRow;
 import id.mangkal.geo.GeoPoint;
 import id.mangkal.geo.H3Grid;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDate;
 import java.util.HashMap;
@@ -54,6 +55,10 @@ public class SeedService {
 
     @Transactional
     public int loadPois(Path file) {
+        if (!Files.isRegularFile(file)) {
+            return 0;
+        }
+        jdbc.sql(SeedSql.CLEAR_SEEDED_POIS).update();
         int loaded = writer.write(file, SeedSql.POIS, row -> {
             Map<String, Object> values = located(row);
             values.put("id", stableId("poi", row.required("source") + ":" + row.required("source_id")));
@@ -70,6 +75,10 @@ public class SeedService {
 
     @Transactional
     public int loadStopPoints(Path file) {
+        if (!Files.isRegularFile(file)) {
+            return 0;
+        }
+        jdbc.sql(SeedSql.RETIRE_SEEDED_STOPS).update();
         return writer.write(file, SeedSql.STOP_POINTS, row -> {
             Map<String, Object> values = located(row);
             values.put("id", stableId("stop", row.required("lat") + "," + row.required("lng")));

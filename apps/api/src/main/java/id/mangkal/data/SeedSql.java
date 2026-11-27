@@ -23,8 +23,12 @@ final class SeedSql {
             values (:id, :kind, :label, ST_SetSRID(ST_MakePoint(:lng, :lat), 4326)::geography, :cell,
                     :osmWayId, :sheltered, :capacity, 'OSM')
             on conflict (id) do update set kind = excluded.kind, label = excluded.label,
-                sheltered = excluded.sheltered, capacity = excluded.capacity
+                sheltered = excluded.sheltered, capacity = excluded.capacity, active = true
             """;
+
+    static final String CLEAR_SEEDED_POIS = "delete from pois where source <> 'ADMIN'";
+
+    static final String RETIRE_SEEDED_STOPS = "update stop_points set active = false where source = 'OSM' and active";
 
     static final String HOLIDAYS = """
             insert into holidays (day, name, kind) values (:day, :name, :kind)

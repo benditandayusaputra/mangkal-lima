@@ -6,6 +6,7 @@ import shapely
 
 from categories import CategoryRule, match
 
+OSM = 'OSM'
 SERVICE_AREA_NAME = 'Jakarta Selatan'
 SERVICE_AREA_LEVEL = '5'
 KELURAHAN_LEVEL = '7'
@@ -18,6 +19,7 @@ MAJOR_ROAD_TYPES = frozenset({
 
 @dataclass(frozen=True)
 class RawPoi:
+    source: str
     source_id: str
     name: str
     category: str
@@ -67,7 +69,7 @@ class OsmCollector:
         found = match(self.rules, tags)
         if found is None or point is None:
             return
-        self.data.pois.append(RawPoi(source_id, clean_name(tags), found.category, found.competes_with, point))
+        self.data.pois.append(RawPoi(OSM, source_id, clean_name(tags), found.category, found.competes_with, point))
 
     def node(self, node) -> None:
         if len(node.tags) == 0:

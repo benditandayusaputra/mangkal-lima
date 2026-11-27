@@ -36,7 +36,7 @@ Peta dan jadwal butuh sel H3, POI, dan titik singgah. CSV hasil pipeline sudah a
 
 Saat seed dengan `data_version` baru dimuat, skor dasar langsung dihitung ulang (sekitar satu menit). Jadwal hari ini untuk pedagang yang sudah terdaftar dibuat job pukul 04.30, atau dipicu admin lewat `POST /api/v1/admin/jobs/DAILY_PLANS`.
 
-Untuk membuat ulang seed dari OpenStreetMap (butuh Python 3, `osmium-tool`, dan paket di `data/prep/requirements.txt`):
+Untuk membuat ulang seed (butuh Python 3, `osmium-tool`, dan paket di `data/prep/requirements.txt`):
 
 ```bash
 pip install -r data/prep/requirements.txt
@@ -44,7 +44,7 @@ make -C data all
 make -C data test
 ```
 
-Langkahnya: unduh ekstrak Pulau Jawa dari Geofabrik, potong ke kotak Jakarta Selatan dengan `osmium extract`, lalu `data/prep/build_seed.py` membuat sel H3 wilayah layanan (ditambah sel penyangga 600 m yang ditandai `in_service_area=false` supaya POI di perbatasan tetap dihitung), POI dari tag OSM lewat `data/prep/category_map.csv`, dan titik singgah sesuai aturan PRD bagian 17. `holidays.csv` disalin dari SKB 3 Menteri Nomor 1497, 2, dan 5 Tahun 2025 (libur nasional dan cuti bersama 2026). Data peta © OpenStreetMap contributors, lisensi ODbL.
+Langkahnya: unduh ekstrak Pulau Jawa dari Geofabrik, potong ke kotak Jakarta Selatan dengan `osmium extract`, lalu `data/prep/build_seed.py` membuat sel H3 wilayah layanan (ditambah sel penyangga 600 m yang ditandai `in_service_area=false` supaya POI di perbatasan tetap dihitung), POI, dan titik singgah sesuai aturan PRD bagian 17. POI berasal dari tag OSM (`data/prep/category_map.csv`) dan tempat Overture rilis `2026-11-18.0` (`data/prep/fetch_overture.py`, kategori lewat `data/prep/category_map_overture.csv`, hanya yang `confidence` minimal 0,5 dan tidak tutup). Tempat Overture yang bersumber Foursquare disimpan dengan sumber `FSQ` dan ID Foursquare aslinya. Duplikat lintas sumber (kategori sama, jarak di bawah 30 m, nama mirip) dibuang dengan prioritas OSM, lalu Overture, lalu Foursquare. Label titik mengutamakan patokan dari OSM. Memuat seed baru mengganti semua POI hasil seed dan menonaktifkan titik OSM yang tidak ada lagi. `holidays.csv` disalin dari SKB 3 Menteri Nomor 1497, 2, dan 5 Tahun 2025 (libur nasional dan cuti bersama 2026). Data peta © OpenStreetMap contributors (ODbL), Overture Maps Foundation (CDLA Permissive 2.0), dan Foursquare Open Source Places (Apache 2.0).
 
 ## Pemeriksaan
 

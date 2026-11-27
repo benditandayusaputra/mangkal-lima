@@ -58,6 +58,42 @@ class SeedLoaderIntegrationTest extends PostgisContainerTest {
         assertThat(scored).isPositive();
     }
 
+    @Test
+    void reloadingReplacesSeededPoisAndRetiresOldStops() throws IOException {
+        long home = grid.cellOf(TestFixtures.TEBET);
+        GeoPoint center = grid.centerOf(home);
+        writeSeed(home, center);
+        seeds.loadCells(directory.resolve("cells.csv"));
+        seeds.loadPois(directory.resolve("pois.csv"));
+        seeds.loadStopPoints(directory.resolve("stop_points.csv"));
+        GeoPoint moved = new GeoPoint(center.lat() + 0.0003, center.lng());
+        Files.writeString(
+                directory.resolve("pois.csv"),
+                "source,source_id,name,category,competes_with,lat,lng\nOVERTURE,seed-test-new,Masjid Baru,IBADAH,,"
+                        + moved.lat() + "," + moved.lng() + "\n");
+        Files.writeString(
+                directory.resolve("stop_points.csv"),
+                "label,lat,lng\ndekat Masjid Baru," + moved.lat() + "," + moved.lng() + "\n");
+
+        seeds.loadPois(directory.resolve("pois.csv"));
+        seeds.loadStopPoints(directory.resolve("stop_points.csv"));
+        seeds.loadPois(directory.resolve("missing.csv"));
+
+        assertThat(count("select count(*) from pois where source_id = 'node/seed-test'"))
+                .isZero();
+        assertThat(count("select count(*) from pois where source_id = 'seed-test-new'"))
+                .isOne();
+        assertThat(count("select count(*) from stop_points where label = 'depan SD Tebet Barat 01' and active"))
+                .isZero();
+        assertThat(count("select count(*) from stop_points where label = 'dekat Masjid Baru' and active"))
+                .isOne();
+    }
+
+    private int count(String sql) {
+        Integer value = jdbc.sql(sql).query(Integer.class).single();
+        return value == null ? 0 : value;
+    }
+
     private void writeSeed(long home, GeoPoint center) throws IOException {
         String cells = grid.disk(home, 1).stream()
                 .map(cell -> grid.toHex(cell) + ",Tebet Barat,true")

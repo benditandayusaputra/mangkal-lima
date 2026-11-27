@@ -4,6 +4,7 @@ from dataclasses import dataclass
 import shapely
 from shapely.strtree import STRtree
 
+from dedupe import SOURCE_PRIORITY
 from geo import LocalProjection, cell_of
 
 FIRST_SAMPLE_METERS = 30.0
@@ -20,6 +21,7 @@ MAX_STOPS_PER_CELL = 5
 class Landmark:
     name: str
     point: shapely.Point
+    priority: int
 
 
 @dataclass(frozen=True)
@@ -43,7 +45,9 @@ class StopCandidate:
 
 def stop_context(projection: LocalProjection, pois, majors, service_cells) -> StopContext:
     poi_points = [projection.to_meters(poi.point) for poi in pois]
-    landmarks = [Landmark(poi.name, point) for poi, point in zip(pois, poi_points) if poi.name]
+    landmarks = [
+        Landmark(poi.name, point, SOURCE_PRIORITY[poi.source]) for poi, point in zip(pois, poi_points) if poi.name
+    ]
     return StopContext(
         projection=projection,
         poi_points=STRtree(poi_points),
@@ -67,7 +71,9 @@ def describe(point: shapely.Point, context: StopContext, road_name: str) -> str:
     nearby = context.landmark_points.query(point, predicate='dwithin', distance=LANDMARK_REACH_METERS)
     if len(nearby) == 0:
         return road_name
-    closest = min((context.landmarks[index] for index in nearby), key=lambda item: item.point.distance(point))
+    closest = min(
+        (context.landmarks[index] for index in nearby), key=lambda item: (item.priority, item.point.distance(point))
+    )
     prefix = 'depan' if closest.point.distance(point) <= FRONT_OF_METERS else 'dekat'
     return f'{prefix} {closest.name}'
 
