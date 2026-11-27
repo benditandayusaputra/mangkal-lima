@@ -26,15 +26,15 @@ class TemplateFactory {
         List<String> parameters = List.of(
                 nickname,
                 first.label(),
-                first.start(),
-                first.end(),
+                spoken(first.start()),
+                spoken(first.end()),
                 Integer.toString(plan.stops().size()));
         return build(
                 MessageTemplate.MORNING_PLAN, parameters, location(first), List.of(buttons.listen(), buttons.dayOff()));
     }
 
     OutgoingMessage.Template reminder(String nickname, PlannedStopTime next) {
-        List<String> parameters = List.of(nickname, next.label(), Jakarta.clockTime(next.startsAt()));
+        List<String> parameters = List.of(nickname, next.label(), spoken(Jakarta.clockTime(next.startsAt())));
         return build(
                 MessageTemplate.MOVE_REMINDER,
                 parameters,
@@ -44,8 +44,12 @@ class TemplateFactory {
 
     OutgoingMessage.Template changed(String nickname, PlanView plan, String reason) {
         PlanStopView next = plan.stops().get(0);
-        List<String> parameters = List.of(nickname, reason, next.label(), next.start());
+        List<String> parameters = List.of(nickname, reason, next.label(), spoken(next.start()));
         return build(MessageTemplate.PLAN_CHANGED, parameters, location(next), List.of(buttons.listen()));
+    }
+
+    static String spoken(String clockTime) {
+        return clockTime.replace(':', '.');
     }
 
     OutgoingMessage.Template loginLink(String nickname, String token) {
