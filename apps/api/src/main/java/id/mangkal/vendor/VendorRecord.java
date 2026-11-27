@@ -36,7 +36,7 @@ record VendorRecord(
                 pick(changes.workStart(), workStart),
                 pick(changes.workEnd(), workEnd),
                 pick(changes.workDays(), workDays),
-                changes.waPhone() == null ? waPhone : changes.waPhone(),
+                changes.isWaPhoneRemoved() ? null : changes.waPhone() == null ? waPhone : changes.waPhone(),
                 pick(changes.isSentToCompanion(), isSentToCompanion),
                 pick(changes.isReminderEnabled(), isReminderEnabled),
                 pick(changes.isTrialOptIn(), isTrialOptIn),

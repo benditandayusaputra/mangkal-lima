@@ -10,7 +10,7 @@
 	import {
 		editForm,
 		toUpdate,
-		validateEdit,
+		validate,
 		type VendorEditForm
 	} from '#lib/features/pendamping/vendor-form.ts';
 	import { t, type MessageKey } from '#lib/i18n/messages.ts';
@@ -24,7 +24,7 @@
 	let busy = $state(false);
 	let failure = $state<MessageKey>();
 	let alertBox = $state<HTMLParagraphElement>();
-	const errors = $derived(submitted && form ? validateEdit(form) : {});
+	const errors = $derived(submitted && form ? validate(form) : {});
 
 	async function refresh(): Promise<void> {
 		load = 'loading';
@@ -103,6 +103,20 @@
 				class="flex flex-col gap-4 rounded-card bg-surface p-5 shadow-card"
 			>
 				<h2 id="judul-jadwal" class="text-title">{t('companion.edit.schedule')}</h2>
+				<label class="flex cursor-pointer items-start gap-3">
+					<input
+						type="checkbox"
+						bind:checked={form.consentWhatsapp}
+						aria-describedby={errors.whatsapp ? 'setuju-wa-error' : undefined}
+						class="mt-1 size-6 flex-none accent-brand"
+					/>
+					<span>{t('companion.form.consentWhatsapp')}</span>
+				</label>
+				{#if errors.whatsapp}
+					<p id="setuju-wa-error" class="pl-9 text-sm font-bold text-danger">
+						{t(errors.whatsapp)}
+					</p>
+				{/if}
 				<label class="flex cursor-pointer items-start gap-3">
 					<input
 						type="checkbox"

@@ -18,6 +18,7 @@ record VendorChanges(
         @Nullable LocalTime workEnd,
         @Nullable Integer workDays,
         @Nullable String waPhone,
+        boolean isWaPhoneRemoved,
         @Nullable Boolean isSentToCompanion,
         @Nullable Boolean isReminderEnabled,
         @Nullable Boolean isTrialOptIn) {
@@ -33,6 +34,7 @@ record VendorChanges(
                 time(request.workEnd()),
                 request.workDays() == null ? null : WorkDays.toMask(request.workDays()),
                 request.waPhone(),
+                Boolean.TRUE.equals(request.removeWaPhone()),
                 request.sendToCompanion(),
                 request.remindersEnabled(),
                 request.trialOptIn());
@@ -49,6 +51,7 @@ record VendorChanges(
                 time(request.workEnd()),
                 request.workDays() == null ? null : WorkDays.toMask(request.workDays()),
                 null,
+                false,
                 null,
                 request.remindersEnabled(),
                 request.trialOptIn());

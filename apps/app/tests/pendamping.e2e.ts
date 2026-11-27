@@ -139,13 +139,27 @@ test('a companion edits the vendor settings', async ({ page }) => {
 	});
 });
 
-test('a saved WhatsApp number cannot be blanked', async ({ page }) => {
+test('a companion removes the WhatsApp number and consent', async ({ page }) => {
 	const auth = await mockAuthApi(page, COMPANION);
 	await page.goto(`/pendamping/${DARTO_ID}/ubah`);
+	await expect(page.getByLabel(messages['companion.form.consentWhatsapp'])).toBeChecked();
 	await page.getByLabel(messages['companion.form.phone']).fill('');
+	await page.getByLabel(messages['companion.form.consentWhatsapp']).uncheck();
+	await page.getByRole('button', { name: messages['companion.edit.submit'] }).click();
+
+	await expect(page.getByText(messages['companion.edit.saved'])).toBeVisible();
+	const sent = auth.calls.find((call) => call.method === 'PATCH');
+	expect(sent?.body).toMatchObject({ removeWaPhone: true, consentWhatsapp: false });
+	expect(sent?.body).not.toHaveProperty('waPhone');
+});
+
+test('a kept number still needs WhatsApp consent', async ({ page }) => {
+	const auth = await mockAuthApi(page, COMPANION);
+	await page.goto(`/pendamping/${DARTO_ID}/ubah`);
+	await page.getByLabel(messages['companion.form.consentWhatsapp']).uncheck();
 	await page.getByRole('button', { name: messages['companion.edit.submit'] }).click();
 	await expect(page.getByRole('alert')).toHaveText(messages['errors.validationFailed']);
-	await expect(page.getByText(messages['companion.form.error.phoneKept'])).toBeVisible();
+	await expect(page.getByText(messages['companion.form.error.whatsapp'])).toBeVisible();
 	expect(auth.calls.some((call) => call.method === 'PATCH')).toBe(false);
 });
 

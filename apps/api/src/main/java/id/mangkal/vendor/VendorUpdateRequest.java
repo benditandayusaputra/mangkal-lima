@@ -23,4 +23,6 @@ public record VendorUpdateRequest(
         @Nullable @Pattern(regexp = Patterns.PHONE_E164) String waPhone,
         @Nullable Boolean sendToCompanion,
         @Nullable Boolean remindersEnabled,
-        @Nullable Boolean trialOptIn) {}
+        @Nullable Boolean trialOptIn,
+        @Nullable Boolean removeWaPhone,
+        @Nullable Boolean consentWhatsapp) {}

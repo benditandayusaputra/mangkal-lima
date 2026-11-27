@@ -27,7 +27,7 @@ export interface VendorForm {
 export interface VendorEditForm extends VendorForm {
 	remindersEnabled: boolean;
 	trialOptIn: boolean;
-	keepPhone: boolean;
+	hadPhone: boolean;
 }
 
 export type FormField =
@@ -142,26 +142,24 @@ export function editForm(vendor: VendorDetail): VendorEditForm {
 		phone: vendor.waPhone ?? '',
 		sendToCompanion: vendor.sendToCompanion,
 		consentData: true,
-		consentWhatsapp: true,
+		consentWhatsapp: vendor.consentWhatsapp,
 		consentPilot: false,
 		remindersEnabled: vendor.remindersEnabled,
 		trialOptIn: vendor.trialOptIn,
-		keepPhone: vendor.waPhone != null
+		hadPhone: vendor.waPhone != null
 	};
 }
 
-export function validateEdit(form: VendorEditForm): FormErrors {
-	const errors = validate(form);
-	if (form.keepPhone && normalizePhone(form.phone) === undefined) {
-		errors.phone = 'companion.form.error.phoneKept';
-	}
-	return errors;
-}
-
 export function toUpdate(form: VendorEditForm): VendorUpdate | undefined {
-	const fields = profile(form, validateEdit(form));
+	const fields = profile(form, validate(form));
 	if (fields === undefined) return undefined;
-	return { ...fields, remindersEnabled: form.remindersEnabled, trialOptIn: form.trialOptIn };
+	return {
+		...fields,
+		removeWaPhone: form.hadPhone && fields.waPhone === undefined,
+		consentWhatsapp: form.consentWhatsapp,
+		remindersEnabled: form.remindersEnabled,
+		trialOptIn: form.trialOptIn
+	};
 }
 
 export function toRegistration(form: VendorForm): VendorRegistration | undefined {

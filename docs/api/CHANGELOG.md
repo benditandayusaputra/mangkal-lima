@@ -2,6 +2,8 @@
 
 ## 2026-11-27
 
+- Tambahan (tidak memecah): `VendorUpdateRequest` (`PATCH /api/v1/companion/vendors/{id}`) kini menerima `removeWaPhone` untuk menghapus nomor WhatsApp dan `consentWhatsapp` untuk memberi atau mencabut persetujuan WhatsApp. Mengirim `waPhone` bersama `removeWaPhone: true` ditolak `422`. Perubahan persetujuan dicatat di audit log.
+- Tambahan (tidak memecah): `VendorDetail` kini memuat `consentWhatsapp` (wajib).
 - Tambahan (tidak memecah): `PartnerView` kini memuat `sheltered` (wajib) dan `capacity` (opsional), sehingga formulir ubah titik mitra tidak lagi mengosongkan keduanya.
 
 ## 2026-11-26

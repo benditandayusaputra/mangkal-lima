@@ -15,6 +15,7 @@
       "lng": 106.8532
     },
     "waPhone": "+6281234567890",
+    "consentWhatsapp": true,
     "workStart": "06:00",
     "workEnd": "17:00",
     "workDays": [

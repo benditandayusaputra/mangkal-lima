@@ -3661,6 +3661,9 @@
           "ageGroup" : {
             "$ref" : "#/components/schemas/AgeGroup"
           },
+          "consentWhatsapp" : {
+            "type" : "boolean"
+          },
           "hasPasskey" : {
             "type" : "boolean"
           },
@@ -3709,7 +3712,7 @@
             "type" : "string"
           }
         },
-        "required" : [ "ageGroup", "hasPasskey", "home", "id", "nickname", "product", "remindersEnabled", "sendToCompanion", "status", "trialOptIn", "vehicle", "workDays", "workEnd", "workStart" ]
+        "required" : [ "ageGroup", "consentWhatsapp", "hasPasskey", "home", "id", "nickname", "product", "remindersEnabled", "sendToCompanion", "status", "trialOptIn", "vehicle", "workDays", "workEnd", "workStart" ]
       },
       "VendorRegistrationRequest" : {
         "type" : "object",
@@ -3875,6 +3878,9 @@
           "ageGroup" : {
             "$ref" : "#/components/schemas/AgeGroup"
           },
+          "consentWhatsapp" : {
+            "type" : "boolean"
+          },
           "home" : {
             "$ref" : "#/components/schemas/GeoPoint"
           },
@@ -3887,6 +3893,9 @@
             "$ref" : "#/components/schemas/ProductType"
           },
           "remindersEnabled" : {
+            "type" : "boolean"
+          },
+          "removeWaPhone" : {
             "type" : "boolean"
           },
           "sendToCompanion" : {

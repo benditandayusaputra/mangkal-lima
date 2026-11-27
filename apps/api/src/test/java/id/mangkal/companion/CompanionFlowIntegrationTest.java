@@ -1,9 +1,11 @@
 package id.mangkal.companion;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.hamcrest.Matchers.nullValue;
 import static org.hamcrest.Matchers.startsWith;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -91,6 +93,43 @@ class CompanionFlowIntegrationTest extends PostgisContainerTest {
     }
 
     @Test
+    void companionAddsThenRemovesWhatsappNumberAndConsent() throws Exception {
+        Cookie companion = registerCompanion();
+        String vendorId = registerVendor(companion, "Bu Sumi");
+        mvc.perform(get("/api/v1/companion/vendors/" + vendorId).cookie(companion))
+                .andExpect(jsonPath("$.consentWhatsapp").value(false));
+
+        updateVendor(companion, vendorId, "{\"waPhone\":\"+6281234567890\",\"consentWhatsapp\":true}")
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.waPhone").value("+6281234567890"))
+                .andExpect(jsonPath("$.consentWhatsapp").value(true));
+
+        updateVendor(companion, vendorId, "{\"removeWaPhone\":true,\"consentWhatsapp\":false}")
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.waPhone").value(nullValue()))
+                .andExpect(jsonPath("$.consentWhatsapp").value(false));
+
+        Integer revoked = jdbc.sql("""
+                        select count(*) from consents
+                        where vendor_id = :vendor and kind = 'WHATSAPP' and revoked_at is not null
+                        """)
+                .param("vendor", UUID.fromString(vendorId))
+                .query(Integer.class)
+                .single();
+        assertThat(revoked).isEqualTo(1);
+    }
+
+    @Test
+    void replacingAndRemovingTheNumberAtOnceIsRejected() throws Exception {
+        Cookie companion = registerCompanion();
+        String vendorId = registerVendor(companion, "Pak Udin");
+
+        updateVendor(companion, vendorId, "{\"waPhone\":\"+6281234567890\",\"removeWaPhone\":true}")
+                .andExpect(status().isUnprocessableContent())
+                .andExpect(jsonPath("$.errors[0].field").value("removeWaPhone"));
+    }
+
+    @Test
     void EC_01_HomeOutsideServiceAreaIsRejected() throws Exception {
         Cookie companion = registerCompanion();
 
@@ -153,6 +192,15 @@ class CompanionFlowIntegrationTest extends PostgisContainerTest {
                                 "{\"email\":\"umum@mangkal.id\",\"password\":\"1234567890\",\"displayName\":\"Rina\"}"))
                 .andExpect(status().isUnprocessableContent())
                 .andExpect(jsonPath("$.errors[0].field").value("password"));
+    }
+
+    private ResultActions updateVendor(Cookie companion, String vendorId, String json) throws Exception {
+        return mvc.perform(patch("/api/v1/companion/vendors/" + vendorId)
+                .with(csrf())
+                .with(uniqueClientAddress())
+                .cookie(companion)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(json));
     }
 
     private ResultActions consume(String token) throws Exception {

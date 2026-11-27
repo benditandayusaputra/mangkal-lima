@@ -19,6 +19,7 @@ public record VendorDetail(
         String workEnd,
         List<DayOfWeek> workDays,
         @Nullable String waPhone,
+        boolean consentWhatsapp,
         boolean sendToCompanion,
         boolean remindersEnabled,
         boolean trialOptIn,

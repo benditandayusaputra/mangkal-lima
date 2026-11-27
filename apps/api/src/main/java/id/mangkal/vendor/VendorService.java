@@ -67,13 +67,16 @@ public class VendorService {
             vendors.linkCompanion(companionId, vendor.id());
             audit.record(AuditEntry.of(companionId, "VENDOR_REGISTERED", "vendors", vendor.id()));
         }
-        return VendorViews.detail(vendor, false);
+        return VendorViews.detail(vendor, false, spec.consents().isWhatsapp() && spec.waPhone() != null);
     }
 
     @Transactional(readOnly = true)
     public VendorDetail detail(UUID vendorId) {
         VendorRecord vendor = require(vendorId);
-        return VendorViews.detail(vendor, vendor.userId() != null && passkeys.hasPasskey(vendor.userId()));
+        return VendorViews.detail(
+                vendor,
+                vendor.userId() != null && passkeys.hasPasskey(vendor.userId()),
+                vendors.hasConsent(vendorId, WHATSAPP));
     }
 
     @Transactional(readOnly = true)
@@ -82,9 +85,29 @@ public class VendorService {
     }
 
     @Transactional
-    public VendorDetail update(UUID vendorId, VendorUpdateRequest request) {
+    public VendorDetail update(UUID vendorId, VendorUpdateRequest request, UUID actorId) {
+        if (Boolean.TRUE.equals(request.removeWaPhone()) && request.waPhone() != null) {
+            throw ApiException.invalid("removeWaPhone", "Pilih salah satu: ganti nomor atau hapus nomor");
+        }
         apply(require(vendorId), VendorChanges.of(request));
+        if (request.consentWhatsapp() != null) {
+            changeWhatsappConsent(vendorId, request.consentWhatsapp(), actorId);
+        }
         return detail(vendorId);
+    }
+
+    private void changeWhatsappConsent(UUID vendorId, boolean isGiven, UUID actorId) {
+        if (isGiven == vendors.hasConsent(vendorId, WHATSAPP)) {
+            return;
+        }
+        OffsetDateTime now = Jakarta.now(clock);
+        if (isGiven) {
+            vendors.grantConsent(vendorId, WHATSAPP, actorId, now);
+        } else {
+            vendors.revokeConsent(vendorId, WHATSAPP, now);
+        }
+        String action = isGiven ? "WHATSAPP_CONSENT_GRANTED" : "WHATSAPP_CONSENT_REVOKED";
+        audit.record(AuditEntry.of(actorId, action, "vendors", vendorId));
     }
 
     @Transactional

@@ -7,7 +7,7 @@ final class VendorViews {
 
     private VendorViews() {}
 
-    static VendorDetail detail(VendorRecord vendor, boolean hasPasskey) {
+    static VendorDetail detail(VendorRecord vendor, boolean hasPasskey, boolean consentWhatsapp) {
         return new VendorDetail(
                 vendor.id(),
                 vendor.nickname(),
@@ -19,6 +19,7 @@ final class VendorViews {
                 Jakarta.clockTime(vendor.workEnd()),
                 WorkDays.fromMask(vendor.workDays()),
                 vendor.waPhone(),
+                consentWhatsapp,
                 vendor.isSentToCompanion(),
                 vendor.isReminderEnabled(),
                 vendor.isTrialOptIn(),

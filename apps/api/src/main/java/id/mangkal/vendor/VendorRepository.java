@@ -128,6 +128,15 @@ class VendorRepository {
                 .update();
     }
 
+    void revokeConsent(UUID vendorId, String kind, OffsetDateTime at) {
+        jdbc.sql(
+                        "update consents set revoked_at = :at where vendor_id = :vendor and kind = :kind and revoked_at is null")
+                .param("vendor", vendorId)
+                .param("kind", kind)
+                .param("at", at)
+                .update();
+    }
+
     boolean hasConsent(UUID vendorId, String kind) {
         return jdbc.sql("""
                         select exists (select 1 from consents where vendor_id = :vendor and kind = :kind

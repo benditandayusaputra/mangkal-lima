@@ -67,7 +67,7 @@ class CompanionService {
 
     VendorDetail update(UUID companionId, UUID vendorId, VendorUpdateRequest request) {
         vendors.requireCompanionOf(companionId, vendorId);
-        return vendors.update(vendorId, request);
+        return vendors.update(vendorId, request, companionId);
     }
 
     void delete(UUID companionId, UUID vendorId) {

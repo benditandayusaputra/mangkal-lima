@@ -1489,6 +1489,7 @@ export interface components {
         VehicleType: "GEROBAK" | "SEPEDA" | "MOTOR";
         VendorDetail: {
             ageGroup: components["schemas"]["AgeGroup"];
+            consentWhatsapp: boolean;
             hasPasskey: boolean;
             home: components["schemas"]["GeoPoint"];
             /** Format: uuid */
@@ -1553,10 +1554,12 @@ export interface components {
         };
         VendorUpdateRequest: {
             ageGroup?: components["schemas"]["AgeGroup"];
+            consentWhatsapp?: boolean;
             home?: components["schemas"]["GeoPoint"];
             nickname?: string;
             product?: components["schemas"]["ProductType"];
             remindersEnabled?: boolean;
+            removeWaPhone?: boolean;
             sendToCompanion?: boolean;
             trialOptIn?: boolean;
             vehicle?: components["schemas"]["VehicleType"];

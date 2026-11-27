@@ -8,7 +8,6 @@ import {
 	toRegistration,
 	toUpdate,
 	validate,
-	validateEdit,
 	type VendorForm
 } from './vendor-form';
 
@@ -102,16 +101,24 @@ describe('editing a vendor', () => {
 			workEnd: vendor.workEnd,
 			workDays: vendor.workDays,
 			waPhone: vendor.waPhone,
+			removeWaPhone: false,
+			consentWhatsapp: true,
 			sendToCompanion: vendor.sendToCompanion,
 			remindersEnabled: vendor.remindersEnabled,
 			trialOptIn: vendor.trialOptIn
 		});
 	});
 
-	it('refuses to blank a saved number because the API cannot clear it', () => {
-		const form = { ...editForm(vendor), phone: '' };
-		expect(validateEdit(form).phone).toBe('companion.form.error.phoneKept');
+	it('asks the API to remove a number that was cleared', () => {
+		const form = { ...editForm(vendor), phone: '', consentWhatsapp: false };
+		expect(toUpdate(form)).toMatchObject({ removeWaPhone: true, consentWhatsapp: false });
+		expect(toUpdate(form)?.waPhone).toBeUndefined();
+		expect(toUpdate({ ...form, hadPhone: false })?.removeWaPhone).toBe(false);
+	});
+
+	it('keeps asking for WhatsApp consent while a number is kept', () => {
+		const form = { ...editForm(vendor), consentWhatsapp: false };
+		expect(validate(form).whatsapp).toBe('companion.form.error.whatsapp');
 		expect(toUpdate(form)).toBeUndefined();
-		expect(validateEdit({ ...editForm({ ...vendor, waPhone: undefined }), phone: '' })).toEqual({});
 	});
 });
