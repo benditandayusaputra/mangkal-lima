@@ -1,10 +1,11 @@
 import { jakartaClock } from '#lib/features/pedagang/format.ts';
-import { mainStops, timeStops } from '#lib/features/pedagang/timeline.ts';
+import { mainStops, timeStops, type TimedStop } from '#lib/features/pedagang/timeline.ts';
 import type { Plan } from '#lib/features/pedagang/vendor-api.ts';
 import type { SimClockTarget } from './sim-api';
 
 const MORNING_LABEL = '05.00';
 const REMINDER_LEAD_MS = 900_000;
+const DAY_CLOSE_MS = 1_800_000;
 
 export interface ClockStep {
 	readonly target: SimClockTarget;
@@ -25,6 +26,17 @@ function step(target: SimClockTarget, at: number | undefined, enabled: boolean):
 	return { target, at: at === undefined ? undefined : jakartaClock(at), enabled };
 }
 
+function nextStopEnd(stops: readonly TimedStop[], now: number): number | undefined {
+	const lastEnd = stops.at(-1)?.endsAt;
+	const dayClose = lastEnd === undefined ? undefined : lastEnd + DAY_CLOSE_MS;
+	return (
+		firstAfter(
+			stops.map((stop) => stop.endsAt),
+			now
+		) ?? dayClose
+	);
+}
+
 export function clockSteps(
 	plan: Plan | undefined,
 	simClock: string | undefined,
@@ -36,10 +48,7 @@ export function clockSteps(
 		stops.slice(1).map((stop) => stop.startsAt - REMINDER_LEAD_MS),
 		now
 	);
-	const stopEnd = firstAfter(
-		stops.map((stop) => stop.endsAt),
-		now
-	);
+	const stopEnd = nextStopEnd(stops, now);
 	const open = !dayFinished;
 	const unknown = plan === undefined;
 	const beforeMorning = simClock === undefined || jakartaClock(now) < MORNING_LABEL;

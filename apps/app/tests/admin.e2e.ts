@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import messages from '../src/lib/i18n/id.json' with { type: 'json' };
-import { ADMIN, COMPANION, mockAuthApi } from './auth-api-mock';
+import { ADMIN, COMPANION, SUPERADMIN, mockAuthApi } from './auth-api-mock';
 
 const BLOCKING_IMPACTS = new Set(['serious', 'critical']);
 const ADMIN_ROUTES = [
@@ -45,7 +45,9 @@ test('the summary shows metrics and job status', { tag: '@smoke' }, async ({ pag
 	await mockAuthApi(page, ADMIN);
 	await page.goto('/admin');
 	await expect(page.getByText(messages['admin.metrics.activeVendors'])).toBeVisible();
-	await expect(page.getByRole('rowheader', { name: 'DailyPlanJob' })).toBeVisible();
+	await expect(
+		page.getByRole('rowheader', { name: messages['admin.jobs.name.DAILY_PLAN'] })
+	).toBeVisible();
 	await page.getByRole('button', { name: messages['admin.replan.submit'] }).click();
 	await expect(page.getByText('18 jadwal masuk antrean.')).toBeVisible();
 });
@@ -135,6 +137,60 @@ test('missed stops get a follow-up and the week can be snapshotted', async ({ pa
 		'href',
 		/\/api\/v1\/admin\/analysis\/reports\/.+\.csv$/
 	);
+});
+
+test('/admin/akun has no serious or critical axe violations', async ({ page }) => {
+	await mockAuthApi(page, SUPERADMIN);
+	await page.goto('/admin/akun');
+	await expect(page.getByRole('rowheader', { name: /Sari Admin/ })).toBeVisible();
+	await expectNoBlockingViolations(page);
+});
+
+test('a superadmin creates an admin account', { tag: '@smoke' }, async ({ page }) => {
+	const auth = await mockAuthApi(page, SUPERADMIN);
+	await page.goto('/admin');
+	await page.getByRole('link', { name: messages['admin.nav.users'] }).click();
+	await page.getByRole('button', { name: messages['admin.users.add'] }).click();
+	await page.getByLabel(messages['admin.users.name']).fill('Budi Admin');
+	await page.getByLabel(messages['admin.users.email']).fill('Budi@Mangkal.id');
+	await page.getByLabel(messages['admin.users.password']).fill('pendek');
+	await page.getByRole('button', { name: messages['admin.action.save'] }).click();
+	await expect(page.getByRole('alert')).toHaveText(messages['admin.users.error.password']);
+
+	await page.getByLabel(messages['admin.users.password']).fill('sandi-awal-budi-2026');
+	await page.getByRole('button', { name: messages['admin.action.save'] }).click();
+	await expect(page.getByText(messages['admin.users.created'])).toBeVisible();
+	const sent = auth.calls.find((call) => call.method === 'POST' && call.path.endsWith('/users'));
+	expect(sent?.body).toEqual({
+		displayName: 'Budi Admin',
+		email: 'budi@mangkal.id',
+		password: 'sandi-awal-budi-2026',
+		role: 'ADMIN'
+	});
+
+	await page.getByRole('button', { name: `${messages['admin.users.disable']} Sari Admin` }).click();
+	await expect(page.getByText(messages['admin.users.disabledDone'])).toBeVisible();
+	expect(auth.calls.find((call) => call.method === 'PATCH')?.body).toEqual({ disabled: true });
+});
+
+test('admins without the superadmin role do not see account management', async ({ page }) => {
+	await mockAuthApi(page, ADMIN);
+	await page.goto('/admin');
+	await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+	await expect(page.getByRole('link', { name: messages['admin.nav.users'] })).toHaveCount(0);
+	await page.goto('/admin/akun');
+	await page.waitForURL(/\/admin$/);
+});
+
+test('an admin starts the base score job by hand', async ({ page }) => {
+	const auth = await mockAuthApi(page, ADMIN);
+	await page.goto('/admin');
+	const job = messages['admin.jobs.run.BASE_SCORES'];
+	await page.getByRole('button', { name: `${messages['admin.jobs.start']} ${job}` }).click();
+	await expect(
+		page.getByText(messages['admin.jobs.started'].replace('{{job}}', job))
+	).toBeVisible();
+	expect(auth.calls.some((call) => call.path.endsWith('/admin/jobs/BASE_SCORES'))).toBe(true);
 });
 
 for (const path of ['/tentang-data', '/privasi']) {

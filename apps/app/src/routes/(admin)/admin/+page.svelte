@@ -2,13 +2,14 @@
 	import { onMount } from 'svelte';
 	import AdminCard from '#lib/features/admin/AdminCard.svelte';
 	import AdminHeading from '#lib/features/admin/AdminHeading.svelte';
+	import JobRunner from '#lib/features/admin/JobRunner.svelte';
 	import LoadBlock from '#lib/features/admin/LoadBlock.svelte';
 	import ReplanForm from '#lib/features/admin/ReplanForm.svelte';
 	import StatCard from '#lib/features/admin/StatCard.svelte';
 	import { fetchMetrics, type AdminMetrics } from '#lib/features/admin/admin-api.ts';
 	import { dateTime, decimal } from '#lib/features/admin/format.ts';
 	import type { PagedLoad } from '#lib/features/admin/paged.svelte.ts';
-	import { t } from '#lib/i18n/messages.ts';
+	import { messageOr, t } from '#lib/i18n/messages.ts';
 
 	let metrics = $state<AdminMetrics>();
 	let load = $state<PagedLoad>('loading');
@@ -71,8 +72,12 @@
 					<tbody>
 						{#each metrics.jobs as job (job.name)}
 							<tr class="border-t border-line-soft">
-								<th scope="row" class="py-2.5 pr-4 font-bold">{job.name}</th>
-								<td class="py-2.5 pr-4">{job.status}</td>
+								<th scope="row" class="py-2.5 pr-4 font-bold">
+									{messageOr(`admin.jobs.name.${job.name}`, job.name)}
+								</th>
+								<td class="py-2.5 pr-4">
+									{messageOr(`admin.jobs.status.${job.status}`, job.status)}
+								</td>
 								<td class="py-2.5 tabular-nums">
 									{job.lastRunAt ? dateTime(job.lastRunAt) : t('admin.jobs.never')}
 								</td>
@@ -85,4 +90,5 @@
 	{/if}
 </LoadBlock>
 
+<JobRunner onstarted={() => void refresh()} />
 <ReplanForm />

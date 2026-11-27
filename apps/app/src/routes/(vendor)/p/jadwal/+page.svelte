@@ -5,7 +5,8 @@
 	import PlanState from '#lib/features/pedagang/PlanState.svelte';
 	import StopTimeline from '#lib/features/pedagang/StopTimeline.svelte';
 	import { clockLabel, dayLabel } from '#lib/features/pedagang/format.ts';
-	import { backupStops, doneCount, timeStops } from '#lib/features/pedagang/timeline.ts';
+	import { mapsUrl } from '#lib/features/coba/chat.ts';
+	import { doneCount } from '#lib/features/pedagang/timeline.ts';
 	import { useVendorSession } from '#lib/features/pedagang/vendor-session.svelte.ts';
 	import { t } from '#lib/i18n/messages.ts';
 
@@ -15,7 +16,7 @@
 	const total = $derived(session.timed.length);
 	const done = $derived(doneCount(session.timed, session.now));
 	const lastEnd = $derived(session.timed.at(-1)?.stop.end);
-	const backup = $derived(session.plan ? timeStops(session.plan, backupStops(session.plan)) : []);
+	const backup = $derived(session.plan?.backupFirstStop ?? undefined);
 	const reportedValue = (stopId: string) => session.reportedValue(stopId);
 </script>
 
@@ -67,21 +68,26 @@
 		<p class="flex items-start gap-2 text-[17px] text-ink-subtle">
 			<Icon name="shield" class="mt-1" />{t('vendor.plan.note')}
 		</p>
-		{#if backup.length > 0}
-			<section aria-labelledby="rute-cadangan" class="flex flex-col gap-3">
+		{#if backup}
+			<section
+				aria-labelledby="rute-cadangan"
+				class="flex flex-col gap-3 rounded-[22px] bg-surface p-5 shadow-card"
+			>
 				<div>
 					<h2 id="rute-cadangan" class="text-[23px] font-extrabold">
 						{t('vendor.plan.backupTitle')}
 					</h2>
 					<p class="text-lg text-ink-muted">{t('vendor.plan.backupHint')}</p>
 				</div>
-				<StopTimeline
-					label={t('vendor.plan.backupTitle')}
-					stops={backup}
-					now={session.now}
-					{reportedValue}
-					reportable={false}
-				/>
+				<p class="text-xl font-bold">{t('vendor.plan.backupFirst', { place: backup.label })}</p>
+				<a
+					href={mapsUrl(backup.lat, backup.lng)}
+					target="_blank"
+					rel="external noopener noreferrer"
+					class="flex min-h-14 items-center justify-center gap-2 rounded-button border-2 border-brand px-5 text-xl font-bold text-brand no-underline"
+				>
+					<Icon name="pin" size="md" />{t('vendor.plan.backupOpen')}
+				</a>
 			</section>
 		{/if}
 	{/if}

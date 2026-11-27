@@ -19,10 +19,6 @@ export function mainStops(plan: Plan): PlanStop[] {
 	return plan.stops.filter((stop) => stop.route === 'MAIN').sort((a, b) => a.seq - b.seq);
 }
 
-export function backupStops(plan: Plan): PlanStop[] {
-	return plan.stops.filter((stop) => stop.route === 'BACKUP').sort((a, b) => a.seq - b.seq);
-}
-
 export function timeStops(plan: Plan, stops: readonly PlanStop[] = mainStops(plan)): TimedStop[] {
 	let dayOffset = 0;
 	let previousStart = Number.NEGATIVE_INFINITY;

@@ -5,6 +5,7 @@ import type {
 	VehicleType,
 	WorkDay
 } from '#lib/features/pedagang/vendor-api.ts';
+import { isValidWorkRange } from '#lib/features/pedagang/work-hours.ts';
 import type { AgeGroup, VendorRegistration } from './companion-api';
 
 export interface VendorForm {
@@ -99,7 +100,7 @@ export function validate(form: VendorForm): FormErrors {
 	const errors: FormErrors = { ...choiceErrors(form), ...contactErrors(form) };
 	if (form.nickname.trim() === '') errors.nickname = 'companion.form.error.nickname';
 	if (form.workDays.length === 0) errors.days = 'companion.form.error.days';
-	if (form.workStart === form.workEnd) errors.hours = 'companion.form.error.hours';
+	if (!isValidWorkRange(form.workStart, form.workEnd)) errors.hours = 'companion.form.error.hours';
 	if (form.home === undefined) errors.home = 'companion.form.error.home';
 	return errors;
 }

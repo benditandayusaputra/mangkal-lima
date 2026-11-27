@@ -24,6 +24,10 @@ export type AnalysisAction = Schemas['AnalysisActionView'];
 export type AnalysisActionType = Schemas['AnalysisActionType'];
 export type AnalysisReport = Schemas['AnalysisReportView'];
 export type ProductType = Schemas['ProductType'];
+export type AdminJob = Schemas['AdminJob'];
+export type AdminUser = Schemas['AdminUserView'];
+export type AdminUserRequest = Schemas['AdminUserRequest'];
+export type AdminUserUpdate = Schemas['AdminUserUpdateRequest'];
 
 export interface Page<Item> {
 	readonly items: Item[];
@@ -158,4 +162,29 @@ export async function runAnalysis(from: string, to: string): Promise<AnalysisRep
 
 export function analysisCsvUrl(id: string): string {
 	return `/api/v1/admin/analysis/reports/${encodeURIComponent(id)}.csv`;
+}
+
+export async function runJob(job: AdminJob): Promise<JobStatus> {
+	const { data } = await api.POST('/api/v1/admin/jobs/{job}', { params: { path: { job } } });
+	return present(data);
+}
+
+export async function listAdminUsers(query: PageQuery): Promise<Page<AdminUser>> {
+	return present((await api.GET('/api/v1/admin/users', paged(query))).data);
+}
+
+export async function createAdminUser(body: AdminUserRequest): Promise<AdminUser> {
+	return present((await api.POST('/api/v1/admin/users', { body })).data);
+}
+
+export async function updateAdminUser(id: string, body: AdminUserUpdate): Promise<AdminUser> {
+	return present((await api.PATCH('/api/v1/admin/users/{id}', { ...byId(id), body })).data);
+}
+
+export async function deleteAdminUser(id: string): Promise<void> {
+	await api.DELETE('/api/v1/admin/users/{id}', byId(id));
+}
+
+export async function resetAdminPasskeys(id: string): Promise<void> {
+	await api.DELETE('/api/v1/admin/users/{id}/passkeys', byId(id));
 }

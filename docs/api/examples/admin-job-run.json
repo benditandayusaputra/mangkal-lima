@@ -1,0 +1,10 @@
+{
+  "method": "POST",
+  "path": "/api/v1/admin/jobs/{job}",
+  "status": 202,
+  "body": {
+    "name": "BASE_SCORES",
+    "lastRunAt": "2026-11-25T10:40:00+07:00",
+    "status": "STARTED"
+  }
+}

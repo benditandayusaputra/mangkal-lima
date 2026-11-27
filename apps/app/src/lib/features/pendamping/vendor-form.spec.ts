@@ -55,6 +55,12 @@ describe('validate', () => {
 			'companion.form.error.hours'
 		);
 	});
+
+	it('rejects a shift shorter than one hour like the backend does', () => {
+		expect(validate(filled({ workStart: '06:00', workEnd: '06:30' })).hours).toBe(
+			'companion.form.error.hours'
+		);
+	});
 });
 
 describe('toRegistration', () => {

@@ -24,6 +24,12 @@ describe('clockSteps', () => {
 		expect(steps.STOP_END?.at).toBe('10.30');
 	});
 
+	it('closes the day half an hour after the last stop ends', () => {
+		const steps = byTarget(clockSteps(plan, '2026-11-25T17:00:00+07:00', false));
+		expect(steps.NEXT_MOVE?.enabled).toBe(false);
+		expect(steps.STOP_END).toEqual({ target: 'STOP_END', at: '17.30', enabled: true });
+	});
+
 	it('disables everything once the day is finished', () => {
 		const steps = clockSteps(plan, '2026-11-25T17:00:00+07:00', true);
 		expect(steps.every((step) => !step.enabled)).toBe(true);

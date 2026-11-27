@@ -10,3 +10,11 @@ export function t(key: MessageKey, params: MessageParams = {}): string {
 		String(params[name] ?? placeholder)
 	);
 }
+
+export function isMessageKey(key: string): key is MessageKey {
+	return Object.hasOwn(messages, key);
+}
+
+export function messageOr(key: string, fallback: string): string {
+	return isMessageKey(key) ? t(key) : fallback;
+}

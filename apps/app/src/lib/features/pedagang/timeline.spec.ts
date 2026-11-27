@@ -1,13 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-	backupStops,
-	doneCount,
-	focusStop,
-	phaseOf,
-	stopToReport,
-	timeStops,
-	type TimedStop
-} from './timeline';
+import { doneCount, focusStop, phaseOf, stopToReport, timeStops, type TimedStop } from './timeline';
 import type { Plan, PlanStop } from './vendor-api';
 
 function stop(id: string, seq: number, start: string, end: string): PlanStop {
@@ -89,10 +81,5 @@ describe('phases', () => {
 
 	it('counts finished stops', () => {
 		expect(doneCount(day, jakarta('09:00'))).toBe(1);
-	});
-
-	it('keeps backup stops separate', () => {
-		const withBackup = plan([stop('a', 1, '06:00', '08:00'), backup('x', 1)]);
-		expect(backupStops(withBackup).map((item) => item.id)).toEqual(['x']);
 	});
 });

@@ -26,6 +26,7 @@ export const ADMIN: MockUser = {
 	displayName: 'Admin Tebet',
 	hasPasskey: true
 };
+export const SUPERADMIN: MockUser = { ...ADMIN, role: 'SUPERADMIN', displayName: 'Superadmin' };
 export const WRONG_PASSWORD = 'bukan-sandi-sari';
 export const LINK_TOKEN = 'q3W9xT2mVb7LpR4sKd8NfYh1Zc6Ja0Ue5Gi-Oo_PwEr';
 export const EXPIRED_TOKEN = `expired${'x'.repeat(36)}`;

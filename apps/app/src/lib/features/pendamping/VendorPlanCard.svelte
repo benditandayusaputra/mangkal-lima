@@ -1,7 +1,7 @@
 <script lang="ts">
 	import Icon from '#lib/components/Icon.svelte';
 	import { clockLabel } from '#lib/features/pedagang/format.ts';
-	import { backupStops, mainStops } from '#lib/features/pedagang/timeline.ts';
+	import { mainStops } from '#lib/features/pedagang/timeline.ts';
 	import { REPORT_LOOK, TONE_BADGE } from '#lib/features/pedagang/tones.ts';
 	import type { Plan, PlanStop } from '#lib/features/pedagang/vendor-api.ts';
 	import { t } from '#lib/i18n/messages.ts';
@@ -15,7 +15,7 @@
 	const { plan }: Props = $props();
 	const running = $derived(plan?.status === 'ACTIVE' || plan?.status === 'SUPERSEDED');
 	const status = $derived(statusLook(plan?.status));
-	const backups = $derived(plan ? backupStops(plan) : []);
+	const backup = $derived(plan?.backupFirstStop ?? undefined);
 </script>
 
 {#snippet stopRow(stop: PlanStop)}
@@ -60,13 +60,9 @@
 				{@render stopRow(stop)}
 			{/each}
 		</ol>
-		{#if backups.length > 0}
+		{#if backup}
 			<h3 class="font-bold text-ink-muted">{t('companion.plan.backup')}</h3>
-			<ul class="flex flex-col gap-3">
-				{#each backups as stop (stop.id)}
-					{@render stopRow(stop)}
-				{/each}
-			</ul>
+			<p>{t('vendor.plan.backupFirst', { place: backup.label })}</p>
 		{/if}
 	{/if}
 </DetailCard>

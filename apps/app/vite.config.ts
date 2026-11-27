@@ -61,7 +61,7 @@ export default defineConfig({
 					globIgnores: ['**/mockServiceWorker.js'],
 					runtimeCaching: [
 						{
-							urlPattern: /\/api\/v1\/me\/plan(\?.*)?$/,
+							urlPattern: /\/api\/v1\/me\/plan(\/audio)?(\?.*)?$/,
 							handler: 'NetworkFirst',
 							method: 'GET',
 							options: { cacheName: 'mangkal-plan' }

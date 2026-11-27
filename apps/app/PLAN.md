@@ -49,17 +49,18 @@ Jalur frontend memegang `apps/app`. Rujukan utamanya PRD bagian 8 (rute), 9 (kon
 
 **Catatan integrasi API F2** (semua bagian F2 saat ini memakai mock MSW dari `docs/api/examples/me-*.json`; cek satu per satu saat backend dan `contract-v1` siap):
 
-- [ ] `GET /api/v1/me/plan` sebelum 04.30: frontend menganggap `404 NOT_FOUND` berarti jadwal belum dibuat. Pastikan backend memakai kode yang sama
-- [ ] Jadwal `NO_FEASIBLE_PLAN`: frontend membaca `status: CANCELLED` dari `PlanView`. Pastikan backend tidak mengembalikan galat untuk kasus ini
-- [ ] `PlanStopView.reportId` terisi setelah laporan, supaya alasan Sepi bisa dikirim lewat `PATCH /api/v1/me/reports/{id}` setelah halaman dimuat ulang
-- [ ] Laporan ganda mengembalikan `409 CONFLICT` dan alasan setelah 24 jam mengembalikan `REASON_WINDOW_CLOSED`; antrean luring membuang laporan dengan kode itu
-- [ ] Field nullable dari API (misalnya `reported`, `reason`, `outcome`) dikirim `null`, tetapi tipe OpenAPI menandainya opsional. Pertimbangkan `nullable` di kontrak supaya tipe frontend tepat
-- [ ] `GET /api/v1/me/plan/audio`: URL bertanda tangan asli dan strategi cache-first di service worker diuji dengan audio nyata
+- [x] `GET /api/v1/me/plan` sebelum 04.30: backend mengembalikan `404 NOT_FOUND` (juga untuk hari libur kerja), sama dengan anggapan frontend
+- [x] Jadwal `NO_FEASIBLE_PLAN`: backend menyimpan jadwal `CANCELLED` dengan `changeReason` `NO_FEASIBLE_PLAN` dan mengembalikannya sebagai `PlanView` biasa
+- [x] `PlanStopView.reportId` terisi setelah laporan dan ikut ke versi jadwal berikutnya
+- [x] Laporan ganda tidak galat: backend mengembalikan `201` dengan laporan yang sudah ada. `409 CONFLICT` hanya untuk laporan sebelum titik mulai, alasan setelah 24 jam `409 REASON_WINDOW_CLOSED`; antrean luring membuang keduanya
+- [x] Field nullable dikirim `null` (tanpa aturan inclusion di Jackson); frontend memakai `?? undefined` dan cek truthy di semua tempat, jadi `null` dan absen sama-sama aman
+- [ ] `GET /api/v1/me/plan/audio`: URL `/media/audio/{id}.ogg?exp=&sig=` berlaku 1 jam. Regex service worker sekarang ikut menyimpan `/me/plan/audio` (network-first) supaya audio cache-first bisa diputar luring. Belum diuji dengan audio nyata karena TTS produksi belum dikonfigurasi
 - [x] Penjaga sesi grup `(vendor)` di `+layout.ts` (F4.3): `UNAUTHENTICATED` saat ini hanya menampilkan pesan sesi habis, belum mengarahkan ke `/masuk`
-- [ ] Sapaan memakai `displayName` dari `GET /api/v1/auth/me`; cek isinya untuk pedagang (nama panggilan)
+- [x] Sapaan memakai `displayName` dari `GET /api/v1/auth/me`, yang untuk pedagang berisi nama panggilan
 - [x] Alasan `DILARANG_ATAU_PUNGUTAN` cukup disimpan sebagai alasan; alur FR-39 dan `POST /api/v1/me/flags` dihapus dari PRD
-- [ ] Riwayat: hari ini perlu ada di `GET /api/v1/me/history` supaya pertanyaan hasil akhir hari tidak muncul lagi setelah dijawab
+- [x] Riwayat: `GET /api/v1/me/history` memuat hari ini, termasuk hari yang hanya punya hasil akhir
 - [x] Passkey di `/p/atur` (F4.5) dan pengosongan IndexedDB saat logout (`clearOfflineData`, F4)
+- [x] Rute cadangan: backend (dan PRD bagian 13) hanya mengirim `backupFirstStop` (label dan koordinat), bukan titik BACKUP di `stops`. `/p/jadwal`, `/coba`, dan `/pendamping/[id]` menampilkan titik pertama cadangan, dan contoh di `docs/api/examples` disesuaikan
 - Keterangan: mock MSW menggeser semua tanggal contoh dari 25 November ke hari ini supaya demo selalu tampil sebagai jadwal hari ini. Hanya berlaku saat `VITE_API_MOCK=1`
 
 - [ ] **Selesai bila:** semua bagian jalan dengan mock, lalu pindah ke API asli setelah `contract-v1` tanpa mengubah komponen; axe nol pelanggaran serius; bisa dipakai penuh dengan keyboard dan pembaca layar.
@@ -75,15 +76,15 @@ Jalur frontend memegang `apps/app`. Rujukan utamanya PRD bagian 8 (rute), 9 (kon
 
 **Catatan integrasi API F3** (`/coba` saat ini memakai mesin tiruan `src/lib/mocks/sim-engine.ts` lewat MSW dan Playwright; cek satu per satu saat backend B3 siap):
 
-- [ ] Panel rute mengambil jadwal lewat `POST /sim/sessions/{id}/web-login` lalu `GET /me/plan`, karena kontrak belum punya rute khusus simulator. Akibatnya membuka `/coba` menimpa sesi masuk yang sudah ada di browser itu. Usulan backend: `GET /sim/sessions/{id}/plan`, atau sertakan rencana di `SimTurn`.
-- [ ] Jam di tombol "Majukan jam" (pengingat 15 menit sebelum titik berikutnya, jam titik selesai) dihitung di frontend dari rencana; backend harus memakai aturan yang sama untuk `NEXT_MOVE` dan `STOP_END`.
+- [ ] Panel rute mengambil jadwal lewat `POST /sim/sessions/{id}/web-login` lalu `GET /me/plan?date=` dengan tanggal dari `simClock`, karena jadwal simulator dibuat untuk besok. Membuka `/coba` tetap menimpa sesi masuk yang sudah ada di browser itu; usulan backend: `GET /sim/sessions/{id}/plan`, atau sertakan rencana di `SimTurn`.
+- [x] Jam di tombol "Majukan jam" memakai aturan yang sama dengan `SimClockPlanner`: pengingat 15 menit sebelum titik berikutnya, jam titik selesai, lalu penutup hari 30 menit setelah titik terakhir.
 - [ ] Sesi dimulai pukul 04.30 (`simClock` awal) sebagai pengganti tombol "04.30 buat jadwal" di PRD bagian 8; kontrak hanya punya `MORNING`, `NEXT_MOVE`, `STOP_END`.
-- [ ] `dayFinished` di mock bernilai benar saat `STOP_END` titik terakhir, dan saat Libur atau Habis; konfirmasi semantiknya dengan backend.
-- [ ] `RATE_LIMITED` dari `POST /sim/sessions` tampil sebagai pesan EC-23; `Retry-After` belum dipakai.
+- [x] `dayFinished` di backend benar setelah jam melewati akhir titik terakhir + 30 menit (saat pertanyaan hasil harian dikirim), atau bila tidak ada jadwal aktif (Libur, Habis, Dibatalkan). Tombol "Selesai titik" tetap aktif sampai saat itu.
+- [x] `RATE_LIMITED` (10 sesi per IP per jam) dari `POST /sim/sessions` tampil sebagai pesan EC-23; `Retry-After` belum dipakai.
 - [ ] Token simulator hanya disimpan di memori (aturan tanpa token di storage), jadi muat ulang halaman memulai sesi baru. Transkrip `GET /sim/sessions/{id}` (API-43) belum dipakai.
 - [ ] Pesan suara memakai `url` dari pesan `AUDIO`; di mock `/media/demo/jadwal.ogg` belum ada sehingga tampil "Suara belum bisa diputar".
-- [ ] `VOICE_SAMPLE` dikirim tanpa `payload`; backend memilih contoh suara per persona.
-- [ ] Endpoint simulator publik tetap menerima `X-XSRF-TOKEN` dari klien untuk POST; pastikan cookie `XSRF-TOKEN` tersedia untuk tamu.
+- [x] `VOICE_SAMPLE` dikirim tanpa `payload`. Backend tidak memilih contoh suara per persona: bila baru ditanya alasan, dicatat `LAINNYA`, bila tidak, dibalas tombol bantuan.
+- [x] CSRF aktif untuk `/api/v1/sim/**` dan semua POST login. Halaman statis tidak memanggil API sebelum POST pertama, jadi klien sekarang mengambil cookie `XSRF-TOKEN` lewat `GET /api/v1/auth/me` bila cookie belum ada (`withFreshCsrfHeader`), juga untuk passkey.
 - [ ] Mock memakai rute Pak Darto (`me-plan.json`) untuk ketiga persona, dengan teks pesan dari PRD bagian 9; backend membuat jadwal dan teks sesuai persona.
 
 ## F4. Masuk, daftar, pendamping (Rabu 25 November malam)
@@ -99,17 +100,17 @@ Jalur frontend memegang `apps/app`. Rujukan utamanya PRD bagian 8 (rute), 9 (kon
 **Catatan integrasi API F4** (semua bagian F4 memakai mock: `docs/api/examples/auth-*.json` dan `companion-*.json` lewat MSW, sesi tiruan di `src/lib/mocks/auth-handlers.ts`, dan passkey diuji dengan authenticator virtual Chromium di Playwright; cek satu per satu saat backend B4 siap):
 
 - [ ] Kontrak belum punya endpoint bagi pedagang untuk meminta tautan masuk dari website (PRD bagian 8 dan batas "3 per jam per nomor" di bagian keamanan). Saat ini "Kirim tautan ke WhatsApp" di `/masuk` hanya menjelaskan cara membuka tautan dari pesan Mangkal atau meminta pendamping. Usulan backend: `POST /api/v1/auth/link/request` dengan nomor WhatsApp, selalu `202` supaya tidak membocorkan nomor terdaftar.
-- [ ] Endpoint WebAuthn bawaan Spring Security (`/webauthn/register/options`, `/webauthn/register`, `/webauthn/authenticate/options`, `/login/webauthn`) tidak ada di OpenAPI; bentuk JSON diambil dari dokumentasi Spring Security 7 (`{ publicKey: { credential, label } }` untuk daftar, `{ authenticated, redirectUrl }` untuk masuk). Cek dengan backend asli, termasuk header CSRF dan `rpId` di profil `dev` (`localhost:5173`).
+- [x] Endpoint WebAuthn bawaan Spring Security 7.1 cocok dengan `passkey.ts` (path, metode, `{ publicKey: { credential, label } }`, CSRF). `rpId` diambil dari host `APP_BASE_URL`; profil `dev` mengizinkan `http://localhost:5173`.
 - [ ] Mode mock (`VITE_API_MOCK=1`) tidak meniru WebAuthn, sehingga tombol sidik jari di browser dev akan gagal; alurnya hanya teruji di Playwright.
-- [ ] `LINK_EXPIRED` dianggap juga untuk `NOT_FOUND` dan `VALIDATION_FAILED` dari `POST /auth/link/consume`; konfirmasi kode yang dipakai backend untuk token bekas, kedaluwarsa, atau salah.
-- [ ] Galat login `UNAUTHENTICATED`, `NOT_FOUND`, `FORBIDDEN`, dan `VALIDATION_FAILED` ditampilkan dengan satu pesan yang sama; daftar `CONFLICT` juga memakai pesan umum.
+- [x] Token bekas, kedaluwarsa, salah, atau milik akun nonaktif mengembalikan `410 LINK_EXPIRED`; format token salah `422 VALIDATION_FAILED`.
+- [x] Galat login `UNAUTHENTICATED` dan `VALIDATION_FAILED` ditampilkan dengan satu pesan yang sama; daftar `CONFLICT` memakai pesan umum, dan kata sandi umum (galat field `password`) punya pesan sendiri.
 - [ ] Admin dengan `passkeyRequired` dan belum punya passkey diarahkan ke `/akun` setelah masuk; `PASSKEY_REQUIRED` saat login kata sandi tampil sebagai pesan.
-- [ ] Penjaga rute memanggil `GET /auth/me` di setiap grup; galat jaringan tidak memblokir (supaya `/p` tetap jalan luring), hanya `UNAUTHENTICATED` yang mengarahkan ke `/masuk`.
+- [x] Penjaga rute memanggil `GET /auth/me` di setiap grup; tamu mendapat `401 UNAUTHENTICATED` (dicek di produksi), galat jaringan tidak memblokir.
 - [ ] `/pendamping` memuat satu halaman berisi 100 pedagang (`size=100`), belum ada paginasi.
-- [ ] `/pendamping/[id]` baru menampilkan jadwal hari ini; jadwal besok (`?date=`), ubah pengaturan (`PATCH`), dan cabut persetujuan oleh pendamping (`DELETE`, FR-05) belum dibuat.
-- [ ] QR dari `LoginLinkView.qrSvg` ditampilkan sebagai `<img>` data URI (tanpa `{@html}`); CSP `img-src` sudah mengizinkan `data:`.
+- [ ] `/pendamping/[id]` menampilkan jadwal hari ini dan sekarang bisa mencabut persetujuan (`DELETE`, FR-05, `202`). Jadwal besok (`?date=`) dan ubah pengaturan (`PATCH`) belum dibuat.
+- [x] QR dari `LoginLinkView.qrSvg` berupa teks `<svg>` mentah dan ditampilkan sebagai `<img>` data URI (tanpa `{@html}`); CSP `img-src` mengizinkan `data:`.
 - [ ] `/akun`: ganti kata sandi dan "keluar dari semua perangkat" belum ada endpoint-nya di kontrak; yang tersedia hanya keluar dari perangkat ini.
-- [ ] Nomor WhatsApp dinormalkan di frontend ke format `+62` sebelum dikirim; backend tetap memvalidasi pola kontrak.
+- [x] Nomor WhatsApp dinormalkan di frontend ke format `+62`; pola backend `^\+[1-9]\d{7,14}$` sama dengan frontend. Jam kerja minimal 60 menit juga dicek di form pendamping seperti di backend.
 
 ## F5. Admin, tentang data, privasi (Kamis 26 November malam)
 
@@ -123,16 +124,17 @@ Jalur frontend memegang `apps/app`. Rujukan utamanya PRD bagian 8 (rute), 9 (kon
 **Catatan integrasi API F5** (semua halaman admin memakai mock dari `docs/api/examples/admin-*.json`; di mode `VITE_API_MOCK=1` masuk sebagai admin dengan email yang diawali `admin`; cek satu per satu saat backend B5 siap):
 
 - [ ] Kontrak belum punya daftar riwayat evaluasi (`GET /admin/evaluation/runs`). `/admin/evaluasi` hanya menampilkan hasil run di sesi itu, sedangkan M1 dan M2 terakhir tampil dari `GET /admin/metrics` di `/admin`. Grafik riwayat M1 dan M2 menunggu endpoint itu.
-- [ ] Nama metrik di `EvalRunView.metrics` diasumsikan `m1_hit_rate_top3`, `m1_random_baseline`, `m1_poi_baseline`, dan `m2_spearman` untuk label; nama lain tampil apa adanya.
-- [ ] `GET /admin/analysis` belum punya parameter jam, jadi filter jam di F5.5 belum ada. Wilayah diisi teks bebas karena belum ada daftar wilayah.
+- [x] Nama metrik dari backend: `M1`, `M1_RANDOM`, `M1_POI_DENSITY`, `M2`, `M2_POI_DENSITY`, dan `INTERVIEWS` (jumlah, tidak ikut skala grafik). Evaluasi tanpa data wawancara (`422`) menampilkan pesan sendiri.
+- [x] `GET /admin/analysis` memakai `from`, `to`, `product`, dan `area` (teks bebas, maksimal 80); memang tidak ada parameter jam.
 - [ ] `missedStops`, `calibration`, dan `reasons` di `AnalysisView` berupa daftar penuh tanpa paginasi; tabel tindak lanjut dan snapshot memakai paginasi server.
-- [ ] Arti `m13` dan `m15` di `AnalysisSummary` ditampilkan sebagai persen (selisih Ramai atau Biasa skor tinggi dibanding rendah, dan porsi hari Lebih laku); `m14` dipakai bila ada, bila tidak `visitRate`.
+- [x] `m13` (bisa negatif), `m14`, dan `m15` dikirim sebagai pecahan 0 sampai 1 dan ditampilkan sebagai persen.
 - [ ] Tindak lanjut dikirim dengan `product` dari filter dagangan (kosong berarti semua). Label titik di tabel tindak lanjut diambil dari titik meleset minggu yang sedang dibuka; di luar itu tampil ID titik.
-- [ ] Unduh CSV memakai tautan langsung ke `/api/v1/admin/analysis/reports/{id}.csv` dengan cookie sesi; pastikan backend mengirim `Content-Disposition: attachment`.
-- [ ] Lokasi titik, titik mitra, dan acara diisi sebagai lintang dan bujur, belum dengan pemilih peta. Kapasitas titik mitra tidak ada di `PartnerView`, jadi kosong saat diubah.
-- [ ] Waktu acara dikirim sebagai waktu Jakarta (`+07:00`) dari `datetime-local`.
-- [ ] Unggah CSV wawancara memakai `multipart/form-data` dengan header CSRF; ukuran dicek maksimal 2 MB di browser sebelum dikirim.
-- [ ] Kelola akun admin (`/api/v1/admin/users`) belum punya halaman karena tidak termasuk F5.
+- [x] Unduh CSV memakai tautan langsung dengan atribut `download`; backend mengirim `text/csv` tanpa `Content-Disposition`, jadi nama berkasnya `{id}.csv`.
+- [ ] Lokasi titik, titik mitra, dan acara diisi sebagai lintang dan bujur, belum dengan pemilih peta. `PartnerView` belum memuat `capacity` dan `sheltered`, sehingga mengubah titik mitra mengosongkan keduanya. Perlu perubahan backend.
+- [x] Waktu acara dikirim sebagai waktu Jakarta (`+07:00`) dari `datetime-local` dan diterima sebagai `OffsetDateTime`.
+- [x] Unggah CSV wawancara memakai field `file` dan header CSRF; batas multipart Spring dinaikkan ke 2 MB supaya sama dengan cek di browser.
+- [x] Kelola akun admin di `/admin/akun` (hanya superadmin, menu tersembunyi untuk admin biasa): tambah akun, nonaktifkan atau aktifkan, reset sidik jari, dan hapus. Menghapus admin yang pernah membuat acara atau tindak lanjut bisa gagal karena foreign key; nonaktifkan dulu.
+- [x] Tombol "Jalankan pekerjaan sekarang" di `/admin` memanggil `POST /api/v1/admin/jobs/{job}` untuk skor dasar, jadwal hari ini, cuaca, dan kualitas laporan. Nama job di tabel status (`BASE_SCORE`, `DAILY_PLAN`, `WEATHER`, `OUTBOX`) diberi label.
 
 ## F6. Aksesibilitas, performa, uji lansia (Jumat 27 November malam)
 

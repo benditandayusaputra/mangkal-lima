@@ -32,6 +32,10 @@ spring:
     time-zone: Asia/Jakarta
     deserialization:
       FAIL_ON_UNKNOWN_PROPERTIES: true
+  servlet:
+    multipart:
+      max-file-size: 2MB
+      max-request-size: 3MB
   mvc:
     format:
       date: iso

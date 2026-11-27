@@ -3,7 +3,7 @@
 	import Icon from '#lib/components/Icon.svelte';
 	import { t, type MessageKey } from '#lib/i18n/messages.ts';
 	import { clockLabel } from '#lib/features/pedagang/format.ts';
-	import { backupStops, mainStops } from '#lib/features/pedagang/timeline.ts';
+	import { mainStops } from '#lib/features/pedagang/timeline.ts';
 	import { REPORT_LOOK, TONE_BADGE } from '#lib/features/pedagang/tones.ts';
 	import type { PlanStop } from '#lib/features/pedagang/vendor-api.ts';
 	import { fetchMeta, type MapMeta } from '#lib/features/peta/map-api.ts';
@@ -21,7 +21,7 @@
 	let focused = $state<PlanStop>();
 
 	const main = $derived(session.plan ? mainStops(session.plan) : []);
-	const backup = $derived(session.plan ? backupStops(session.plan) : []);
+	const backup = $derived(session.plan?.backupFirstStop ?? undefined);
 
 	onMount(() => {
 		fetchMeta()
@@ -102,18 +102,11 @@
 				</li>
 			{/each}
 		</ol>
-		{#if backup.length > 0}
+		{#if backup}
 			<div class="flex flex-col gap-2 rounded-2xl bg-info-soft p-4">
 				<h3 class="font-bold text-info">{t('vendor.plan.backupTitle')}</h3>
 				<p class="text-sm text-ink-muted">{t('vendor.plan.backupHint')}</p>
-				<ul class="flex flex-col gap-1 text-[15px]">
-					{#each backup as stop (stop.id)}
-						<li class="tabular-nums">
-							{clockLabel(stop.start)}
-							{stop.label}
-						</li>
-					{/each}
-				</ul>
+				<p class="text-[15px]">{t('vendor.plan.backupFirst', { place: backup.label })}</p>
 			</div>
 		{/if}
 	{/if}

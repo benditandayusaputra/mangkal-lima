@@ -7,10 +7,12 @@
     "modelVersion": "2026-11-22.1",
     "createdAt": "2026-11-25T11:02:00+07:00",
     "metrics": {
-      "m1_hit_rate_top3": 0.62,
-      "m1_random_baseline": 0.31,
-      "m1_poi_baseline": 0.48,
-      "m2_spearman": 0.41
+      "M1": 0.62,
+      "M1_RANDOM": 0.31,
+      "M1_POI_DENSITY": 0.48,
+      "M2": 0.41,
+      "M2_POI_DENSITY": 0.22,
+      "INTERVIEWS": 46
     }
   }
 }

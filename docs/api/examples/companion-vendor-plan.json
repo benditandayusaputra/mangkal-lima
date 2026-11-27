@@ -100,42 +100,6 @@
         "reported": null,
         "reportId": null,
         "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=-6.2298,106.8466"
-      },
-      {
-        "id": "01936b2e-8c1f-7a3e-9d10-3f2b5c7a9e07",
-        "seq": 1,
-        "route": "BACKUP",
-        "label": "depan Masjid Al Ikhlas Tebet",
-        "lat": -6.231,
-        "lng": 106.853,
-        "start": "06:00",
-        "end": "08:00",
-        "reasons": [
-          "banyak warga lewat pagi hari"
-        ],
-        "confidence": "PERKIRAAN",
-        "isTrial": false,
-        "reported": null,
-        "reportId": null,
-        "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=-6.231,106.853"
-      },
-      {
-        "id": "01936b2e-8c1f-7a3e-9d10-3f2b5c7a9e08",
-        "seq": 2,
-        "route": "BACKUP",
-        "label": "Gang Dahlia dekat pos ronda",
-        "lat": -6.235,
-        "lng": 106.8489,
-        "start": "08:30",
-        "end": "10:30",
-        "reasons": [
-          "titik teduh, aman kalau hujan"
-        ],
-        "confidence": "PERKIRAAN",
-        "isTrial": false,
-        "reported": null,
-        "reportId": null,
-        "mapsUrl": "https://www.google.com/maps/dir/?api=1&destination=-6.235,106.8489"
       }
     ],
     "backupFirstStop": {

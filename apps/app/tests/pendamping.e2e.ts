@@ -99,6 +99,19 @@ test('a lost phone can have its passkeys revoked', { tag: '@ec-32' }, async ({ p
 	).toBe(true);
 });
 
+test('a companion withdraws consent for a vendor', async ({ page }) => {
+	const auth = await mockAuthApi(page, COMPANION);
+	await page.goto(`/pendamping/${DARTO_ID}`);
+	await page.getByRole('button', { name: messages['companion.consent.action'] }).click();
+	await page.getByRole('button', { name: messages['companion.consent.yes'] }).click();
+	await page.waitForURL(/\/pendamping$/);
+	expect(
+		auth.calls.some(
+			(call) => call.method === 'DELETE' && call.path.endsWith(`/companion/vendors/${DARTO_ID}`)
+		)
+	).toBe(true);
+});
+
 test("another companion's vendor is not found", { tag: '@ec-19' }, async ({ page }) => {
 	await mockAuthApi(page, COMPANION);
 	await page.route('**/api/v1/companion/vendors/*', (route) =>

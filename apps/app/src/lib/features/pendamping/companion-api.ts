@@ -54,3 +54,7 @@ export async function createLoginLink(id: string): Promise<LoginLink> {
 export async function revokeVendorPasskeys(id: string): Promise<void> {
 	await api.DELETE('/api/v1/companion/vendors/{id}/passkeys', byId(id));
 }
+
+export async function revokeVendorConsent(id: string): Promise<void> {
+	await api.DELETE('/api/v1/companion/vendors/{id}', byId(id));
+}

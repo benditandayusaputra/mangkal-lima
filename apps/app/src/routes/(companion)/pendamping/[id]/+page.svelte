@@ -1,12 +1,13 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import Icon from '#lib/components/Icon.svelte';
 	import { clockLabel } from '#lib/features/pedagang/format.ts';
 	import HistoryCard from '#lib/features/pendamping/HistoryCard.svelte';
 	import LoginLinkCard from '#lib/features/pendamping/LoginLinkCard.svelte';
-	import RevokeCard from '#lib/features/pendamping/RevokeCard.svelte';
+	import DangerCard from '#lib/features/pendamping/DangerCard.svelte';
 	import VendorPlanCard from '#lib/features/pendamping/VendorPlanCard.svelte';
 	import VendorSettingsCard from '#lib/features/pendamping/VendorSettingsCard.svelte';
 	import { VendorDetailState } from '#lib/features/pendamping/vendor-detail.svelte.ts';
@@ -18,6 +19,10 @@
 	onMount(() => {
 		void detail.refresh();
 	});
+
+	async function withdrawConsent(): Promise<void> {
+		if (await detail.withdrawConsent()) await goto(resolve('/(companion)/pendamping'));
+	}
 </script>
 
 <svelte:head>
@@ -84,10 +89,33 @@
 		<VendorPlanCard plan={detail.plan} />
 		<HistoryCard history={detail.history} />
 		<VendorSettingsCard {vendor} />
-		<RevokeCard
-			name={vendor.nickname}
+		<DangerCard
+			id="cabut-sidik-jari"
+			icon="fingerprint"
+			texts={{
+				title: t('companion.revoke.title', { name: vendor.nickname }),
+				body: t('companion.revoke.body'),
+				action: t('companion.revoke.action'),
+				confirm: t('companion.revoke.confirm'),
+				yes: t('companion.revoke.yes'),
+				done: t('companion.revoke.done')
+			}}
 			status={detail.revokeState}
-			onrevoke={() => detail.revoke()}
+			onconfirm={() => detail.revoke()}
+		/>
+		<DangerCard
+			id="cabut-persetujuan"
+			icon="trash"
+			texts={{
+				title: t('companion.consent.title', { name: vendor.nickname }),
+				body: t('companion.consent.body'),
+				action: t('companion.consent.action'),
+				confirm: t('companion.consent.confirm', { name: vendor.nickname }),
+				yes: t('companion.consent.yes'),
+				done: t('companion.consent.done')
+			}}
+			status={detail.consentState}
+			onconfirm={withdrawConsent}
 		/>
 	{/if}
 </div>

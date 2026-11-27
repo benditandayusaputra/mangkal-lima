@@ -7,7 +7,7 @@
 	import PlanNotice from '#lib/features/pedagang/PlanNotice.svelte';
 	import ReasonAsk from '#lib/features/pedagang/ReasonAsk.svelte';
 	import { clockLabel, jakartaClock } from '#lib/features/pedagang/format.ts';
-	import { backupStops, canReport, phaseOf, timeStops } from '#lib/features/pedagang/timeline.ts';
+	import { canReport, phaseOf } from '#lib/features/pedagang/timeline.ts';
 	import { REPORT_LOOK } from '#lib/features/pedagang/tones.ts';
 	import type { ReportReason, ReportValue } from '#lib/features/pedagang/vendor-api.ts';
 	import { useVendorSession } from '#lib/features/pedagang/vendor-session.svelte.ts';
@@ -21,10 +21,7 @@
 	let picked = $state<ReportValue>('RAMAI');
 	let busy = $state(false);
 
-	const timed = $derived(
-		session.plan ? [...session.timed, ...timeStops(session.plan, backupStops(session.plan))] : []
-	);
-	const target = $derived(timed.find((item) => item.stop.id === page.params.stopId));
+	const target = $derived(session.timed.find((item) => item.stop.id === page.params.stopId));
 	const already = $derived(target ? session.reportedValue(target.stop.id) : undefined);
 
 	async function attempt(action: () => Promise<void>, next: Step): Promise<void> {

@@ -43,7 +43,7 @@ export async function mockSimApi(
 			? route.fulfill(problem(401, 'UNAUTHENTICATED'))
 			: route.fulfill({ json: result });
 	});
-	await page.route('**/api/v1/me/plan', (route) => {
+	await page.route(/\/api\/v1\/me\/plan(\?.*)?$/, (route) => {
 		const plan = sim.currentPlan();
 		return plan ? route.fulfill({ json: plan }) : route.fulfill(problem(404, 'NOT_FOUND'));
 	});

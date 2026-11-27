@@ -21,5 +21,7 @@ export function signInErrorKey(error: unknown): MessageKey {
 export function registerErrorKey(error: unknown): MessageKey {
 	const key = shared(error);
 	if (key !== undefined) return key;
-	return REGISTER_FAILED.has((error as ApiError).code) ? 'auth.register.failed' : 'errors.generic';
+	const { code, fieldErrors } = error as ApiError;
+	if (fieldErrors.some((field) => field.field === 'password')) return 'auth.register.weakPassword';
+	return REGISTER_FAILED.has(code) ? 'auth.register.failed' : 'errors.generic';
 }

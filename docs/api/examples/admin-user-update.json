@@ -1,0 +1,13 @@
+{
+  "method": "PATCH",
+  "path": "/api/v1/admin/users/{id}",
+  "status": 200,
+  "body": {
+    "id": "01936b2e-8c1f-7a3e-9d10-3f2b5c7a9a01",
+    "email": "sari@mangkal.id",
+    "displayName": "Sari Admin",
+    "role": "ADMIN",
+    "hasPasskey": true,
+    "disabled": true
+  }
+}

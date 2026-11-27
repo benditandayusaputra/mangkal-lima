@@ -10,16 +10,15 @@ import {
 	type GeoJSONSource
 } from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
-import { backupStops, mainStops } from '#lib/features/pedagang/timeline.ts';
+import { mainStops } from '#lib/features/pedagang/timeline.ts';
 import type { Plan, PlanStop } from '#lib/features/pedagang/vendor-api.ts';
 
 setWorkerUrl(workerUrl);
 
 const SOURCE_ID = 'route';
 const MAIN_LAYER = 'route-main';
-const BACKUP_LAYER = 'route-backup';
 const LINE_WIDTH = 4;
-const DASH = 2;
+const BACKUP_MARK = 'C';
 const FIT_PADDING = 48;
 const FOCUS_ZOOM = 16;
 
@@ -55,7 +54,7 @@ function routeData(plan: Plan | undefined): RouteFeatures {
 	if (plan === undefined) return { type: 'FeatureCollection', features: [] };
 	return {
 		type: 'FeatureCollection',
-		features: [line(mainStops(plan), 'MAIN'), line(backupStops(plan), 'BACKUP')]
+		features: [line(mainStops(plan), 'MAIN')]
 	};
 }
 
@@ -66,17 +65,6 @@ function token(name: string): string {
 function addLayers(map: MapLibreMap, data: RouteFeatures): void {
 	map.addSource(SOURCE_ID, { type: 'geojson', data });
 	map.addLayer({
-		id: BACKUP_LAYER,
-		type: 'line',
-		source: SOURCE_ID,
-		filter: ['==', ['get', 'route'], 'BACKUP'],
-		paint: {
-			'line-color': token('--color-info'),
-			'line-width': LINE_WIDTH,
-			'line-dasharray': [DASH, DASH]
-		}
-	});
-	map.addLayer({
 		id: MAIN_LAYER,
 		type: 'line',
 		source: SOURCE_ID,
@@ -85,12 +73,27 @@ function addLayers(map: MapLibreMap, data: RouteFeatures): void {
 	});
 }
 
-function pin(map: MapLibreMap, stop: PlanStop): Marker {
+interface PinSpec {
+	readonly point: { readonly lat: number; readonly lng: number };
+	readonly className: string;
+	readonly mark: string;
+}
+
+function pin(map: MapLibreMap, { point, className, mark }: PinSpec): Marker {
 	const element = document.createElement('span');
-	element.className = stop.route === 'MAIN' ? MAIN_PIN : BACKUP_PIN;
-	element.textContent = String(stop.seq);
+	element.className = className;
+	element.textContent = mark;
 	element.setAttribute('aria-hidden', 'true');
-	return new Marker({ element }).setLngLat([stop.lng, stop.lat]).addTo(map);
+	return new Marker({ element }).setLngLat([point.lng, point.lat]).addTo(map);
+}
+
+function pins(map: MapLibreMap, plan: Plan): Marker[] {
+	const main = mainStops(plan).map((stop) =>
+		pin(map, { point: stop, className: MAIN_PIN, mark: String(stop.seq) })
+	);
+	const backup = plan.backupFirstStop ?? undefined;
+	if (backup === undefined) return main;
+	return [...main, pin(map, { point: backup, className: BACKUP_PIN, mark: BACKUP_MARK })];
 }
 
 function fit(map: MapLibreMap, stops: readonly PlanStop[]): void {
@@ -124,8 +127,8 @@ export function createRouteMap(options: RouteMapOptions): RouteMapView {
 			plan = next;
 			void map.getSource<GeoJSONSource>(SOURCE_ID)?.setData(routeData(next));
 			for (const marker of markers) marker.remove();
-			markers = next.stops.map((stop) => pin(map, stop));
-			fit(map, next.stops);
+			markers = pins(map, next);
+			fit(map, mainStops(next));
 		},
 		focus(stop) {
 			map.flyTo({ center: [stop.lng, stop.lat], zoom: FOCUS_ZOOM });

@@ -1,0 +1,13 @@
+{
+  "method": "POST",
+  "path": "/api/v1/admin/users",
+  "status": 201,
+  "body": {
+    "id": "01936b2e-8c1f-7a3e-9d10-3f2b5c7a9a03",
+    "email": "budi@mangkal.id",
+    "displayName": "Budi Admin",
+    "role": "ADMIN",
+    "hasPasskey": false,
+    "disabled": false
+  }
+}

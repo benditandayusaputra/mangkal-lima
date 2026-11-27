@@ -1,0 +1,6 @@
+{
+  "method": "DELETE",
+  "path": "/api/v1/admin/users/{id}/passkeys",
+  "status": 204,
+  "body": null
+}

@@ -35,8 +35,9 @@ function present<T>(data: T | undefined): T {
 	return data;
 }
 
-export async function fetchPlan(): Promise<Plan> {
-	return present((await api.GET('/api/v1/me/plan')).data);
+export async function fetchPlan(date?: string): Promise<Plan> {
+	const query = date === undefined ? undefined : { date };
+	return present((await api.GET('/api/v1/me/plan', { params: { query } })).data);
 }
 
 export async function fetchAudioUrl(): Promise<string> {

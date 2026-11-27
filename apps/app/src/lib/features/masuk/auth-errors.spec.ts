@@ -22,5 +22,7 @@ describe('registerErrorKey', () => {
 	it('does not reveal whether the email is taken', () => {
 		expect(registerErrorKey(new ApiError(409, 'CONFLICT'))).toBe('auth.register.failed');
 		expect(registerErrorKey(new ApiError(400, 'VALIDATION_FAILED'))).toBe('auth.register.failed');
+		const weak = new ApiError(422, 'VALIDATION_FAILED', [{ field: 'password', message: 'umum' }]);
+		expect(registerErrorKey(weak)).toBe('auth.register.weakPassword');
 	});
 });

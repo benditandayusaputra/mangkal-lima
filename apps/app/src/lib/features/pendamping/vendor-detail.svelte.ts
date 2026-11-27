@@ -5,6 +5,7 @@ import {
 	fetchVendor,
 	fetchVendorHistory,
 	fetchVendorPlan,
+	revokeVendorConsent,
 	revokeVendorPasskeys,
 	type LoginLink,
 	type VendorDetail
@@ -30,6 +31,7 @@ export class VendorDetailState {
 	link = $state<LoginLink>();
 	linkState = $state<ActionState>('idle');
 	revokeState = $state<ActionState>('idle');
+	consentState = $state<ActionState>('idle');
 
 	readonly #id: string;
 
@@ -72,6 +74,18 @@ export class VendorDetailState {
 			this.revokeState = 'done';
 		} catch {
 			this.revokeState = 'failed';
+		}
+	}
+
+	async withdrawConsent(): Promise<boolean> {
+		this.consentState = 'busy';
+		try {
+			await revokeVendorConsent(this.#id);
+			this.consentState = 'done';
+			return true;
+		} catch {
+			this.consentState = 'failed';
+			return false;
 		}
 	}
 }

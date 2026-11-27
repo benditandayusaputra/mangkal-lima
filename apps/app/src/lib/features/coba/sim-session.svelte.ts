@@ -21,6 +21,7 @@ import {
 export type SimStatus = 'idle' | 'starting' | 'ready' | 'limited' | 'error';
 
 const CONTEXT_KEY = Symbol('sim-session');
+const ISO_DATE_LENGTH = 10;
 
 export class SimSession {
 	status = $state<SimStatus>('idle');
@@ -126,9 +127,10 @@ export class SimSession {
 
 	async #refreshPlan(): Promise<void> {
 		const credentials = this.#credentials;
+		const day = this.clock?.slice(0, ISO_DATE_LENGTH);
 		try {
 			await this.#signIn();
-			const plan = await fetchPlan();
+			const plan = await fetchPlan(day);
 			if (credentials === this.#credentials) this.plan = plan;
 		} catch {
 			return;
