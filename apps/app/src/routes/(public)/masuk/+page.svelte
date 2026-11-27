@@ -6,6 +6,7 @@
 	import { homeFor } from '#lib/auth/roles.ts';
 	import Icon from '#lib/components/Icon.svelte';
 	import Disclosure from '#lib/components/form/Disclosure.svelte';
+	import DemoSignIn from '#lib/features/masuk/DemoSignIn.svelte';
 	import PasskeySignIn from '#lib/features/masuk/PasskeySignIn.svelte';
 	import PasswordSignIn from '#lib/features/masuk/PasswordSignIn.svelte';
 	import { t } from '#lib/i18n/messages.ts';
@@ -32,6 +33,8 @@
 		<h1 class="text-heading">{t('auth.signIn.title')}</h1>
 		<p class="text-lead text-ink-muted">{t('auth.signIn.lead')}</p>
 	</div>
+
+	<DemoSignIn onsignedin={(user: SessionUser) => void signedIn(user)} />
 
 	<PasskeySignIn
 		onsignedin={(user: SessionUser) => void signedIn(user)}

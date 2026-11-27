@@ -73,6 +73,14 @@ async function routeSession(page: Page, session: AuthMock): Promise<void> {
 		session.user = { ...COMPANION, displayName: String(field(route, 'displayName')) };
 		return route.fulfill({ status: 201, json: session.user });
 	});
+	await page.route('**/api/v1/auth/demo', (route) =>
+		route.fulfill({ json: { accounts: ['VENDOR', 'COMPANION', 'ADMIN'] } })
+	);
+	await page.route('**/api/v1/auth/demo/*', (route) => {
+		const account = new URL(route.request().url()).pathname.split('/').pop();
+		session.user = account === 'VENDOR' ? VENDOR : account === 'ADMIN' ? ADMIN : COMPANION;
+		return route.fulfill({ json: session.user });
+	});
 	await page.route('**/api/v1/auth/link/consume', (route) => {
 		if (field(route, 'token') === EXPIRED_TOKEN) return route.fulfill(problem(410, 'LINK_EXPIRED'));
 		session.user = VENDOR;

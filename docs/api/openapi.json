@@ -934,6 +934,50 @@
         "tags" : [ "admin-user-controller" ]
       }
     },
+    "/api/v1/auth/demo" : {
+      "get" : {
+        "operationId" : "demoAccounts",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DemoAccountsView"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "demo-login-controller" ]
+      }
+    },
+    "/api/v1/auth/demo/{account}" : {
+      "post" : {
+        "operationId" : "signInAsDemo",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "account",
+          "required" : true,
+          "schema" : {
+            "$ref" : "#/components/schemas/DemoAccount"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SessionUser"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "demo-login-controller" ]
+      }
+    },
     "/api/v1/auth/link/consume" : {
       "post" : {
         "operationId" : "consumeLoginLink",
@@ -2547,6 +2591,22 @@
           }
         },
         "required" : [ "outcome" ]
+      },
+      "DemoAccount" : {
+        "type" : "string",
+        "enum" : [ "VENDOR", "COMPANION", "ADMIN" ]
+      },
+      "DemoAccountsView" : {
+        "type" : "object",
+        "properties" : {
+          "accounts" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/DemoAccount"
+            }
+          }
+        },
+        "required" : [ "accounts" ]
       },
       "EvalRunView" : {
         "type" : "object",

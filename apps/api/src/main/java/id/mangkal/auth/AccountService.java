@@ -24,6 +24,17 @@ public class AccountService {
     }
 
     @Transactional
+    public UUID ensureStaffAccount(String email, Role role, String displayName) {
+        UUID id = users.findByEmail(email).map(UserRecord::id).orElseGet(() -> {
+            UUID created = Ids.newId();
+            users.insert(new NewUser(created, email, role, displayName, null));
+            return created;
+        });
+        users.setPasskeyRequired(id, false);
+        return id;
+    }
+
+    @Transactional
     public void renameVendorAccount(UUID userId, String nickname) {
         users.updateDisplayName(userId, nickname);
     }

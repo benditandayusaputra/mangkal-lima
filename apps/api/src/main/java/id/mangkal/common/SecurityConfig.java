@@ -17,6 +17,14 @@ import org.springframework.security.web.header.writers.StaticHeadersWriter;
 @Configuration(proxyBeanMethods = false)
 class SecurityConfig {
 
+    private static final String[] PUBLIC_AUTH_PATHS = {
+        "/api/v1/auth/register",
+        "/api/v1/auth/login",
+        "/api/v1/auth/link/consume",
+        "/api/v1/auth/demo",
+        "/api/v1/auth/demo/*"
+    };
+
     private static final int ARGON2_SALT_BYTES = 16;
     private static final int ARGON2_HASH_BYTES = 32;
     private static final int ARGON2_PARALLELISM = 1;
@@ -59,7 +67,7 @@ class SecurityConfig {
 
     private static void authorize(
             AuthorizeHttpRequestsConfigurer<HttpSecurity>.AuthorizationManagerRequestMatcherRegistry rules) {
-        rules.requestMatchers("/api/v1/auth/register", "/api/v1/auth/login", "/api/v1/auth/link/consume")
+        rules.requestMatchers(PUBLIC_AUTH_PATHS)
                 .permitAll()
                 .requestMatchers("/webauthn/authenticate/options", "/login/webauthn")
                 .permitAll()

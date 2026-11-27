@@ -28,6 +28,26 @@ async function signInWithEmail(page: Page, password: string): Promise<void> {
 	await page.getByRole('button', { name: messages['auth.submit'], exact: true }).click();
 }
 
+test('a demo account signs in with one click', { tag: '@smoke' }, async ({ page }) => {
+	await mockAuthApi(page);
+	await page.goto('/masuk');
+	await expect(page.getByRole('heading', { name: messages['auth.demo.title'] })).toBeVisible();
+	await expectNoBlockingViolations(page);
+	await page.getByRole('button', { name: new RegExp(messages['auth.demo.COMPANION']) }).click();
+	await page.waitForURL('**/pendamping');
+	await expect(
+		page.getByRole('heading', { level: 1, name: messages['companion.home.title'] })
+	).toBeVisible();
+});
+
+test('the demo section stays hidden when demo login is off', async ({ page }) => {
+	await mockAuthApi(page);
+	await page.route('**/api/v1/auth/demo', (route) => route.fulfill({ json: { accounts: [] } }));
+	await page.goto('/masuk');
+	await expect(page.getByText(messages['auth.password.toggle'])).toBeVisible();
+	await expect(page.getByText(messages['auth.demo.title'])).toHaveCount(0);
+});
+
 test(
 	'a companion signs in with email and sees their vendors',
 	{ tag: '@smoke' },

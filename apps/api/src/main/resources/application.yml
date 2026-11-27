@@ -79,6 +79,8 @@ mangkal:
   tile-style-url: ${TILE_STYLE_URL:https://tiles.openfreemap.org/styles/liberty}
   rate-limit:
     general-per-minute: 120
+  demo-login:
+    enabled: ${DEMO_LOGIN_ENABLED:false}
   service-area:
     west: 106.74
     south: -6.37
