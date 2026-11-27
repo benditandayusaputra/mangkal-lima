@@ -17,11 +17,13 @@ class SeedLoader implements ApplicationRunner {
     private final SeedProperties properties;
     private final DataVersion dataVersion;
     private final SeedService seeds;
+    private final BaseScoreJob baseScores;
 
-    SeedLoader(SeedProperties properties, DataVersion dataVersion, SeedService seeds) {
+    SeedLoader(SeedProperties properties, DataVersion dataVersion, SeedService seeds, BaseScoreJob baseScores) {
         this.properties = properties;
         this.dataVersion = dataVersion;
         this.seeds = seeds;
+        this.baseScores = baseScores;
     }
 
     @Override
@@ -46,5 +48,6 @@ class SeedLoader implements ApplicationRunner {
                 pois,
                 stops,
                 holidays);
+        baseScores.run();
     }
 }

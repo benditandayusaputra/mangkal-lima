@@ -25,7 +25,7 @@ Prasyarat: Java 21 dan Docker (untuk test Testcontainers).
 
 ## Data awal
 
-Peta dan jadwal butuh sel H3, POI, dan titik singgah. Letakkan CSV hasil pipeline di `data/seed/` lalu jalankan dengan `SEED_ON_START=true`:
+Peta dan jadwal butuh sel H3, POI, dan titik singgah. CSV hasil pipeline sudah ada di `data/seed/` untuk Jakarta Selatan. Jalankan API dengan `SEED_ON_START=true` untuk memuatnya:
 
 | Berkas | Kolom |
 | --- | --- |
@@ -34,7 +34,17 @@ Peta dan jadwal butuh sel H3, POI, dan titik singgah. Letakkan CSV hasil pipelin
 | `stop_points.csv` | `kind`, `label`, `lat`, `lng`, `osm_way_id`, `sheltered`, `capacity` |
 | `holidays.csv` | `day`, `name`, `kind` |
 
-Setelah seed dimuat, admin memicu perhitungan skor dasar lewat `POST /api/v1/admin/jobs/BASE_SCORES` (atau tunggu job pukul 02.00), lalu jadwal hari ini lewat `POST /api/v1/admin/jobs/DAILY_PLANS`.
+Saat seed dengan `data_version` baru dimuat, skor dasar langsung dihitung ulang (sekitar satu menit). Jadwal hari ini untuk pedagang yang sudah terdaftar dibuat job pukul 04.30, atau dipicu admin lewat `POST /api/v1/admin/jobs/DAILY_PLANS`.
+
+Untuk membuat ulang seed dari OpenStreetMap (butuh Python 3, `osmium-tool`, dan paket di `data/prep/requirements.txt`):
+
+```bash
+pip install -r data/prep/requirements.txt
+make -C data all
+make -C data test
+```
+
+Langkahnya: unduh ekstrak Pulau Jawa dari Geofabrik, potong ke kotak Jakarta Selatan dengan `osmium extract`, lalu `data/prep/build_seed.py` membuat sel H3 wilayah layanan (ditambah sel penyangga 600 m yang ditandai `in_service_area=false` supaya POI di perbatasan tetap dihitung), POI dari tag OSM lewat `data/prep/category_map.csv`, dan titik singgah sesuai aturan PRD bagian 17. `holidays.csv` disalin dari SKB 3 Menteri Nomor 1497, 2, dan 5 Tahun 2025 (libur nasional dan cuti bersama 2026). Data peta © OpenStreetMap contributors, lisensi ODbL.
 
 ## Pemeriksaan
 

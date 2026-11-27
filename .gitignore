@@ -14,3 +14,4 @@ apps/app/build/
 data/raw/
 *.osm.pbf
 .jqwik-database
+__pycache__/

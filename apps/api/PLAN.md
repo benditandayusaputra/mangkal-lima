@@ -27,7 +27,7 @@ Jalur backend memegang `apps/api`, migrasi basis data, `data/` (pipeline dan see
 ## B1. Data dan skor (Minggu 22 November)
 
 - [ ] **B1.1 Wawancara lapangan (pagi).** Hasilnya masuk `data/eval/interviews.csv` dengan format PRD bagian 17. Profil jam dan kecocokan dagangan di `model/*.yml` disesuaikan dengan temuan (D-07).
-- [ ] **B1.2 Pipeline data.** `data/prep` (Python, DuckDB, h3, osmium) menjalankan langkah 1 sampai 8 PRD bagian 17 lewat `make -C data all`, lalu menghasilkan CSV di `data/seed/` beserta `data_version`.
+- [ ] **B1.2 Pipeline data.** Sebagian: `make -C data all` membuat seed Jakarta Selatan dari OSM saja (langkah 1 sampai 6). Foursquare, Overture, dan DuckDB belum dipakai. `data/prep` (Python, DuckDB, h3, osmium) menjalankan langkah 1 sampai 8 PRD bagian 17 lewat `make -C data all`, lalu menghasilkan CSV di `data/seed/` beserta `data_version`.
 - [ ] **B1.3 Seed loader.** Pemuat seed di modul `data` berjalan bila `SEED_ON_START=true`, memuat CSV lewat `COPY` (CopyManager), idempoten terhadap `data_version`, satu transaksi per tabel.
 - [ ] **B1.4 Paket `scoring` murni.** Permintaan Huff, kompetisi sejenis, okupansi, pengali cuaca dan acara, faktor kualitas, Empirical Bayes, persentil panas, dan aturan keyakinan dari PRD bagian 14. Selain uji unit, ada uji properti jqwik: tambah POI tidak menurunkan permintaan, tambah pesaing tidak menaikkan skor, `q̂` bernilai 0 bila `n` = 0, dan skor panas selalu 0 sampai 100.
 - [ ] **B1.5 `BaseScoreJob`.** Berjalan pukul 02.00 dan bisa dipicu admin. Menghitung sekitar 936 ribu baris dengan virtual threads per jenis dagangan, menulis ke tabel staging lewat `COPY`, lalu menukarnya ke `cell_base_score` dalam satu transaksi dan mencatat `model_versions`. Targetnya di bawah 60 detik.
