@@ -6,7 +6,7 @@ import {
 	type PublicKeyCredentialCreationOptionsJSON,
 	type PublicKeyCredentialRequestOptionsJSON
 } from '@simplewebauthn/browser';
-import { withCsrfHeader } from '#lib/api/csrf.ts';
+import { withFreshCsrfHeader } from '#lib/api/csrf.ts';
 import { toApiError } from '#lib/api/errors.ts';
 import { t } from '#lib/i18n/messages.ts';
 import { fetchMe, type SessionUser } from './auth-api';
@@ -47,7 +47,7 @@ async function postJson<T>(path: string, body?: unknown): Promise<T> {
 		headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
 		body: body === undefined ? undefined : JSON.stringify(body)
 	});
-	const response = await fetch(withCsrfHeader(request, document.cookie));
+	const response = await fetch(await withFreshCsrfHeader(request));
 	if (!response.ok) throw await toApiError(response);
 	return (await response.json()) as T;
 }

@@ -1,11 +1,11 @@
 import createClient, { type Middleware } from 'openapi-fetch';
-import { withCsrfHeader } from './csrf';
+import { withFreshCsrfHeader } from './csrf';
 import { toApiError } from './errors';
 import type { paths } from './schema';
 
 const csrfMiddleware: Middleware = {
 	onRequest({ request }) {
-		return withCsrfHeader(request, document.cookie);
+		return withFreshCsrfHeader(request);
 	}
 };
 
