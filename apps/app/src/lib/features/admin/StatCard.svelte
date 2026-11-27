@@ -1,11 +1,12 @@
 <script lang="ts">
 	import Icon from '#lib/components/Icon.svelte';
 	import type { IconName } from '#lib/components/icons.ts';
+	import { t } from '#lib/i18n/messages.ts';
 
 	interface Props {
 		readonly icon: IconName;
 		readonly label: string;
-		readonly value: string;
+		readonly value: string | undefined;
 		readonly hint?: string;
 	}
 
@@ -17,7 +18,11 @@
 		<Icon name={icon} size="md" class="text-brand" />
 		{label}
 	</span>
-	<span class="mt-auto text-heading tabular-nums">{value}</span>
+	{#if value === undefined}
+		<span class="mt-auto text-lg font-bold text-ink-muted">{t('admin.metrics.none')}</span>
+	{:else}
+		<span class="mt-auto text-heading tabular-nums">{value}</span>
+	{/if}
 	{#if hint}
 		<span class="text-sm text-ink-muted">{hint}</span>
 	{/if}

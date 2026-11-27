@@ -35,18 +35,24 @@
 </svelte:head>
 
 <div class="mx-auto grid max-w-6xl gap-4 p-3 lg:grid-cols-[minmax(0,1fr)_380px] lg:p-5">
-	<div class="relative min-h-[560px] overflow-hidden rounded-sheet bg-line-soft lg:min-h-[680px]">
-		{#if peta.meta}
-			<HeatMapCanvas
-				meta={peta.meta}
-				cells={peta.cells}
-				selected={peta.selectedCell}
-				label={canvasLabel}
-				onselect={select}
-			/>
-		{/if}
+	<div
+		class="flex flex-col gap-3 lg:relative lg:min-h-[680px] lg:overflow-hidden lg:rounded-sheet lg:bg-line-soft"
+	>
 		<div
-			class="absolute inset-x-3 top-3 flex flex-col gap-3 rounded-sheet bg-surface p-3 shadow-raised"
+			class="relative order-2 h-[62vh] min-h-[380px] overflow-hidden rounded-sheet bg-line-soft lg:static lg:order-none lg:h-auto lg:min-h-0 lg:rounded-none"
+		>
+			{#if peta.meta}
+				<HeatMapCanvas
+					meta={peta.meta}
+					cells={peta.cells}
+					selected={peta.selectedCell}
+					label={canvasLabel}
+					onselect={select}
+				/>
+			{/if}
+		</div>
+		<div
+			class="order-1 flex flex-col gap-3 rounded-sheet bg-surface p-3 shadow-card lg:absolute lg:inset-x-3 lg:top-3 lg:order-none lg:shadow-raised"
 		>
 			<div class="flex items-center justify-between gap-2">
 				<h1 class="text-lg font-extrabold tracking-tight">{t('map.title')}</h1>

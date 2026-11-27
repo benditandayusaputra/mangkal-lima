@@ -29,7 +29,25 @@
 	});
 
 	const metric = (value: number | null | undefined) =>
-		value === undefined || value === null ? t('admin.metrics.none') : decimal(value);
+		value === undefined || value === null ? undefined : decimal(value);
+
+	const OUTBOX_COUNTS = /PENDING (\d+), FAILED (\d+)/;
+
+	function jobStatus(name: string, status: string): string {
+		const outbox = name === 'OUTBOX' ? OUTBOX_COUNTS.exec(status) : null;
+		if (outbox) {
+			const [, pending = '0', failed = '0'] = outbox;
+			return t('admin.jobs.outbox', { pending, failed });
+		}
+		return messageOr(`admin.jobs.status.${status}`, status);
+	}
+
+	const lastRun = (lastRunAt: string | null | undefined, status: string) =>
+		lastRunAt
+			? dateTime(lastRunAt)
+			: status === 'BELUM_ADA'
+				? t('admin.jobs.never')
+				: t('admin.jobs.notTracked');
 </script>
 
 <svelte:head>
@@ -76,10 +94,10 @@
 									{messageOr(`admin.jobs.name.${job.name}`, job.name)}
 								</th>
 								<td class="py-2.5 pr-4">
-									{messageOr(`admin.jobs.status.${job.status}`, job.status)}
+									{jobStatus(job.name, job.status)}
 								</td>
 								<td class="py-2.5 tabular-nums">
-									{job.lastRunAt ? dateTime(job.lastRunAt) : t('admin.jobs.never')}
+									{lastRun(job.lastRunAt, job.status)}
 								</td>
 							</tr>
 						{/each}

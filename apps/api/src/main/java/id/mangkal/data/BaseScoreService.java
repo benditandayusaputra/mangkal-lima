@@ -25,5 +25,6 @@ public class BaseScoreService {
         for (int from = 0; from < rows.size(); from += SeedWriter.BATCH_SIZE) {
             repository.insert(version, rows.subList(from, Math.min(rows.size(), from + SeedWriter.BATCH_SIZE)));
         }
+        repository.deleteOtherVersions(version);
     }
 }

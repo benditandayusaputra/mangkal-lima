@@ -25,6 +25,8 @@ export default defineConfig({
 			},
 			{
 				registerType: 'autoUpdate',
+				base: '/',
+				scope: '/',
 				injectRegister: false,
 				maximumFileSizeToCacheInBytes: PRECACHE_MAX_FILE_BYTES,
 				throwMaximumFileSizeToCacheInBytes: false,

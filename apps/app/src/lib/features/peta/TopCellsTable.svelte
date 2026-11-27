@@ -21,6 +21,7 @@
 		<thead>
 			<tr class="border-b border-line text-sm">
 				<th scope="col" class="py-2 pr-3">{t('map.table.rank')}</th>
+				<th scope="col" class="py-2 pr-3">{t('map.table.area')}</th>
 				<th scope="col" class="py-2 pr-3">{t('map.table.score')}</th>
 				<th scope="col" class="py-2">{t('map.table.action')}</th>
 			</tr>
@@ -29,6 +30,7 @@
 			{#each rows as row, index (row.cell)}
 				<tr class="border-b border-line-soft" class:bg-brand-soft={row.cell === selected}>
 					<td class="py-2 pr-3 font-bold">{index + 1}</td>
+					<td class="py-2 pr-3">{row.kelurahan ?? t('map.table.unknownArea')}</td>
 					<td class="py-2 pr-3 tabular-nums">{row.score}</td>
 					<td class="py-1">
 						<button

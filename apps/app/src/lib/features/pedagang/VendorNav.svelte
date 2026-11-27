@@ -10,6 +10,7 @@
 		{ href: resolve('/(vendor)/p/riwayat'), icon: 'history', label: 'vendor.nav.history' },
 		{ href: resolve('/(vendor)/p/atur'), icon: 'sliders', label: 'vendor.nav.settings' }
 	] as const;
+	const REPORT_PREFIX = `${items[0].href}/lapor/`;
 </script>
 
 <nav
@@ -18,7 +19,9 @@
 >
 	<ul class="mx-auto grid max-w-md grid-cols-4">
 		{#each items as item (item.href)}
-			{@const current = page.url.pathname === item.href}
+			{@const current =
+				page.url.pathname === item.href ||
+				(item.href === items[0].href && page.url.pathname.startsWith(REPORT_PREFIX))}
 			<li>
 				<a
 					href={item.href}

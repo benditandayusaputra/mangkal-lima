@@ -32,7 +32,9 @@ export function createHomeMap(options: HomeMapOptions): HomeMapView {
 		bounds: [...options.bounds],
 		attributionControl: false
 	});
-	map.addControl(new AttributionControl({ customAttribution: [...options.attributions] }));
+	map.addControl(
+		new AttributionControl({ compact: true, customAttribution: [...options.attributions] })
+	);
 	map.addControl(new NavigationControl({ showCompass: false }), 'bottom-right');
 	map.on('moveend', (event) => {
 		if (!('originalEvent' in event) || event.originalEvent === undefined) return;

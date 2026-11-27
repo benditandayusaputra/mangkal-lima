@@ -71,6 +71,12 @@ class BaseScoreRepository {
                 .update();
     }
 
+    void deleteOtherVersions(String version) {
+        jdbc.sql("delete from cell_base_score where model_version <> :version")
+                .param("version", version)
+                .update();
+    }
+
     void insert(String version, List<BaseScoreRow> rows) {
         SqlParameterSource[] parameters = rows.stream()
                 .map(row -> new MapSqlParameterSource(Map.of(

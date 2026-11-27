@@ -19,6 +19,8 @@
 
 	const PERCENT = 100;
 
+	const area = $derived(cells.find((cell) => cell.cell === explanation?.cell)?.kelurahan);
+
 	const largest = $derived(
 		Math.max(1, ...(explanation?.components ?? []).map((part) => Math.abs(part.value)))
 	);
@@ -62,6 +64,9 @@
 				<span class="text-xs font-bold">{t('map.cell.score')}</span>
 			</span>
 			<div class="flex flex-col gap-1.5">
+				{#if area}
+					<p class="font-extrabold">{t('map.cell.area', { area })}</p>
+				{/if}
 				<p class="text-sm text-ink-muted">
 					{t('map.cell.context', {
 						product: t(`product.${filter.product}`),

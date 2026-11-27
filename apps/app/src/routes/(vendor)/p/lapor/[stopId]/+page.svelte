@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
+	import Icon from '#lib/components/Icon.svelte';
 	import BigChoice from '#lib/components/lansia/BigChoice.svelte';
 	import ThanksPanel from '#lib/components/lansia/ThanksPanel.svelte';
 	import AskBubble from '#lib/features/pedagang/AskBubble.svelte';
@@ -56,7 +57,17 @@
 
 <div class="flex flex-col gap-4 p-4">
 	<header class="flex min-h-12 items-center justify-between font-extrabold">
-		<span>{step === 'reason' ? t('vendor.reason.header') : t('app.name')}</span>
+		{#if step === 'reason'}
+			<span>{t('vendor.reason.header')}</span>
+		{:else}
+			<a
+				href={resolve('/(vendor)/p')}
+				class="-ml-2 flex min-h-12 items-center gap-1 px-2 font-bold text-brand no-underline"
+			>
+				<Icon name="chevronLeft" />
+				{t('vendor.report.back')}
+			</a>
+		{/if}
 		<span class="text-lg font-normal text-ink-muted">{jakartaClock(session.now)}</span>
 	</header>
 	{#if step === 'thanksReport'}

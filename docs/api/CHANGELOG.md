@@ -2,6 +2,7 @@
 
 ## 2026-11-27
 
+- Tambahan (tidak memecah): `HeatCell` pada `GET /api/v1/map/heat` kini memuat `kelurahan` (opsional), supaya tabel sel teratas bisa menyebut wilayahnya.
 - Tambahan (tidak memecah): `GET /api/v1/auth/demo` mengembalikan daftar akun demo (`DemoAccountsView`, kosong bila `DEMO_LOGIN_ENABLED` mati), dan `POST /api/v1/auth/demo/{account}` dengan `account` salah satu `VENDOR`, `COMPANION`, `ADMIN` langsung membuat sesi dan mengembalikan `SessionUser`. `404` bila demo login mati.
 - Tambahan (tidak memecah): `GET /api/v1/companion/vendors/{id}/plan/preview` mengembalikan `PlanView` perkiraan jadwal besok. Jadwal dihitung dengan planner yang sama tetapi tidak disimpan dan tidak mengirim pesan, sehingga `planId` dan `id` titiknya tidak bisa dipakai di endpoint lain. Bila jadwal besok sudah ada, jadwal itu yang dikembalikan. `404` bila besok bukan hari kerja pedagang.
 - Tambahan (tidak memecah): `VendorUpdateRequest` (`PATCH /api/v1/companion/vendors/{id}`) kini menerima `removeWaPhone` untuk menghapus nomor WhatsApp dan `consentWhatsapp` untuk memberi atau mencabut persetujuan WhatsApp. Mengirim `waPhone` bersama `removeWaPhone: true` ditolak `422`. Perubahan persetujuan dicatat di audit log.

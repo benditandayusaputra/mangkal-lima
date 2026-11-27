@@ -94,7 +94,9 @@ function createMap(options: HeatMapOptions): MapLibreMap {
 		bounds: [...options.bounds],
 		attributionControl: false
 	});
-	map.addControl(new AttributionControl({ customAttribution: [...options.attributions] }));
+	map.addControl(
+		new AttributionControl({ compact: true, customAttribution: [...options.attributions] })
+	);
 	map.addControl(new NavigationControl({ showCompass: false }), 'bottom-right');
 	listenForSelection(map, options.onSelect);
 	return map;

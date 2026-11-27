@@ -34,7 +34,7 @@ class StopPointRepository {
     }
 
     List<StopPointView> page(int limit, int offset) {
-        return jdbc.sql(STOP_COLUMNS + " order by s.label limit :limit offset :offset")
+        return jdbc.sql(STOP_COLUMNS + " order by s.active desc, s.label limit :limit offset :offset")
                 .param("limit", limit)
                 .param("offset", offset)
                 .query(this::toStop)

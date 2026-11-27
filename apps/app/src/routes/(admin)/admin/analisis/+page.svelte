@@ -23,7 +23,7 @@
 	});
 
 	const optionalPercent = (value: number | null | undefined) =>
-		value === undefined || value === null ? t('admin.metrics.none') : percent(value);
+		value === undefined || value === null ? undefined : percent(value);
 </script>
 
 <svelte:head>

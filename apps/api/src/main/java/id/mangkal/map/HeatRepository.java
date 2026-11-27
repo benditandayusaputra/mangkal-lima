@@ -31,6 +31,15 @@ class HeatRepository {
                 .list();
     }
 
+    Map<Long, String> kelurahanNames() {
+        return jdbc
+                .sql("select cell, kelurahan from h3_cells where in_service_area and kelurahan is not null")
+                .query((rs, row) -> Map.entry(rs.getLong("cell"), rs.getString("kelurahan")))
+                .list()
+                .stream()
+                .collect(Collectors.toUnmodifiableMap(Map.Entry::getKey, Map.Entry::getValue));
+    }
+
     Map<Long, CellScore> baseScores(HeatKey key) {
         return jdbc
                 .sql("""

@@ -9,7 +9,7 @@ export const HEAT_BUCKETS = 6;
 
 const PERCENT = 100;
 
-export function topCells(cells: readonly ScoredCell[], count = TOP_CELL_COUNT): ScoredCell[] {
+export function topCells<T extends ScoredCell>(cells: readonly T[], count = TOP_CELL_COUNT): T[] {
 	return [...cells].sort((a, b) => b.score - a.score).slice(0, count);
 }
 

@@ -1183,6 +1183,7 @@ export interface components {
         };
         HeatCell: {
             cell: string;
+            kelurahan?: string;
             /** Format: int32 */
             score: number;
         };

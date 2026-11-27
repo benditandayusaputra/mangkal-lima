@@ -110,7 +110,9 @@ function baseMap(options: RouteMapOptions): MapLibreMap {
 		bounds: [...options.bounds],
 		attributionControl: false
 	});
-	map.addControl(new AttributionControl({ customAttribution: [...options.attributions] }));
+	map.addControl(
+		new AttributionControl({ compact: true, customAttribution: [...options.attributions] })
+	);
 	map.addControl(new NavigationControl({ showCompass: false }), 'bottom-right');
 	return map;
 }

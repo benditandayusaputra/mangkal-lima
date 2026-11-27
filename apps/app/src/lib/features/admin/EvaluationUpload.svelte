@@ -41,7 +41,7 @@
 				accept=".csv,text/csv"
 				required
 				bind:files
-				class="rounded-xl border-[1.5px] border-line bg-surface p-2.5 font-normal"
+				class="rounded-xl border-[1.5px] border-line bg-surface p-2.5 font-normal file:mr-3 file:min-h-10 file:cursor-pointer file:rounded-button file:border-0 file:bg-brand-soft file:px-4 file:font-bold file:text-brand"
 			/>
 		</label>
 		<button

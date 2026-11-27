@@ -2722,6 +2722,9 @@
           "cell" : {
             "type" : "string"
           },
+          "kelurahan" : {
+            "type" : "string"
+          },
           "score" : {
             "type" : "integer",
             "format" : "int32"

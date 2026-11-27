@@ -57,6 +57,7 @@ public class HeatLayerService {
         List<Long> cells = repository.serviceCells();
         Map<Long, CellScore> base = repository.baseScores(key);
         Map<Long, CellQuality> qualities = repository.qualities(key);
+        Map<Long, String> names = repository.kelurahanNames();
         ScoreFormula formula = model.formula();
         double[] raw = cells.stream()
                 .mapToDouble(cell -> rawScore(
@@ -67,7 +68,8 @@ public class HeatLayerService {
         int[] scores = Percentiles.rank(raw);
         List<HeatCell> heat = IntStream.range(0, cells.size())
                 .filter(index -> raw[index] > 0)
-                .mapToObj(index -> new HeatCell(grid.toHex(cells.get(index)), scores[index]))
+                .mapToObj(
+                        index -> new HeatCell(grid.toHex(cells.get(index)), scores[index], names.get(cells.get(index))))
                 .toList();
         return new HeatLayer(key, cells, scores, new HeatLayer.LayerInputs(heat, base, qualities));
     }

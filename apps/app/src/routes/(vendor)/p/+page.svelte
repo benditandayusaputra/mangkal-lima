@@ -61,7 +61,7 @@
 			<OfflineNotice savedAt={session.savedAt} />
 		{/if}
 		{#if session.plan.changeReason && active}
-			<p class="rounded-[20px] bg-info-soft p-4 text-info">
+			<p role="status" class="rounded-[20px] bg-info-soft p-4 text-info">
 				{t('vendor.changed', { reason: session.plan.changeReason })}
 			</p>
 		{/if}

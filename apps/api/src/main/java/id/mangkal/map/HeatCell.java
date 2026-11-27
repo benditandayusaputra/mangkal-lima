@@ -1,3 +1,5 @@
 package id.mangkal.map;
 
-public record HeatCell(String cell, int score) {}
+import org.jspecify.annotations.Nullable;
+
+public record HeatCell(String cell, int score, @Nullable String kelurahan) {}

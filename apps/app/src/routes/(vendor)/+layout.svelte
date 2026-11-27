@@ -12,6 +12,7 @@
 
 	const { children }: LayoutProps = $props();
 	const CLOCK_TICK_MS = 30_000;
+	const PLAN_REFRESH_MS = 120_000;
 
 	const session = new VendorSession();
 	provideVendorSession(session);
@@ -33,13 +34,25 @@
 		const timer = setInterval(() => {
 			session.tick();
 		}, CLOCK_TICK_MS);
+		const refresher = setInterval(() => {
+			if (document.visibilityState === 'visible') void sync();
+		}, PLAN_REFRESH_MS);
 		return () => {
 			clearInterval(timer);
+			clearInterval(refresher);
 		};
 	});
 </script>
 
 <svelte:window ononline={() => void sync()} />
+<svelte:document
+	onvisibilitychange={() => {
+		if (document.visibilityState === 'visible') {
+			session.tick();
+			void sync();
+		}
+	}}
+/>
 
 <div class="min-h-dvh bg-canvas pb-24 text-lansia text-ink">
 	<main id="main" tabindex="-1" class="mx-auto flex max-w-md flex-col gap-4">

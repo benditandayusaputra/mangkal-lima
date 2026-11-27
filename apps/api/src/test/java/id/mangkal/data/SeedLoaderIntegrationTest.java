@@ -89,6 +89,26 @@ class SeedLoaderIntegrationTest extends PostgisContainerTest {
                 .isOne();
     }
 
+    @Test
+    void recomputingScoresDropsOtherModelVersions() {
+        TestFixtures.seedTebet(jdbc, grid);
+        jdbc.sql(
+                        "insert into model_versions (id, params, data_version) values ('m-lama', '{}', 'lama') on conflict do nothing")
+                .update();
+        jdbc.sql("""
+                insert into cell_base_score (model_version, product, day_type, hour, cell, demand, competitors, top_components)
+                values ('m-lama', 'KOPI', 'WEEKDAY', 7, :cell, 1, 0, '[]')
+                on conflict do nothing
+                """).param("cell", grid.cellOf(TestFixtures.TEBET)).update();
+
+        baseScores.run();
+
+        assertThat(count("select count(*) from cell_base_score where model_version = 'm-lama'"))
+                .isZero();
+        assertThat(count("select count(*) from cell_base_score where model_version <> 'm-lama'"))
+                .isPositive();
+    }
+
     private int count(String sql) {
         Integer value = jdbc.sql(sql).query(Integer.class).single();
         return value == null ? 0 : value;
