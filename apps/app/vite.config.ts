@@ -24,7 +24,7 @@ export default defineConfig({
 				adapter: adapter({ fallback: SPA_FALLBACK })
 			},
 			{
-				registerType: 'autoUpdate',
+				registerType: 'prompt',
 				base: '/',
 				scope: '/',
 				injectRegister: false,

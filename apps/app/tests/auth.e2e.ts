@@ -48,6 +48,13 @@ test('the demo section stays hidden when demo login is off', async ({ page }) =>
 	await expect(page.getByText(messages['auth.demo.title'])).toHaveCount(0);
 });
 
+test('a used link on a phone that is already signed in opens the plan', async ({ page }) => {
+	await mockAuthApi(page, VENDOR);
+	await mockVendorApi(page);
+	await page.goto(`/m/${EXPIRED_TOKEN}`);
+	await page.waitForURL('**/p');
+});
+
 test(
 	'a companion signs in with email and sees their vendors',
 	{ tag: '@smoke' },

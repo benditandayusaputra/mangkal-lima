@@ -1,5 +1,5 @@
 import { ApiError } from '#lib/api/errors.ts';
-import { consumeLink } from '#lib/auth/auth-api.ts';
+import { consumeLink, fetchMe, type SessionUser } from '#lib/auth/auth-api.ts';
 import { passkeySupported } from '#lib/auth/passkey.ts';
 
 export type LinkStep = 'working' | 'offer' | 'unsupported' | 'done' | 'expired' | 'error';
@@ -15,13 +15,23 @@ export function stepForError(error: unknown): LinkStep {
 	return error instanceof ApiError && EXPIRED_CODES.has(error.code) ? 'expired' : 'error';
 }
 
-export async function signInWithLink(token: string): Promise<LinkStep> {
-	if (!isLinkToken(token)) return 'expired';
+async function isSignedInVendor(): Promise<boolean> {
 	try {
-		const user = await consumeLink(token);
-		if (user.hasPasskey) return 'done';
-	} catch (error) {
-		return stepForError(error);
+		return (await fetchMe()).role === 'VENDOR';
+	} catch {
+		return false;
 	}
+}
+
+export async function signInWithLink(token: string): Promise<LinkStep> {
+	if (!isLinkToken(token)) return (await isSignedInVendor()) ? 'done' : 'expired';
+	let user: SessionUser;
+	try {
+		user = await consumeLink(token);
+	} catch (error) {
+		const step = stepForError(error);
+		return step === 'expired' && (await isSignedInVendor()) ? 'done' : step;
+	}
+	if (user.hasPasskey) return 'done';
 	return (await passkeySupported()) ? 'offer' : 'unsupported';
 }
