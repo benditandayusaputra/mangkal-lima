@@ -51,6 +51,18 @@ public class PlanService {
         if (!WorkDays.includes(vendor.workDays(), date.getDayOfWeek()) || plans.exists(vendorId, date)) {
             return queries.find(vendorId, date);
         }
+        return Optional.of(generate(vendor, date));
+    }
+
+    public Optional<PlanView> restartIfStopped(UUID vendorId, LocalDate date) {
+        PlanningVendor vendor = plans.vendor(vendorId).orElseThrow(ApiException::notFound);
+        boolean isStopped = plans.latest(vendorId, date)
+                .map(plan -> plan.status() == PlanStatus.DAY_OFF || plan.status() == PlanStatus.SOLD_OUT)
+                .orElse(false);
+        return isStopped ? Optional.of(generate(vendor, date)) : generateIfMissing(vendorId, date);
+    }
+
+    private PlanView generate(PlanningVendor vendor, LocalDate date) {
         WorkWindow window = windowOf(vendor, date).startingAt(Jakarta.now(clock));
         String version = versions.scoredVersion();
         ComposedPlan composed = composer.compose(
@@ -61,7 +73,7 @@ public class PlanService {
                         model.vehicle(vendor.vehicle()).maxStops()),
                 version);
         PlanRow plan = writer.write(new PlanDraft(vendor, date, composed, PlanChange.INITIAL, null, null), version);
-        return Optional.of(queries.toView(plan));
+        return queries.toView(plan);
     }
 
     public Optional<PlanView> preview(UUID vendorId, LocalDate date) {

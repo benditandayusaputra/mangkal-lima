@@ -64,7 +64,7 @@ class DemoAccountService {
                         () -> vendors.register(companionId, demoVendor(), true).id());
         LocalDate today = plans.currentDate(vendorId);
         SwitchableClock.at(
-                Jakarta.at(today, MORNING_PLAN_TIME).toInstant(), () -> plans.generateIfMissing(vendorId, today));
+                Jakarta.at(today, MORNING_PLAN_TIME).toInstant(), () -> plans.restartIfStopped(vendorId, today));
         return vendors.userIdOf(vendorId);
     }
 

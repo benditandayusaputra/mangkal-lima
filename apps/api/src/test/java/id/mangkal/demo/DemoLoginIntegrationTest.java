@@ -61,7 +61,14 @@ class DemoLoginIntegrationTest extends PostgisContainerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("ACTIVE"))
                 .andExpect(jsonPath("$.stops").isNotEmpty());
-        signIn("VENDOR").andExpect(jsonPath("$.vendorId").value(vendorId));
+        mvc.perform(post("/api/v1/me/day-off").with(csrf()).cookie(session)).andExpect(status().isOk());
+        Cookie again = signIn("VENDOR")
+                .andExpect(jsonPath("$.vendorId").value(vendorId))
+                .andReturn()
+                .getResponse()
+                .getCookie("MANGKAL_SESSION");
+        mvc.perform(get("/api/v1/me/plan").cookie(again))
+                .andExpect(jsonPath("$.status").value("ACTIVE"));
     }
 
     @Test
