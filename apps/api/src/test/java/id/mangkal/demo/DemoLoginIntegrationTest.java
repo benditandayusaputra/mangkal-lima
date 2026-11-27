@@ -8,6 +8,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import id.mangkal.PostgisContainerTest;
 import id.mangkal.TestFixtures;
+import id.mangkal.data.BaseScoreJob;
 import id.mangkal.geo.H3Grid;
 import jakarta.servlet.http.Cookie;
 import org.junit.jupiter.api.BeforeEach;
@@ -30,6 +31,9 @@ class DemoLoginIntegrationTest extends PostgisContainerTest {
     @Autowired
     private H3Grid grid;
 
+    @Autowired
+    private BaseScoreJob baseScores;
+
     @BeforeEach
     void seed() {
         TestFixtures.seedTebet(jdbc, grid);
@@ -45,6 +49,7 @@ class DemoLoginIntegrationTest extends PostgisContainerTest {
 
     @Test
     void demoVendorSignsInWithTodaysPlanAndStaysTheSameVendor() throws Exception {
+        baseScores.run();
         MvcResult first = signIn("VENDOR")
                 .andExpect(jsonPath("$.role").value("VENDOR"))
                 .andExpect(jsonPath("$.displayName").value("Pak Darto"))
@@ -52,7 +57,10 @@ class DemoLoginIntegrationTest extends PostgisContainerTest {
         String vendorId = com.jayway.jsonpath.JsonPath.read(first.getResponse().getContentAsString(), "$.vendorId");
         Cookie session = first.getResponse().getCookie("MANGKAL_SESSION");
 
-        mvc.perform(get("/api/v1/me/plan").cookie(session)).andExpect(status().isOk());
+        mvc.perform(get("/api/v1/me/plan").cookie(session))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("ACTIVE"))
+                .andExpect(jsonPath("$.stops").isNotEmpty());
         signIn("VENDOR").andExpect(jsonPath("$.vendorId").value(vendorId));
     }
 

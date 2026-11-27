@@ -2,6 +2,8 @@ package id.mangkal.demo;
 
 import id.mangkal.auth.AccountService;
 import id.mangkal.auth.Role;
+import id.mangkal.common.Jakarta;
+import id.mangkal.common.SwitchableClock;
 import id.mangkal.geo.GeoPoint;
 import id.mangkal.plan.PlanService;
 import id.mangkal.planner.VehicleType;
@@ -11,6 +13,8 @@ import id.mangkal.vendor.NewVendor;
 import id.mangkal.vendor.VendorService;
 import id.mangkal.vendor.VendorSummary;
 import java.time.DayOfWeek;
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.List;
 import java.util.UUID;
 import org.springframework.stereotype.Service;
@@ -26,6 +30,7 @@ class DemoAccountService {
     private static final String ADMIN_NAME = "Admin demo";
     private static final GeoPoint VENDOR_HOME = new GeoPoint(-6.2297, 106.8532);
     private static final int VENDOR_LOOKUP_LIMIT = 100;
+    private static final LocalTime MORNING_PLAN_TIME = LocalTime.of(4, 30);
 
     private final AccountService accounts;
     private final VendorService vendors;
@@ -57,7 +62,9 @@ class DemoAccountService {
                 .findFirst()
                 .orElseGet(
                         () -> vendors.register(companionId, demoVendor(), true).id());
-        plans.generateIfMissing(vendorId, plans.currentDate(vendorId));
+        LocalDate today = plans.currentDate(vendorId);
+        SwitchableClock.at(
+                Jakarta.at(today, MORNING_PLAN_TIME).toInstant(), () -> plans.generateIfMissing(vendorId, today));
         return vendors.userIdOf(vendorId);
     }
 
