@@ -41,7 +41,7 @@ dependencies {
     implementation("org.flywaydb:flyway-database-postgresql")
     implementation("org.hibernate.orm:hibernate-spatial")
     implementation("org.springframework.security:spring-security-webauthn")
-    implementation("org.springdoc:springdoc-openapi-starter-webmvc-api:3.2.0")
+    implementation("org.springdoc:springdoc-openapi-starter-webmvc-api:3.2.1")
     implementation("com.github.ben-manes.caffeine:caffeine")
     implementation("com.bucket4j:bucket4j_jdk17-core:8.22.0")
     implementation("com.uber:h3:4.5.1")
