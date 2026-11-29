@@ -2,6 +2,7 @@
 	import { onMount } from 'svelte';
 	import DayOutcomeCard from '#lib/features/pedagang/DayOutcomeCard.svelte';
 	import HistoryDayCard from '#lib/features/pedagang/HistoryDayCard.svelte';
+	import HistorySummary from '#lib/features/pedagang/HistorySummary.svelte';
 	import PlanNotice from '#lib/features/pedagang/PlanNotice.svelte';
 	import VisitHere from '#lib/features/pedagang/VisitHere.svelte';
 	import { HistoryState } from '#lib/features/pedagang/history-state.svelte.ts';
@@ -38,17 +39,24 @@
 			alert
 		/>
 	{:else}
-		{#if !history.todayAnswered || history.outcome === 'saved'}
-			<DayOutcomeCard
-				status={history.outcome}
-				onanswer={(outcome: DayOutcome) => void history.answerToday(outcome)}
-			/>
-		{/if}
+		<DayOutcomeCard
+			status={history.outcome}
+			answered={history.todayOutcome}
+			onanswer={(outcome: DayOutcome) => void history.answerToday(outcome)}
+		/>
 		<VisitHere status={history.visit} onconfirm={() => void history.visitHere()} />
-		{#each history.days as day (day.date)}
-			<HistoryDayCard {day} />
+		{#if history.days.length > 0}
+			<HistorySummary counts={history.reportCounts} />
+			<section aria-labelledby="rincian-hari" class="flex flex-col gap-3">
+				<h2 id="rincian-hari" class="text-[23px] font-extrabold">
+					{t('vendor.history.daysTitle')}
+				</h2>
+				{#each history.days as day, index (day.date)}
+					<HistoryDayCard {day} open={index === 0} />
+				{/each}
+			</section>
 		{:else}
 			<PlanNotice icon="history" tone="neutral" title={t('vendor.history.empty')} />
-		{/each}
+		{/if}
 	{/if}
 </div>

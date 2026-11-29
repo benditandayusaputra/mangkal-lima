@@ -12,19 +12,31 @@
 	let asking = $state(false);
 
 	const big = 'flex min-h-15 w-full items-center justify-center gap-2.5 rounded-button font-bold';
+
+	$effect(() => {
+		if (status === 'saved') asking = false;
+	});
 </script>
 
-{#if asking && status !== 'saved'}
-	<section
-		aria-labelledby="jualan-di-sini"
-		class="flex flex-col gap-3 rounded-3xl bg-surface p-5 shadow-card"
-	>
-		<h2 id="jualan-di-sini" class="text-[23px] font-extrabold">
-			{t('vendor.history.visitConfirm')}
+<section
+	aria-labelledby="jualan-di-sini"
+	class="flex flex-col gap-3 rounded-3xl bg-surface p-5 shadow-card"
+>
+	<div class="flex items-center gap-3">
+		<span
+			aria-hidden="true"
+			class="flex size-11 flex-none items-center justify-center rounded-xl bg-brand-soft text-brand"
+		>
+			<Icon name="pin" />
+		</span>
+		<h2 id="jualan-di-sini" class="text-[23px] leading-tight font-extrabold">
+			{asking ? t('vendor.history.visitConfirm') : t('vendor.history.visitTitle')}
 		</h2>
+	</div>
+	{#if asking}
 		<button
 			type="button"
-			class="{big} bg-brand text-on-brand"
+			class="{big} bg-brand text-on-brand hover:bg-brand-strong"
 			disabled={status === 'busy'}
 			aria-busy={status === 'busy'}
 			onclick={onconfirm}
@@ -39,12 +51,14 @@
 		{#if status === 'failed'}
 			<p role="alert" class="text-danger">{t('vendor.settings.locationFailed')}</p>
 		{/if}
-	</section>
-{:else}
-	<button type="button" class="{big} bg-brand text-on-brand" onclick={() => (asking = true)}>
-		<Icon name="pin" />{t('vendor.history.visitHere')}
-	</button>
-	{#if status === 'saved'}
-		<p role="status" class="font-bold text-success">{t('vendor.history.visitSaved')}</p>
+	{:else}
+		<p class="text-ink-muted">{t('vendor.history.visitHint')}</p>
+		<button
+			type="button"
+			class="{big} border-[1.5px] border-brand text-brand hover:bg-brand-soft"
+			onclick={() => (asking = true)}
+		>
+			<Icon name="locate" />{t('vendor.history.visitHere')}
+		</button>
 	{/if}
-{/if}
+</section>

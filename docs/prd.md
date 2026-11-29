@@ -208,7 +208,7 @@ Setiap FR punya pemilik sisi (BE, FE, atau keduanya) supaya rencana backend dan 
 | FR-53 | Alasan menentukan cara laporan dipakai model (aturan di bagian 14): Hujan, Disuruh pindah atau ada pungutan, dan Tidak jadi ke sana tidak menurunkan kualitas sel; Banyak saingan menambah umpan balik kompetisi | BE |
 | FR-54 | Riwayat kunjungan: setiap titik jadwal punya status Didatangi, Tidak didatangi, atau Tidak diketahui beserta buktinya; pedagang bisa menandai "Saya jualan di sini" dengan membagikan lokasi, yang disimpan sebagai sel H3 tanpa koordinat mentah | BE, FE |
 | FR-55 | `/p/riwayat` menampilkan 14 hari terakhir (tanggal, tempat, hasil, alasan) dalam huruf besar; pendamping melihat 30 hari di `/pendamping/[id]` | FE, BE |
-| FR-56 | Ringkasan akhir hari: satu pertanyaan "Dibanding hari biasa, hari ini?" dengan tombol Lebih laku, Sama saja, Kurang laku, dikirim 30 menit setelah titik terakhir bila jendela 24 jam terbuka; juga bisa dijawab di `/p/riwayat` | BE, FE |
+| FR-56 | Ringkasan akhir hari: satu pertanyaan "Dibanding hari biasa, jualan hari ini bagaimana?" dengan tombol Lebih laku, Sama saja, Kurang laku, dikirim 30 menit setelah titik terakhir bila jendela 24 jam terbuka; juga bisa dijawab di `/p/riwayat` | BE, FE |
 
 **Admin dan evaluasi**
 
@@ -247,9 +247,9 @@ Ada empat area: publik, pedagang, pendamping, dan admin. Semua rute di bawah dil
 
 | Rute | Peran | Isi utama |
 | --- | --- | --- |
-| `/` | Publik | Masalah dalam satu kalimat, cara kerja tiga langkah, tombol "Coba sebagai pedagang" dan "Lihat peta", angka validasi lapangan |
+| `/` | Publik | Masalah dalam satu kalimat, cara kerja tiga langkah, tombol "Lihat simulasi" dan "Lihat peta", cara validasi rekomendasi |
 | `/coba` | Publik | Simulator chat WhatsApp dalam bingkai HP; panel samping "Majukan jam" (04.30, 05.00, jam pindah, jam selesai titik) dan "Buka mode lansia" |
-| `/peta` | Publik | Peta panas H3 per jam, pilihan jenis dagangan dan jenis hari, penggeser jam, laci penjelasan sel |
+| `/peta` | Perlu masuk (tamu melihat pratinjau buram dengan ajakan masuk) | Peta panas H3 per jam, pilihan jenis dagangan dan jenis hari, penggeser jam, laci penjelasan sel |
 | `/tentang-data` | Publik | Sumber data, lisensi, rumus skor dalam bahasa awam, keterbatasan |
 | `/privasi` | Publik | Data yang disimpan, alasan, masa simpan, cara mencabut persetujuan |
 | `/masuk`, `/daftar` | Publik | Tombol utama "Masuk dengan sidik jari" (passkey) untuk semua peran; cadangan: minta tautan WhatsApp (pedagang) atau email dan kata sandi (pendamping); daftar pendamping |
@@ -333,7 +333,7 @@ Semua teks untuk pedagang ditulis seperti tetangga yang sopan bicara: pendek, me
 | Pertanyaan alasan setelah Sepi | Maaf ya, Pak, sepi. Kira-kira kenapa? \[Orangnya sedikit\] \[Banyak saingan\] \[Alasan lain\] |
 | Layar Alasan lain | \[Hujan\] \[Disuruh pindah atau ada pungutan\] \[Tidak jadi ke sana\] |
 | Setelah alasan | Terima kasih, Pak. Ini jadi bahan untuk jadwal berikutnya. |
-| Ringkasan akhir hari | Dibanding hari biasa, hari ini? \[Lebih laku\] \[Sama saja\] \[Kurang laku\] |
+| Ringkasan akhir hari | Dibanding hari biasa, jualan hari ini bagaimana? \[Lebih laku\] \[Sama saja\] \[Kurang laku\] |
 | Jualan di luar jadwal | Bapak jualan di sini hari ini? \[Ya, catat\] \[Batal\] |
 | Kosong di `/p/riwayat` | Belum ada riwayat. Riwayat muncul setelah Bapak melapor. |
 

@@ -2,6 +2,7 @@
 	import '../app.css';
 	import { afterNavigate } from '$app/navigation';
 	import { focusPageHeading } from '#lib/a11y/focus.ts';
+	import FeedbackDialog from '#lib/components/FeedbackDialog.svelte';
 	import { t } from '#lib/i18n/messages.ts';
 	import type { LayoutProps } from './$types';
 
@@ -26,5 +27,7 @@
 </a>
 
 {@render children()}
+
+<FeedbackDialog />
 
 <div role="status" aria-live="polite" class="sr-only">{status}</div>

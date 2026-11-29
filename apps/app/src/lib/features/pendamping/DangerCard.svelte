@@ -1,4 +1,5 @@
 <script lang="ts">
+	import AcknowledgeCheck from '#lib/components/form/AcknowledgeCheck.svelte';
 	import Icon from '#lib/components/Icon.svelte';
 	import type { IconName } from '#lib/components/icons.ts';
 	import { t } from '#lib/i18n/messages.ts';
@@ -12,6 +13,7 @@
 		readonly confirm: string;
 		readonly yes: string;
 		readonly done: string;
+		readonly acknowledge?: string;
 	}
 
 	interface Props {
@@ -25,6 +27,13 @@
 	const { id, icon, texts, status, onconfirm }: Props = $props();
 
 	let confirming = $state(false);
+	let understood = $state(false);
+	const ready = $derived(texts.acknowledge === undefined || understood);
+
+	function start(): void {
+		understood = false;
+		confirming = true;
+	}
 
 	async function confirm(): Promise<void> {
 		await onconfirm();
@@ -39,11 +48,14 @@
 	<p>{texts.body}</p>
 	{#if confirming}
 		<p class="font-bold">{texts.confirm}</p>
+		{#if texts.acknowledge !== undefined}
+			<AcknowledgeCheck id="{id}-paham" label={texts.acknowledge} bind:checked={understood} />
+		{/if}
 		<div class="flex flex-col gap-3 sm:flex-row">
 			<button
 				type="button"
-				class="{button} bg-danger text-on-brand"
-				disabled={status === 'busy'}
+				class="{button} bg-danger text-on-brand disabled:opacity-50"
+				disabled={!ready || status === 'busy'}
 				onclick={() => void confirm()}
 			>
 				{texts.yes}
@@ -57,11 +69,7 @@
 			</button>
 		</div>
 	{:else}
-		<button
-			type="button"
-			class="{button} border-[1.5px] border-danger text-danger"
-			onclick={() => (confirming = true)}
-		>
+		<button type="button" class="{button} border-[1.5px] border-danger text-danger" onclick={start}>
 			<Icon name="ban" />
 			{texts.action}
 		</button>

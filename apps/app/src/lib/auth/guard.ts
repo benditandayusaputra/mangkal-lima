@@ -2,7 +2,7 @@ import { redirect } from '@sveltejs/kit';
 import { resolve } from '$app/paths';
 import { ApiError } from '#lib/api/errors.ts';
 import { fetchMe, type Role, type SessionUser } from './auth-api';
-import { redirectFor, type HomeRoute } from './roles';
+import { homeFor, redirectFor, type HomeRoute } from './roles';
 
 const SEE_OTHER = 303;
 
@@ -25,4 +25,15 @@ export async function requireRole(allowed: readonly Role[]): Promise<SessionUser
 	const { user, target } = await checkRole(allowed);
 	if (target !== undefined) redirect(SEE_OTHER, resolve(target));
 	return user;
+}
+
+export async function redirectSignedIn(): Promise<void> {
+	let user: SessionUser;
+	try {
+		user = await fetchMe();
+	} catch (error) {
+		if (error instanceof ApiError) return;
+		throw error;
+	}
+	redirect(SEE_OTHER, resolve(homeFor(user)));
 }

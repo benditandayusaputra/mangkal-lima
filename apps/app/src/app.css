@@ -29,6 +29,32 @@
 		color: var(--color-brand-strong);
 	}
 
+	:where(a, button, summary, select, input, textarea, [role='button'], [role='tab'], label) {
+		transition-property: color, background-color, border-color, box-shadow, transform, opacity;
+		transition-duration: 160ms;
+		transition-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+	}
+
+	:where(button, summary, [role='button'], [role='tab']):not(:disabled) {
+		cursor: pointer;
+	}
+
+	:where(button, [role='button']):disabled {
+		cursor: not-allowed;
+	}
+
+	:where(button, [role='button'], a[class*='rounded-button'], a[class*='rounded-pill']):not(
+			:disabled
+		):hover {
+		transform: translateY(-1px);
+	}
+
+	:where(button, [role='button'], a[class*='rounded-button'], a[class*='rounded-pill']):not(
+			:disabled
+		):active {
+		transform: translateY(0) scale(0.98);
+	}
+
 	:focus-visible {
 		outline: 3px solid var(--color-focus);
 		outline-offset: 3px;

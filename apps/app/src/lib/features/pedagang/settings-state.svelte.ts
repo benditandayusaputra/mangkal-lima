@@ -1,3 +1,5 @@
+import { feedback } from '#lib/components/feedback.svelte.ts';
+import { t } from '#lib/i18n/messages.ts';
 import { currentPosition } from './geolocation';
 import { clearOfflineData } from './offline-store';
 import {
@@ -33,19 +35,26 @@ export class SettingsState {
 	}
 
 	async update(section: SettingsSection, update: SettingsUpdate): Promise<boolean> {
-		return this.#run(section, async () => {
+		const saved = await this.#run(section, async () => {
 			this.settings = await updateSettings(update);
 		});
+		if (saved) this.#announceSaved();
+		return saved;
 	}
 
 	async useCurrentLocation(): Promise<void> {
-		await this.#run('home', async () => {
+		const saved = await this.#run('home', async () => {
 			this.settings = await updateSettings({ home: await currentPosition() });
 		});
+		if (saved) this.#announceSaved();
 	}
 
-	async leave(): Promise<void> {
-		await this.#run('leave', async () => {
+	#announceSaved(): void {
+		feedback.show({ title: t('vendor.settings.saved'), body: t('vendor.settings.savedBody') });
+	}
+
+	async leave(): Promise<boolean> {
+		return this.#run('leave', async () => {
 			await revokeConsent();
 			await clearOfflineData();
 		});

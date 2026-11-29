@@ -6,6 +6,7 @@
 	import { fetchMeta, type MapMeta } from '#lib/features/peta/map-api.ts';
 	import { t } from '#lib/i18n/messages.ts';
 	import type { HomeMapView } from './home-map';
+	import { isInside, warnOutsideServiceArea } from './service-area';
 
 	interface Props {
 		readonly error?: string;
@@ -40,7 +41,7 @@
 					styleUrl: tileStyleUrl,
 					bounds: [bounds.west, bounds.south, bounds.east, bounds.north],
 					attributions,
-					onpick: (point) => (value = point)
+					onpick: accept
 				});
 				view = created;
 				if (value) created.show(value);
@@ -52,12 +53,21 @@
 		};
 	});
 
+	function accept(point: GeoPoint): void {
+		if (meta && !isInside(point, meta.bounds)) {
+			value = undefined;
+			warnOutsideServiceArea();
+			return;
+		}
+		value = point;
+	}
+
 	async function useHere(): Promise<void> {
 		locating = 'busy';
 		try {
 			const point = await currentPosition();
-			value = point;
-			view?.show(point);
+			accept(point);
+			if (value) view?.show(point);
 			locating = 'idle';
 		} catch {
 			locating = 'failed';

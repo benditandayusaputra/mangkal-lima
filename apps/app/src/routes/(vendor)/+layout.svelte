@@ -3,6 +3,7 @@
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { checkRole } from '#lib/auth/guard.ts';
+	import SiteHeader from '#lib/components/SiteHeader.svelte';
 	import VendorNav from '#lib/features/pedagang/VendorNav.svelte';
 	import {
 		VendorSession,
@@ -54,8 +55,9 @@
 	}}
 />
 
+<SiteHeader signedIn role="VENDOR" />
 <div class="min-h-dvh bg-canvas pb-24 text-lansia text-ink">
-	<main id="main" tabindex="-1" class="mx-auto flex max-w-md flex-col gap-4">
+	<main id="main" tabindex="-1" class="mx-auto flex max-w-md flex-col gap-4 md:max-w-3xl md:pt-4">
 		{@render children()}
 	</main>
 </div>

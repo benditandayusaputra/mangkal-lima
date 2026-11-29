@@ -11,7 +11,7 @@
 		status = 'busy';
 		try {
 			await signOut();
-			await goto(resolve('/(public)/masuk'));
+			await goto(resolve('/(public)/masuk'), { replaceState: true, invalidateAll: true });
 		} catch {
 			status = 'failed';
 		}

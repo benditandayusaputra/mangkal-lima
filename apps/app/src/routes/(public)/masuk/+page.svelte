@@ -2,8 +2,11 @@
 	import { tick } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
+	import { page } from '$app/state';
 	import type { SessionUser } from '#lib/auth/auth-api.ts';
+	import { returnTo } from '#lib/auth/return-to.ts';
 	import { homeFor } from '#lib/auth/roles.ts';
+	import { viewer } from '#lib/auth/viewer.svelte.ts';
 	import Icon from '#lib/components/Icon.svelte';
 	import Disclosure from '#lib/components/form/Disclosure.svelte';
 	import DemoSignIn from '#lib/features/masuk/DemoSignIn.svelte';
@@ -14,7 +17,8 @@
 	let linkOpen = $state(false);
 
 	async function signedIn(user: SessionUser): Promise<void> {
-		await goto(resolve(homeFor(user)));
+		viewer.remember(user);
+		await goto(resolve(returnTo(page.url) ?? homeFor(user)));
 	}
 
 	async function showLink(): Promise<void> {

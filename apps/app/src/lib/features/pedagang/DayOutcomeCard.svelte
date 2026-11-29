@@ -7,31 +7,37 @@
 
 	interface Props {
 		readonly status: ActionState;
+		readonly answered: DayOutcome | undefined;
 		readonly onanswer: (outcome: DayOutcome) => void;
 	}
 
-	const { status, onanswer }: Props = $props();
+	const { status, answered, onanswer }: Props = $props();
 	const OUTCOMES: readonly DayOutcome[] = ['LEBIH_LAKU', 'SAMA', 'KURANG_LAKU'];
 </script>
 
 <section aria-labelledby="hasil-hari" class="flex flex-col gap-3 rounded-3xl bg-accent-soft p-5">
-	<h2 id="hasil-hari" class="flex items-center gap-3 text-[23px] leading-tight font-extrabold">
-		<span
-			aria-hidden="true"
-			class="flex size-11 flex-none items-center justify-center rounded-full bg-surface text-accent-text"
-		>
-			<Icon name="chat" />
-		</span>
+	<span class="text-[17px] font-bold text-accent-text">{t('vendor.history.todayLabel')}</span>
+	<h2 id="hasil-hari" class="text-[23px] leading-tight font-extrabold">
 		{t('vendor.history.question')}
 	</h2>
-	{#if status === 'saved'}
-		<p role="status" class="font-bold text-success">{t('vendor.history.outcomeSaved')}</p>
+	{#if answered}
+		{@const look = OUTCOME_LOOK[answered]}
+		<p class="flex items-center gap-3 rounded-button bg-surface p-3 font-bold">
+			<span
+				aria-hidden="true"
+				class="flex size-10 items-center justify-center rounded-xl {TONE_BADGE[look.tone]}"
+			>
+				<Icon name={look.icon} />
+			</span>
+			{t('vendor.history.outcome', { outcome: t(look.label) })}
+		</p>
 	{:else}
+		<p class="text-ink-muted">{t('vendor.history.questionHint')}</p>
 		{#each OUTCOMES as outcome (outcome)}
 			{@const look = OUTCOME_LOOK[outcome]}
 			<button
 				type="button"
-				class="flex min-h-15 items-center gap-3 rounded-button bg-surface px-3 text-left font-bold"
+				class="flex min-h-15 items-center gap-3 rounded-button border-[1.5px] border-transparent bg-surface px-3 text-left font-bold hover:border-brand"
 				disabled={status === 'busy'}
 				onclick={() => {
 					onanswer(outcome);

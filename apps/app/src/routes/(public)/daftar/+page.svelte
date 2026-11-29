@@ -3,6 +3,7 @@
 	import { resolve } from '$app/paths';
 	import { register } from '#lib/auth/auth-api.ts';
 	import { homeFor } from '#lib/auth/roles.ts';
+	import { viewer } from '#lib/auth/viewer.svelte.ts';
 	import TextField from '#lib/components/form/TextField.svelte';
 	import { registerErrorKey } from '#lib/features/masuk/auth-errors.ts';
 	import { t, type MessageKey } from '#lib/i18n/messages.ts';
@@ -28,6 +29,7 @@
 				email: email.trim(),
 				password
 			});
+			viewer.remember(user);
 			await goto(resolve(homeFor(user)));
 		} catch (failure) {
 			error = registerErrorKey(failure);

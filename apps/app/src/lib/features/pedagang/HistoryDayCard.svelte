@@ -14,9 +14,10 @@
 
 	interface Props {
 		readonly day: HistoryDay;
+		readonly open?: boolean;
 	}
 
-	const { day }: Props = $props();
+	const { day, open = false }: Props = $props();
 
 	const UNREPORTED: Look = { icon: 'dots', tone: 'neutral', label: 'visit.TIDAK_DIKETAHUI' };
 
@@ -36,9 +37,16 @@
 	}
 </script>
 
-<article class="flex flex-col gap-3 rounded-3xl bg-surface p-5 shadow-card">
-	<div class="flex flex-wrap items-center justify-between gap-2">
-		<h2 class="text-[23px] font-extrabold">{dayLabel(day.date)}</h2>
+<details {open} class="group rounded-3xl bg-surface shadow-card">
+	<summary
+		class="flex min-h-18 cursor-pointer list-none flex-wrap items-center gap-x-3 gap-y-1 rounded-3xl p-5 hover:bg-brand-soft/50 [&::-webkit-details-marker]:hidden"
+	>
+		<span class="flex flex-1 flex-col">
+			<span class="text-[23px] font-extrabold">{dayLabel(day.date)}</span>
+			<span class="text-ink-muted">
+				{t('vendor.history.dayStops', { count: day.visits.length })}
+			</span>
+		</span>
 		{#if day.outcome}
 			{@const look = OUTCOME_LOOK[day.outcome]}
 			<span
@@ -49,8 +57,14 @@
 				<Icon name={look.icon} size="sm" />{t('vendor.history.outcome', { outcome: t(look.label) })}
 			</span>
 		{/if}
-	</div>
-	<ul class="flex flex-col gap-4">
+		<span
+			aria-hidden="true"
+			class="flex size-10 items-center justify-center rounded-full bg-canvas text-brand transition-transform group-open:rotate-90"
+		>
+			<Icon name="chevronRight" />
+		</span>
+	</summary>
+	<ul class="flex flex-col gap-4 border-t border-line-soft p-5">
 		{#each day.visits as visit, index (`${visit.planStopId ?? 'luar'}-${String(index)}`)}
 			{@const look = lookOf(visit)}
 			<li class="flex gap-3">
@@ -84,4 +98,4 @@
 			</li>
 		{/each}
 	</ul>
-</article>
+</details>

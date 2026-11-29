@@ -1,5 +1,9 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { goto } from '$app/navigation';
+	import { resolve } from '$app/paths';
+	import { endDeletedSession } from '#lib/auth/sign-out.ts';
+	import { feedback } from '#lib/components/feedback.svelte.ts';
 	import Icon from '#lib/components/Icon.svelte';
 	import GoodsSection from '#lib/features/pedagang/GoodsSection.svelte';
 	import LeaveSection from '#lib/features/pedagang/LeaveSection.svelte';
@@ -18,6 +22,13 @@
 	onMount(() => {
 		void prefs.refresh();
 	});
+
+	async function leave(): Promise<void> {
+		if (!(await prefs.leave())) return;
+		await endDeletedSession();
+		await goto(resolve('/(public)/masuk'), { replaceState: true });
+		feedback.show({ title: t('vendor.settings.leaveDone'), icon: 'check' });
+	}
 </script>
 
 <svelte:head>
@@ -93,6 +104,6 @@
 		<h2 class="text-[17px] text-ink-muted">{t('vendor.settings.account')}</h2>
 		<PasskeySection />
 		<SignOutSection />
-		<LeaveSection save={prefs.stateOf('leave')} onleave={() => void prefs.leave()} />
+		<LeaveSection save={prefs.stateOf('leave')} onleave={() => void leave()} />
 	{/if}
 </div>
