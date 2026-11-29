@@ -13,7 +13,9 @@
 </script>
 
 <header
-	class="flex flex-col gap-5 px-5 pt-5 pb-12 text-on-brand {offline ? 'bg-ink-subtle' : 'bg-brand'}"
+	class="flex flex-col gap-5 px-5 pt-5 pb-12 text-on-brand md:mx-4 md:rounded-sheet {offline
+		? 'bg-ink-subtle'
+		: 'bg-brand'}"
 >
 	<div class="flex items-center justify-between gap-3">
 		<span class="flex items-center gap-2 text-xl font-extrabold tracking-tight lowercase">

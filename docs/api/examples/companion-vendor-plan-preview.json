@@ -15,6 +15,10 @@
         "seq": 1,
         "route": "MAIN",
         "label": "depan SD Tebet Barat 01",
+        "place": "SD Tebet Barat 01",
+        "whereabouts": [
+          "depan SD Tebet Barat 01"
+        ],
         "lat": -6.2321,
         "lng": 106.8497,
         "start": "06:00",
@@ -34,11 +38,18 @@
         "seq": 2,
         "route": "MAIN",
         "label": "ujung Gang Mawar dekat masjid",
+        "place": "Gang Mawar",
+        "whereabouts": [
+          "ujung Gang Mawar",
+          "dekat masjid"
+        ],
         "lat": -6.2335,
         "lng": 106.8511,
         "start": "08:30",
         "end": "10:30",
-        "reasons": ["titik teduh, aman kalau hujan"],
+        "reasons": [
+          "titik teduh, aman kalau hujan"
+        ],
         "confidence": "PERKIRAAN",
         "isTrial": false,
         "reported": null,
@@ -50,11 +61,15 @@
         "seq": 3,
         "route": "MAIN",
         "label": "Lokbin Tebet Timur",
+        "place": "Lokbin Tebet Timur",
+        "whereabouts": [],
         "lat": -6.2362,
         "lng": 106.8571,
         "start": "11:00",
         "end": "13:00",
-        "reasons": ["dekat 6 kantor saat jam istirahat"],
+        "reasons": [
+          "dekat 6 kantor saat jam istirahat"
+        ],
         "confidence": "DIDUKUNG_LAPORAN",
         "isTrial": false,
         "reported": null,
@@ -66,11 +81,17 @@
         "seq": 4,
         "route": "MAIN",
         "label": "Gang Kenanga belakang puskesmas",
+        "place": "Gang Kenanga",
+        "whereabouts": [
+          "belakang puskesmas"
+        ],
         "lat": -6.2389,
         "lng": 106.854,
         "start": "13:30",
         "end": "14:30",
-        "reasons": ["titik baru, belum ada laporan"],
+        "reasons": [
+          "titik baru, belum ada laporan"
+        ],
         "confidence": "PERKIRAAN",
         "isTrial": true,
         "reported": null,
@@ -82,11 +103,18 @@
         "seq": 5,
         "route": "MAIN",
         "label": "ujung Gang Melati dekat sekolah",
+        "place": "Gang Melati",
+        "whereabouts": [
+          "ujung Gang Melati",
+          "dekat sekolah"
+        ],
         "lat": -6.2298,
         "lng": 106.8466,
         "start": "15:00",
         "end": "17:00",
-        "reasons": ["dekat sekolah saat jam pulang"],
+        "reasons": [
+          "dekat sekolah saat jam pulang"
+        ],
         "confidence": "PERKIRAAN",
         "isTrial": false,
         "reported": null,

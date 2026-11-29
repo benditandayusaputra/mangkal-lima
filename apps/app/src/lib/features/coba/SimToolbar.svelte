@@ -32,11 +32,11 @@
 			<button
 				type="button"
 				aria-pressed={active}
-				disabled={session.status === 'starting'}
+				disabled={session.status === 'starting' || session.busy}
 				onclick={() => {
 					void session.start(persona.id);
 				}}
-				class="flex flex-none items-center gap-2 rounded-pill border-[1.5px] py-1 pr-3.5 pl-1 text-sm font-bold {active
+				class="flex flex-none items-center gap-2 rounded-pill border-[1.5px] py-1 pr-3.5 pl-1 text-sm font-bold enabled:hover:border-brand disabled:opacity-50 {active
 					? 'border-brand bg-brand-soft text-brand'
 					: 'border-line text-ink'}"
 			>

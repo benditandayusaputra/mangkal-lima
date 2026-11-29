@@ -13,15 +13,17 @@
 	const field = 'min-h-12 w-full rounded-xl border-[1.5px] border-line bg-surface px-3 text-ink';
 </script>
 
-<TextField
-	id="acara-nama"
-	label={t('admin.events.name')}
-	maxlength={LIMIT.name}
-	required
-	bind:value={form.name}
-/>
+<div class="md:col-span-2">
+	<TextField
+		id="acara-nama"
+		label={t('admin.events.name')}
+		maxlength={LIMIT.name}
+		required
+		bind:value={form.name}
+	/>
+</div>
 <LocationFields id="acara-lokasi" bind:lat={form.lat} bind:lng={form.lng} />
-<label class="flex flex-col gap-1.5 font-bold">
+<label class="flex flex-col gap-1.5 self-start font-bold">
 	{t('admin.events.radius')}
 	<input
 		type="number"
@@ -34,7 +36,6 @@
 </label>
 <div class="flex flex-col gap-1.5">
 	<label for="acara-pengali" class="font-bold">{t('admin.events.multiplier')}</label>
-	<p id="acara-pengali-hint" class="text-sm text-ink-muted">{t('admin.events.multiplierHint')}</p>
 	<input
 		id="acara-pengali"
 		type="number"
@@ -45,6 +46,7 @@
 		bind:value={form.multiplier}
 		class={field}
 	/>
+	<p id="acara-pengali-hint" class="text-sm text-ink-muted">{t('admin.events.multiplierHint')}</p>
 </div>
 <label class="flex flex-col gap-1.5 font-bold">
 	{t('admin.events.startsAt')}

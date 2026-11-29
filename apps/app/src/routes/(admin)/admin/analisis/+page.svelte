@@ -9,6 +9,9 @@
 	import MissedStops from '#lib/features/admin/MissedStops.svelte';
 	import ReasonBars from '#lib/features/admin/ReasonBars.svelte';
 	import StatCard from '#lib/features/admin/StatCard.svelte';
+	import CardSkeleton from '#lib/features/admin/CardSkeleton.svelte';
+	import StatSkeleton from '#lib/features/admin/StatSkeleton.svelte';
+	import TableSkeleton from '#lib/features/admin/TableSkeleton.svelte';
 	import { AnalysisState, calibrationRows } from '#lib/features/admin/analysis-state.svelte.ts';
 	import type { AnalysisActionType, MissedStop } from '#lib/features/admin/admin-api.ts';
 	import { percent } from '#lib/features/admin/format.ts';
@@ -22,6 +25,9 @@
 		void board.reports.refresh();
 	});
 
+	const SKELETON = { stats: 4, bars: 10, rows: 4, columns: 6 } as const;
+	const statGrid = 'grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4';
+
 	const optionalPercent = (value: number | null | undefined) =>
 		value === undefined || value === null ? undefined : percent(value);
 </script>
@@ -34,10 +40,22 @@
 
 <AnalysisFilters {board} />
 
-<LoadBlock load={board.load} empty={false} onretry={() => void board.refresh()}>
+{#snippet placeholder()}
+	<div class={statGrid}><StatSkeleton count={SKELETON.stats} /></div>
+	<CardSkeleton>
+		<div class="flex flex-col gap-2">
+			{#each { length: SKELETON.bars }, row (row)}
+				<span class="h-3.5 animate-pulse rounded-pill bg-canvas"></span>
+			{/each}
+		</div>
+		<TableSkeleton rows={SKELETON.rows} columns={SKELETON.columns} />
+	</CardSkeleton>
+{/snippet}
+
+<LoadBlock load={board.load} empty={false} onretry={() => void board.refresh()} {placeholder}>
 	{#if board.analysis}
 		{@const { summary } = board.analysis}
-		<div class="grid grid-cols-2 gap-3 xl:grid-cols-4">
+		<div class={statGrid}>
 			<StatCard
 				icon="pin"
 				label={t('admin.analysis.visitRate')}

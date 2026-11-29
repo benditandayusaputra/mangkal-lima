@@ -16,6 +16,7 @@
 </script>
 
 <AdminCard
+	icon="down"
 	id="alasan-sepi"
 	title={t('admin.analysis.reasons')}
 	lead={t('admin.analysis.reasonsNote')}

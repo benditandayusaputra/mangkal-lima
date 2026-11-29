@@ -21,14 +21,19 @@
 					onclick={() => {
 						void session.start(persona.id);
 					}}
-					class="flex w-full items-center gap-3.5 rounded-2xl bg-surface p-3 text-left shadow-card hover:ring-2 hover:ring-brand disabled:opacity-60"
+					class="group flex w-full items-center gap-3.5 rounded-2xl border-[1.5px] border-brand/30 bg-surface p-3 text-left shadow-card hover:border-brand hover:shadow-raised disabled:opacity-60"
 				>
 					<img src={persona.avatar} alt="" width="56" height="56" class="rounded-full" />
 					<span class="flex flex-1 flex-col">
 						<span class="text-lg font-bold">{t(persona.name)}</span>
 						<span class="text-sm text-ink-muted">{t(persona.detail)}</span>
 					</span>
-					<Icon name="chevronRight" class="text-brand" />
+					<span
+						aria-hidden="true"
+						class="flex size-9 flex-none items-center justify-center rounded-full bg-brand-soft text-brand group-hover:bg-brand group-hover:text-on-brand"
+					>
+						<Icon name="chevronRight" />
+					</span>
 				</button>
 			</li>
 		{/each}

@@ -31,7 +31,7 @@
 	});
 
 	async function save(): Promise<void> {
-		if (await editor.save(createAdminUser)) await list.refresh();
+		if (await editor.save(createAdminUser)) await list.refresh(true);
 	}
 
 	async function act(action: () => Promise<unknown>, done: MessageKey): Promise<void> {
@@ -60,7 +60,7 @@
 		'flex min-h-10 items-center gap-1.5 rounded-button border-[1.5px] border-line px-3 text-sm font-bold';
 </script>
 
-<AdminCard id="akun-admin" title={t('admin.users.list')}>
+<AdminCard icon="users" id="akun-admin" title={t('admin.users.list')}>
 	{#snippet aside()}
 		<button
 			type="button"
@@ -75,6 +75,7 @@
 	{/snippet}
 	{#if editor.form}
 		<AdminForm
+			dirty={editor.dirty}
 			title={t('admin.users.add')}
 			error={editor.error}
 			busy={editor.busy}

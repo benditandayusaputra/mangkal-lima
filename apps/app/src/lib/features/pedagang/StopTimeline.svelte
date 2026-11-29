@@ -2,7 +2,7 @@
 	import { resolve } from '$app/paths';
 	import Icon from '#lib/components/Icon.svelte';
 	import { t } from '#lib/i18n/messages.ts';
-	import { clockLabel } from './format';
+	import StopHeading from './StopHeading.svelte';
 	import { canReport, phaseOf, type TimedStop } from './timeline';
 	import { REPORT_LOOK, TONE_BADGE } from './tones';
 	import type { ReportValue } from './vendor-api';
@@ -35,13 +35,7 @@
 				{#if phase === 'done'}<Icon name="check" size="sm" />{:else}{index + 1}{/if}
 			</span>
 			<div class="flex flex-1 flex-col gap-1.5 rounded-[20px] bg-surface p-4 shadow-card">
-				<p class="flex items-baseline gap-2">
-					<span class="text-2xl font-extrabold tabular-nums">{clockLabel(item.stop.start)}</span>
-					<span class="text-[17px] text-ink-muted">
-						{t('vendor.stop.until', { time: clockLabel(item.stop.end) })}
-					</span>
-				</p>
-				<span class="text-[21px] font-bold first-letter:uppercase">{item.stop.label}</span>
+				<StopHeading stop={item.stop} />
 				{#if item.stop.reasons[0]}
 					<span class="text-lg text-ink-subtle first-letter:uppercase">
 						{item.stop.reasons[0]}.

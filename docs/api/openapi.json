@@ -433,6 +433,34 @@
         "tags" : [ "admin-job-controller" ]
       }
     },
+    "/api/v1/admin/maps-links/resolve" : {
+      "post" : {
+        "operationId" : "resolve",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/MapsLinkRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/GeoPoint"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "maps-link-controller" ]
+      }
+    },
     "/api/v1/admin/metrics" : {
       "get" : {
         "operationId" : "metrics",
@@ -2943,6 +2971,17 @@
         },
         "required" : [ "attributions", "bounds", "dayTypes", "modelVersion", "products", "tileStyleUrl" ]
       },
+      "MapsLinkRequest" : {
+        "type" : "object",
+        "properties" : {
+          "url" : {
+            "type" : "string",
+            "maxLength" : 2048,
+            "minLength" : 0
+          }
+        },
+        "required" : [ "url" ]
+      },
       "MessageDirection" : {
         "type" : "string",
         "enum" : [ "IN", "OUT" ]
@@ -3295,6 +3334,9 @@
           "mapsUrl" : {
             "type" : "string"
           },
+          "place" : {
+            "type" : "string"
+          },
           "reasons" : {
             "type" : "array",
             "items" : {
@@ -3317,9 +3359,15 @@
           },
           "start" : {
             "type" : "string"
+          },
+          "whereabouts" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
           }
         },
-        "required" : [ "confidence", "end", "id", "isTrial", "label", "lat", "lng", "mapsUrl", "reasons", "route", "seq", "start" ]
+        "required" : [ "confidence", "end", "id", "isTrial", "label", "lat", "lng", "mapsUrl", "place", "reasons", "route", "seq", "start", "whereabouts" ]
       },
       "PlanView" : {
         "type" : "object",

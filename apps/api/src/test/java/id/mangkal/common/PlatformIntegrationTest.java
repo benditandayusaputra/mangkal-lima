@@ -102,6 +102,22 @@ class PlatformIntegrationTest extends PostgisContainerTest {
     }
 
     @Test
+    void anonymousHeatMapRequestIsUnauthenticatedProblem() throws Exception {
+        mvc.perform(get("/api/v1/map/heat")
+                        .param("product", "KOPI")
+                        .param("dayType", "WEEKDAY")
+                        .param("hour", "10"))
+                .andExpect(status().isUnauthorized())
+                .andExpect(jsonPath("$.code").value("UNAUTHENTICATED"));
+    }
+
+    @Test
+    void anonymousMapMetaStaysPublic() throws Exception {
+        mvc.perform(get("/api/v1/map/meta")).andExpect(status().isOk());
+    }
+
+    @Test
+    @WithMockUser(roles = "COMPANION")
     void invalidQueryParameterReturnsValidationProblem() throws Exception {
         mvc.perform(get("/api/v1/map/heat")
                         .param("product", "KOPI")

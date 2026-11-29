@@ -8,6 +8,10 @@
 	import VendorFields from '#lib/features/pendamping/VendorFields.svelte';
 	import { registerVendor } from '#lib/features/pendamping/companion-api.ts';
 	import { emptyForm, toRegistration, validate } from '#lib/features/pendamping/vendor-form.ts';
+	import {
+		isOutsideServiceArea,
+		warnOutsideServiceArea
+	} from '#lib/features/pendamping/service-area.ts';
 	import { t, type MessageKey } from '#lib/i18n/messages.ts';
 
 	let form = $state(emptyForm());
@@ -36,6 +40,10 @@
 				state: { registered: true }
 			});
 		} catch (error) {
+			if (isOutsideServiceArea(error)) {
+				warnOutsideServiceArea();
+				return;
+			}
 			await report(error instanceof ApiError ? messageKeyForCode(error.code) : 'errors.generic');
 		} finally {
 			busy = false;

@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { resolve } from '$app/paths';
 	import { t } from '#lib/i18n/messages.ts';
+	import PrivacyDialog from './PrivacyDialog.svelte';
 	import type { FormErrors } from './vendor-form';
 
 	interface Props {
@@ -53,7 +53,5 @@
 		<span>{t('companion.form.consentPilot')}</span>
 	</label>
 	<p class="rounded-xl bg-canvas p-4 text-sm text-ink-muted">{t('companion.form.pdp')}</p>
-	<a href={resolve('/(public)/privasi')} class="self-start font-bold text-brand">
-		{t('companion.form.privacyLink')}
-	</a>
+	<PrivacyDialog />
 </div>

@@ -2,7 +2,7 @@
 	import Icon from '#lib/components/Icon.svelte';
 	import { t } from '#lib/i18n/messages.ts';
 	import AudioButton from './AudioButton.svelte';
-	import { clockLabel } from './format';
+	import StopHeading from './StopHeading.svelte';
 	import type { StopPhase } from './timeline';
 	import type { PlanStop } from './vendor-api';
 
@@ -31,20 +31,7 @@
 		</span>
 		<span class="text-lg text-ink-muted">{t('vendor.stop.position', { n: position, total })}</span>
 	</div>
-	<div class="flex flex-col gap-1">
-		<p class="flex flex-wrap items-baseline gap-x-2">
-			<span class="text-lansia-display leading-none font-extrabold tabular-nums">
-				{clockLabel(stop.start)}
-			</span>
-			<span class="text-ink-muted">{t('vendor.stop.until', { time: clockLabel(stop.end) })}</span>
-		</p>
-		<h2
-			id="titik-sekarang"
-			class="text-lansia-title leading-tight font-extrabold tracking-tight first-letter:uppercase"
-		>
-			{stop.label}
-		</h2>
-	</div>
+	<StopHeading {stop} large id="titik-sekarang" />
 	{#if stop.reasons[0]}
 		<p class="flex items-center gap-3">
 			<span

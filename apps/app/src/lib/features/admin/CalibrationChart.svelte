@@ -18,6 +18,7 @@
 </script>
 
 <AdminCard
+	icon="chart"
 	id="kalibrasi"
 	title={t('admin.analysis.calibration')}
 	lead={t('admin.analysis.calibrationLead')}

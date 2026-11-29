@@ -26,9 +26,6 @@
 
 <div class="flex flex-col gap-1.5">
 	<label for={field.id} class="font-bold">{field.label}</label>
-	{#if field.hint}
-		<p id="{field.id}-hint" class="text-sm text-ink-muted">{field.hint}</p>
-	{/if}
 	<input
 		id={field.id}
 		type={field.type ?? 'text'}
@@ -44,6 +41,9 @@
 			? 'border-danger'
 			: 'border-line'}"
 	/>
+	{#if field.hint}
+		<p id="{field.id}-hint" class="text-sm text-ink-muted">{field.hint}</p>
+	{/if}
 	{#if field.error}
 		<p id="{field.id}-error" class="text-sm font-bold text-danger">{field.error}</p>
 	{/if}

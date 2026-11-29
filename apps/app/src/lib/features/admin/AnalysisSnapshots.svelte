@@ -16,7 +16,7 @@
 	const list = $derived(board.reports);
 </script>
 
-<AdminCard id="snapshot" title={t('admin.analysis.snapshots')}>
+<AdminCard icon="download" id="snapshot" title={t('admin.analysis.snapshots')}>
 	{#snippet aside()}
 		<button
 			type="button"

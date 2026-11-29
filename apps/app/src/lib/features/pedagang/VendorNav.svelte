@@ -17,7 +17,7 @@
 	aria-label={t('vendor.nav.label')}
 	class="fixed inset-x-0 bottom-0 z-10 border-t border-line-soft bg-surface pb-[env(safe-area-inset-bottom)]"
 >
-	<ul class="mx-auto grid max-w-md grid-cols-4">
+	<ul class="mx-auto grid max-w-md grid-cols-4 md:max-w-3xl">
 		{#each items as item (item.href)}
 			{@const current =
 				page.url.pathname === item.href ||

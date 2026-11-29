@@ -48,6 +48,7 @@
 <EvaluationUpload />
 
 <AdminCard
+	icon="chart"
 	id="hasil-evaluasi"
 	title={t('admin.eval.results')}
 	lead={latest

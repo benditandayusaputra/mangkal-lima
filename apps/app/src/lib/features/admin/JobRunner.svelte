@@ -31,7 +31,12 @@
 	}
 </script>
 
-<AdminCard id="jalankan-pekerjaan" title={t('admin.jobs.runTitle')} lead={t('admin.jobs.runLead')}>
+<AdminCard
+	icon="play"
+	id="jalankan-pekerjaan"
+	title={t('admin.jobs.runTitle')}
+	lead={t('admin.jobs.runLead')}
+>
 	<ul class="grid gap-3 md:grid-cols-2">
 		{#each JOBS as job (job)}
 			<li class="flex flex-col gap-2 rounded-card border-[1.5px] border-line-soft p-4">

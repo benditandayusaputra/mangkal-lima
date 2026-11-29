@@ -1,4 +1,7 @@
+import { feedback } from '#lib/components/feedback.svelte.ts';
+import { t } from '#lib/i18n/messages.ts';
 import { jakartaDate } from './format';
+import { countReports } from './history-counts';
 import { currentPosition } from './geolocation';
 import {
 	fetchHistory,
@@ -18,9 +21,8 @@ export class HistoryState {
 	visit = $state<ActionState>('idle');
 	readonly today = jakartaDate(Date.now());
 
-	todayAnswered = $derived(
-		this.days.some((day) => day.date === this.today && Boolean(day.outcome))
-	);
+	todayOutcome = $derived(this.days.find((day) => day.date === this.today)?.outcome);
+	reportCounts = $derived(countReports(this.days));
 
 	async refresh(): Promise<void> {
 		this.load = 'loading';
@@ -38,6 +40,7 @@ export class HistoryState {
 			await recordDayOutcome(this.today, outcome);
 			this.days = this.days.map((day) => (day.date === this.today ? { ...day, outcome } : day));
 			this.outcome = 'saved';
+			feedback.show({ title: t('vendor.history.outcomeSaved') });
 		} catch {
 			this.outcome = 'failed';
 		}
@@ -48,6 +51,7 @@ export class HistoryState {
 		try {
 			await recordVisit(await currentPosition());
 			this.visit = 'saved';
+			feedback.show({ title: t('vendor.history.visitSaved'), icon: 'pin' });
 			await this.refresh();
 		} catch {
 			this.visit = 'failed';

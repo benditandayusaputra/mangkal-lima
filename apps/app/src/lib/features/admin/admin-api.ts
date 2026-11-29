@@ -58,6 +58,10 @@ export async function fetchMetrics(): Promise<AdminMetrics> {
 	return present((await api.GET('/api/v1/admin/metrics')).data);
 }
 
+export async function resolveMapsLink(url: string): Promise<Schemas['GeoPoint']> {
+	return present((await api.POST('/api/v1/admin/maps-links/resolve', { body: { url } })).data);
+}
+
 export async function replan(body: ReplanRequest): Promise<number> {
 	return present((await api.POST('/api/v1/admin/replan', { body })).data).queued;
 }

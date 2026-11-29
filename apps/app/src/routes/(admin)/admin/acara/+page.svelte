@@ -24,11 +24,11 @@
 	});
 
 	async function save(): Promise<void> {
-		if (await editor.save(saveEvent)) await list.refresh();
+		if (await editor.save(saveEvent)) await list.refresh(true);
 	}
 
 	async function remove(id: string): Promise<void> {
-		if (await editor.remove(() => deleteEvent(id))) await list.refresh();
+		if (await editor.remove(() => deleteEvent(id))) await list.refresh(true);
 	}
 
 	const small =
@@ -56,6 +56,7 @@
 
 {#if editor.form}
 	<AdminForm
+		dirty={editor.dirty}
 		title={editor.editingId ? t('admin.action.edit') : t('admin.events.add')}
 		error={editor.error}
 		busy={editor.busy}
@@ -74,7 +75,7 @@
 	savedLabel="admin.events.saved"
 />
 
-<AdminCard id="daftar-acara" title={t('admin.events.title')}>
+<AdminCard icon="calendar" id="daftar-acara" title={t('admin.events.title')}>
 	<LoadBlock load={list.load} empty={list.items.length === 0} onretry={() => void list.refresh()}>
 		<div class="overflow-x-auto">
 			<table class="w-full text-left text-sm">

@@ -20,12 +20,7 @@
 		class="mx-auto grid max-w-6xl items-center gap-12 px-5 pt-10 pb-16 lg:grid-cols-2 lg:pt-16 lg:pb-24"
 	>
 		<div class="flex flex-col">
-			<span
-				class="inline-flex items-center gap-1.5 self-start rounded-pill bg-brand-soft py-1.5 pr-3.5 pl-2.5 text-sm font-semibold text-brand"
-			>
-				<Icon name="pin" size="sm" />{t('landing.badge')}
-			</span>
-			<h1 class="mt-6 text-display">
+			<h1 class="text-display">
 				<span class="block">{t('landing.titleStart')}</span>
 				<span class="block">
 					<span class="text-brand-bright">{t('landing.titleHighlight')}</span>

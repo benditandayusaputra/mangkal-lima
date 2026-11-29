@@ -1,6 +1,6 @@
 <script lang="ts">
 	import ClosingCta from '#lib/features/landing/ClosingCta.svelte';
-	import FieldResults from '#lib/features/landing/FieldResults.svelte';
+	import ValidationSection from '#lib/features/landing/ValidationSection.svelte';
 	import HeatPreview from '#lib/features/landing/HeatPreview.svelte';
 	import HowItWorks from '#lib/features/landing/HowItWorks.svelte';
 	import LandingHero from '#lib/features/landing/LandingHero.svelte';
@@ -17,5 +17,5 @@
 <ProblemSection />
 <HowItWorks />
 <HeatPreview />
-<FieldResults />
+<ValidationSection />
 <ClosingCta />

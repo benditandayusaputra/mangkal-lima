@@ -116,7 +116,22 @@ export const ICON_PATHS = {
 		'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z',
 		'M19 8v6',
 		'M16 11h6'
-	]
+	],
+	lock: [
+		'M6 10.5h12a1.5 1.5 0 0 1 1.5 1.5v7.5A1.5 1.5 0 0 1 18 21H6a1.5 1.5 0 0 1-1.5-1.5V12A1.5 1.5 0 0 1 6 10.5z',
+		'M8 10.5V7a4 4 0 0 1 8 0v3.5'
+	],
+	edit: ['M4 20h4L19 9l-4-4L4 16v4z', 'M13.5 6.5l4 4'],
+	upload: [
+		'M12 15V4M7.5 8.5 12 4l4.5 4.5',
+		'M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15'
+	],
+	download: [
+		'M12 4v11M7.5 10.5 12 15l4.5-4.5',
+		'M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15'
+	],
+	chart: ['M4 20h16', 'M7 16v-5M12 16V7M17 16v-8'],
+	alert: ['M12 3.5 2.5 20h19L12 3.5z', 'M12 10v4.5M12 17.5v.01']
 } as const satisfies Record<string, readonly string[]>;
 
 export type IconName = keyof typeof ICON_PATHS;

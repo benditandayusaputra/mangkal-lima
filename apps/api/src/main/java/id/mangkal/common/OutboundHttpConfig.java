@@ -28,7 +28,9 @@ class OutboundHttpConfig {
             "api.open-meteo.com",
             "texttospeech.googleapis.com",
             "speech.googleapis.com",
-            "oauth2.googleapis.com");
+            "oauth2.googleapis.com",
+            "maps.app.goo.gl",
+            "goo.gl");
 
     @Bean
     RestClient outboundRestClient(@Value("${mangkal.llm.base-url:}") String llmBaseUrl) {

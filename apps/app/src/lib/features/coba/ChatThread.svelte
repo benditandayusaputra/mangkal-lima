@@ -4,6 +4,7 @@
 	import { t } from '#lib/i18n/messages.ts';
 	import { dayLabel, jakartaClock, jakartaDate } from '#lib/features/pedagang/format.ts';
 	import ChatOut from './ChatOut.svelte';
+	import ChatSuggestions from './ChatSuggestions.svelte';
 	import DaySummary from './DaySummary.svelte';
 	import type { ChatButton } from './sim-api';
 	import { useSimSession } from './sim-session.svelte';
@@ -18,6 +19,7 @@
 
 	let scroller = $state<HTMLDivElement>();
 
+	const untouched = $derived(session.entries.every((entry) => entry.kind === 'out'));
 	const day = $derived(session.clock ? dayLabel(jakartaDate(Date.parse(session.clock))) : '');
 
 	function time(at: string): string {
@@ -32,7 +34,7 @@
 	}
 
 	$effect(() => {
-		scrollToEnd(session.entries.length, session.dayFinished);
+		scrollToEnd(session.entries.length, session.dayFinished, session.busy);
 	});
 </script>
 
@@ -83,6 +85,18 @@
 			{/if}
 		{/each}
 	</ol>
+	{#if session.busy}
+		<p role="status" class="mt-3 flex items-center gap-2 text-sm font-semibold text-ink-muted">
+			<span
+				aria-hidden="true"
+				class="size-5 animate-spin rounded-full border-[3px] border-brand-soft border-t-brand"
+			></span>
+			{t('coba.waiting')}
+		</p>
+	{/if}
+	{#if untouched && !session.dayFinished}
+		<ChatSuggestions {onlocation} />
+	{/if}
 	{#if session.failed}
 		<p
 			role="alert"

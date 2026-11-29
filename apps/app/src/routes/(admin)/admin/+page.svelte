@@ -1,11 +1,14 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import AdminCard from '#lib/features/admin/AdminCard.svelte';
+	import CardSkeleton from '#lib/features/admin/CardSkeleton.svelte';
 	import AdminHeading from '#lib/features/admin/AdminHeading.svelte';
 	import JobRunner from '#lib/features/admin/JobRunner.svelte';
 	import LoadBlock from '#lib/features/admin/LoadBlock.svelte';
 	import ReplanForm from '#lib/features/admin/ReplanForm.svelte';
 	import StatCard from '#lib/features/admin/StatCard.svelte';
+	import StatSkeleton from '#lib/features/admin/StatSkeleton.svelte';
+	import TableSkeleton from '#lib/features/admin/TableSkeleton.svelte';
 	import { fetchMetrics, type AdminMetrics } from '#lib/features/admin/admin-api.ts';
 	import { dateTime, decimal } from '#lib/features/admin/format.ts';
 	import type { PagedLoad } from '#lib/features/admin/paged.svelte.ts';
@@ -39,6 +42,10 @@
 	const metric = (value: number | null | undefined) =>
 		value === undefined || value === null ? undefined : decimal(value);
 
+	const SKELETON = { stats: 5, rows: 4, columns: 3 } as const;
+	const statGrid =
+		'grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-6 lg:*:col-span-2 lg:[&>*:nth-last-child(-n+2)]:col-span-3';
+
 	const OUTBOX_COUNTS = /PENDING (\d+), FAILED (\d+)/;
 
 	function jobStatus(name: string, status: string): string {
@@ -64,9 +71,14 @@
 
 <AdminHeading title={t('admin.home.title')} lead={t('admin.home.lead')} />
 
-<LoadBlock {load} empty={false} onretry={() => void refresh()}>
+{#snippet placeholder()}
+	<div class={statGrid}><StatSkeleton count={SKELETON.stats} /></div>
+	<CardSkeleton><TableSkeleton rows={SKELETON.rows} columns={SKELETON.columns} /></CardSkeleton>
+{/snippet}
+
+<LoadBlock {load} empty={false} onretry={() => void refresh()} {placeholder}>
 	{#if metrics}
-		<div class="grid grid-cols-2 gap-3 xl:grid-cols-5">
+		<div class={statGrid}>
 			<StatCard
 				icon="users"
 				label={t('admin.metrics.activeVendors')}
@@ -85,7 +97,7 @@
 			<StatCard icon="up" label={t('admin.metrics.m1')} value={metric(metrics.latestM1)} />
 			<StatCard icon="sparkle" label={t('admin.metrics.m2')} value={metric(metrics.latestM2)} />
 		</div>
-		<AdminCard id="pekerjaan" title={t('admin.jobs.title')}>
+		<AdminCard icon="clock" id="pekerjaan" title={t('admin.jobs.title')}>
 			<div class="overflow-x-auto">
 				<table class="w-full text-left">
 					<thead class="text-sm text-ink-muted">

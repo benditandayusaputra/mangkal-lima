@@ -11,6 +11,8 @@ public record PlanStopView(
         int seq,
         StopRoute route,
         String label,
+        String place,
+        List<String> whereabouts,
         double lat,
         double lng,
         String start,

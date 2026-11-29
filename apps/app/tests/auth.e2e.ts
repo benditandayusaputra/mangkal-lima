@@ -157,6 +157,29 @@ test('signed out visitors are sent to /masuk', async ({ page }) => {
 	).toBeVisible();
 });
 
+test('signed in visitors skip the login and register pages', async ({ page }) => {
+	await mockAuthApi(page, COMPANION);
+	await page.goto('/masuk');
+	await page.waitForURL('**/pendamping');
+	await page.goto('/daftar');
+	await page.waitForURL('**/pendamping');
+});
+
+test('a vendor who leaves Mangkal confirms it and lands on login', async ({ page }) => {
+	await mockVendorApi(page);
+	await mockAuthApi(page, VENDOR);
+	await page.goto('/p/atur');
+	await page.getByRole('button', { name: messages['vendor.settings.leave'] }).click();
+	const yes = page.getByRole('button', { name: messages['vendor.settings.leaveYes'] });
+	await expect(yes).toBeDisabled();
+	await page.getByLabel(messages['vendor.settings.leaveAcknowledge']).check();
+	await yes.click();
+	await page.waitForURL('**/masuk');
+	await expect(
+		page.getByRole('heading', { name: messages['vendor.settings.leaveDone'] })
+	).toBeVisible();
+});
+
 test('a vendor opening a companion page lands on /p', async ({ page }) => {
 	await mockVendorApi(page);
 	await mockAuthApi(page, VENDOR);

@@ -13,12 +13,15 @@
 	const { signedIn = false, role }: Props = $props();
 
 	const mapHref = resolve('/(public)/peta');
-	const accountHref = resolve('/(account)/akun');
+	const staffAccountHref = resolve('/(account)/akun');
+	const vendorHomeHref = resolve('/(vendor)/p');
+	const vendorSettingsHref = resolve('/(vendor)/p/atur');
 	const signInHref = resolve('/(public)/masuk');
 	const vendorsHref = resolve('/(companion)/pendamping');
 	const adminHref = resolve('/(admin)/admin');
 
 	const isAdmin = $derived(role === 'ADMIN' || role === 'SUPERADMIN');
+	const accountHref = $derived(role === 'VENDOR' ? vendorSettingsHref : staffAccountHref);
 	const current = (href: string) =>
 		page.url.pathname === href || page.url.pathname.startsWith(`${href}/`) ? 'page' : undefined;
 
@@ -42,6 +45,14 @@
 				{#if role === 'COMPANION'}
 					<a href={vendorsHref} aria-current={current(vendorsHref)} class={link}>
 						{t('nav.vendors')}
+					</a>
+				{:else if role === 'VENDOR'}
+					<a
+						href={vendorHomeHref}
+						aria-current={page.url.pathname === vendorHomeHref ? 'page' : undefined}
+						class={link}
+					>
+						{t('vendor.nav.today')}
 					</a>
 				{:else if isAdmin}
 					<a href={adminHref} aria-current={current(adminHref)} class={link}>{t('nav.admin')}</a>

@@ -13,17 +13,24 @@
 	const { icon, label, value, hint }: Props = $props();
 </script>
 
-<div class="flex flex-col gap-2 rounded-card bg-surface p-4 shadow-card">
-	<span class="flex items-center gap-2 text-sm font-bold text-ink-muted">
-		<Icon name={icon} size="md" class="text-brand" />
-		{label}
+<div class="flex items-center gap-4 rounded-card bg-surface p-4 shadow-card" title={hint}>
+	<span
+		aria-hidden="true"
+		class="flex size-14 flex-none items-center justify-center rounded-2xl bg-brand-soft text-brand"
+	>
+		<Icon name={icon} size="lg" />
 	</span>
-	{#if value === undefined}
-		<span class="mt-auto text-lg font-bold text-ink-muted">{t('admin.metrics.none')}</span>
-	{:else}
-		<span class="mt-auto text-heading tabular-nums">{value}</span>
-	{/if}
-	{#if hint}
-		<span class="text-sm text-ink-muted">{hint}</span>
-	{/if}
+	<span class="flex min-w-0 flex-col">
+		{#if value === undefined}
+			<span class="text-lg leading-tight font-bold text-ink-muted">{t('admin.metrics.none')}</span>
+		{:else}
+			<span class="text-[2rem] leading-none font-extrabold tracking-tight tabular-nums">
+				{value}
+			</span>
+		{/if}
+		<span class="mt-1 line-clamp-2 text-sm leading-snug font-semibold text-ink-muted">{label}</span>
+		{#if hint}
+			<span class="sr-only">{hint}</span>
+		{/if}
+	</span>
 </div>

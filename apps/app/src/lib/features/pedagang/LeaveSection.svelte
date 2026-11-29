@@ -1,4 +1,5 @@
 <script lang="ts">
+	import AcknowledgeCheck from '#lib/components/form/AcknowledgeCheck.svelte';
 	import Icon from '#lib/components/Icon.svelte';
 	import { t } from '#lib/i18n/messages.ts';
 	import type { SaveState } from './settings-state.svelte';
@@ -11,13 +12,19 @@
 	const { save, onleave }: Props = $props();
 
 	let dialog = $state<HTMLDialogElement>();
+	let understood = $state(false);
+
+	function open(): void {
+		understood = false;
+		dialog?.showModal();
+	}
 	const big = 'flex min-h-15.5 w-full items-center justify-center rounded-button font-bold';
 </script>
 
 <button
 	type="button"
 	class="flex min-h-18 items-center gap-3.5 rounded-[20px] bg-surface p-4 text-left font-bold text-danger shadow-card"
-	onclick={() => dialog?.showModal()}
+	onclick={open}
 >
 	<span
 		aria-hidden="true"
@@ -43,10 +50,16 @@
 				{t('vendor.settings.leaveTitle')}
 			</h2>
 			<p>{t('vendor.settings.leaveBody')}</p>
+			<AcknowledgeCheck
+				id="paham-berhenti"
+				label={t('vendor.settings.leaveAcknowledge')}
+				large
+				bind:checked={understood}
+			/>
 			<button
 				type="button"
-				class="{big} bg-danger text-on-brand"
-				disabled={save === 'busy'}
+				class="{big} bg-danger text-on-brand disabled:opacity-50"
+				disabled={!understood || save === 'busy'}
 				onclick={onleave}
 			>
 				{t('vendor.settings.leaveYes')}

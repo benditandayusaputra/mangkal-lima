@@ -29,9 +29,7 @@
 		<h2 {id} class="text-[23px] font-extrabold">{title}</h2>
 	</div>
 	{@render children()}
-	{#if save === 'saved'}
-		<p role="status" class="font-bold text-success">{t('vendor.settings.saved')}</p>
-	{:else if save === 'failed'}
+	{#if save === 'failed'}
 		<p role="alert" class="text-danger">{t('errors.generic')}</p>
 	{/if}
 </section>

@@ -127,7 +127,8 @@
 				action: t('companion.consent.action'),
 				confirm: t('companion.consent.confirm', { name: vendor.nickname }),
 				yes: t('companion.consent.yes'),
-				done: t('companion.consent.done')
+				done: t('companion.consent.done'),
+				acknowledge: t('companion.consent.acknowledge', { name: vendor.nickname })
 			}}
 			status={detail.consentState}
 			onconfirm={withdrawConsent}

@@ -52,7 +52,9 @@ test('the summary shows metrics and job status', { tag: '@smoke' }, async ({ pag
 		page.getByRole('rowheader', { name: messages['admin.jobs.name.DAILY_PLAN'] })
 	).toBeVisible();
 	await page.getByRole('button', { name: messages['admin.replan.submit'] }).click();
-	await expect(page.getByText('18 jadwal masuk antrean.')).toBeVisible();
+	await expect(
+		page.getByText(messages['admin.replan.done'].replace('{{count}}', '18'))
+	).toBeVisible();
 });
 
 test('companions cannot open the admin area', async ({ page }) => {
@@ -106,10 +108,24 @@ test('a new event is saved with Jakarta times', { tag: '@smoke' }, async ({ page
 	});
 });
 
+test('a short Google Maps link fills the location through the API', async ({ page }) => {
+	const auth = await mockAuthApi(page, ADMIN);
+	await page.goto('/admin/acara');
+	await page.getByRole('button', { name: messages['admin.events.add'] }).click();
+	await page.getByLabel(messages['admin.form.mapsLink']).fill('https://maps.app.goo.gl/AbCdEf');
+	await expect(page.getByText(messages['admin.form.mapsLinkRead'])).toBeVisible();
+	await expect(page.getByLabel(messages['admin.form.lat'])).toHaveValue('-6.2297');
+	expect(auth.calls.find((call) => call.path.endsWith('/maps-links/resolve'))?.body).toEqual({
+		url: 'https://maps.app.goo.gl/AbCdEf'
+	});
+});
+
 test('stop points can be edited and deleted', async ({ page }) => {
 	const auth = await mockAuthApi(page, ADMIN);
 	await page.goto('/admin/titik');
-	await page.getByRole('button', { name: 'Ubah Lokbin Tebet Timur' }).click();
+	await page
+		.getByRole('button', { name: `${messages['admin.action.edit']} Lokbin Tebet Timur` })
+		.click();
 	await page.getByLabel(messages['admin.points.label']).fill('Lokbin Tebet Timur sisi utara');
 	await page.getByRole('button', { name: messages['admin.action.save'] }).click();
 	await expect(page.getByText(messages['admin.action.saved'])).toBeVisible();
@@ -131,13 +147,18 @@ test('a flagged report can be approved', async ({ page }) => {
 test('interviews upload and the evaluation shows M1 and M2', async ({ page }) => {
 	await mockAuthApi(page, ADMIN);
 	await page.goto('/admin/evaluasi');
+	await page.getByRole('button', { name: messages['admin.eval.upload'] }).click();
 	await page.getByLabel(messages['admin.eval.file']).setInputFiles({
 		name: 'interviews.csv',
 		mimeType: 'text/csv',
 		buffer: Buffer.from('interviewed_on,respondent_code\n2026-11-22,R01\n')
 	});
-	await page.getByRole('button', { name: messages['admin.eval.upload'] }).click();
-	await expect(page.getByText('46 baris masuk.')).toBeVisible();
+	await page
+		.getByRole('button', { name: messages['admin.eval.uploadSubmit'], exact: true })
+		.click();
+	await expect(
+		page.getByText(messages['admin.eval.imported'].replace('{{count}}', '46'))
+	).toBeVisible();
 	await page.getByRole('button', { name: messages['admin.eval.run'] }).click();
 	await expect(page.getByRole('rowheader', { name: 'M1 hit rate 3 teratas' })).toBeVisible();
 });
@@ -157,7 +178,7 @@ test('missed stops get a follow-up and the week can be snapshotted', async ({ pa
 
 	await page.getByRole('button', { name: messages['admin.analysis.snapshot'] }).click();
 	await expect(page.getByText(messages['admin.analysis.snapshotDone'])).toBeVisible();
-	await expect(page.getByRole('link', { name: /Unduh CSV/ }).first()).toHaveAttribute(
+	await expect(page.getByRole('link', { name: /Download CSV/ }).first()).toHaveAttribute(
 		'href',
 		/\/api\/v1\/admin\/analysis\/reports\/.+\.csv$/
 	);

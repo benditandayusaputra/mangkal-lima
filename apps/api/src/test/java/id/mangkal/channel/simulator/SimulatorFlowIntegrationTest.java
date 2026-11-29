@@ -15,6 +15,8 @@ import id.mangkal.geo.H3Grid;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.simple.JdbcClient;
@@ -46,6 +48,17 @@ class SimulatorFlowIntegrationTest extends PostgisContainerTest {
             baseScores.run();
             isSeeded = true;
         }
+    }
+
+    @ParameterizedTest
+    @EnumSource(SimPersona.class)
+    void everyPersonaStartsASession(SimPersona persona) throws Exception {
+        mvc.perform(post("/api/v1/sim/sessions")
+                        .with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"persona\":\"" + persona.name() + "\"}"))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.persona").value(persona.name()));
     }
 
     @Test
