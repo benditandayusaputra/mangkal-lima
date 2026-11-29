@@ -35,6 +35,7 @@
 </script>
 
 <AdminCard
+	icon="alert"
 	id="titik-meleset"
 	title={t('admin.analysis.missed')}
 	lead={t('admin.analysis.missedLead')}

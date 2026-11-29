@@ -11,6 +11,11 @@ export class Editor<Form, Request> {
 	removed = $state(false);
 	removeError = $state<MessageKey>();
 	readonly #toRequest: (form: Form) => Result<Request>;
+	#initial = '';
+
+	get dirty(): boolean {
+		return this.form !== undefined && JSON.stringify(this.form) !== this.#initial;
+	}
 
 	constructor(toRequest: (form: Form) => Result<Request>) {
 		this.#toRequest = toRequest;
@@ -18,6 +23,7 @@ export class Editor<Form, Request> {
 
 	open(form: Form, id?: string): void {
 		this.form = form;
+		this.#initial = JSON.stringify(form);
 		this.editingId = id;
 		this.error = undefined;
 		this.saved = false;

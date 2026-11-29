@@ -22,18 +22,18 @@
 	});
 
 	async function save(): Promise<void> {
-		if (await editor.save(saveStopPoint)) await list.refresh();
+		if (await editor.save(saveStopPoint)) await list.refresh(true);
 	}
 
 	async function remove(id: string): Promise<void> {
-		if (await editor.remove(() => deleteStopPoint(id))) await list.refresh();
+		if (await editor.remove(() => deleteStopPoint(id))) await list.refresh(true);
 	}
 
 	const small =
 		'flex min-h-10 items-center gap-1.5 rounded-button border-[1.5px] border-line px-3 text-sm font-bold';
 </script>
 
-<AdminCard id="titik-singgah" title={t('admin.points.stops')}>
+<AdminCard icon="pin" id="titik-singgah" title={t('admin.points.stops')}>
 	{#snippet aside()}
 		<button
 			type="button"
@@ -48,6 +48,7 @@
 	{/snippet}
 	{#if editor.form}
 		<AdminForm
+			dirty={editor.dirty}
 			title={editor.editingId ? t('admin.action.edit') : t('admin.points.addStop')}
 			error={editor.error}
 			busy={editor.busy}

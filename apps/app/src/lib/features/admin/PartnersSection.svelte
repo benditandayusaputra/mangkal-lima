@@ -23,11 +23,11 @@
 	});
 
 	async function save(): Promise<void> {
-		if (await editor.save(savePartner)) await list.refresh();
+		if (await editor.save(savePartner)) await list.refresh(true);
 	}
 
 	async function remove(id: string): Promise<void> {
-		if (await editor.remove(() => deletePartner(id))) await list.refresh();
+		if (await editor.remove(() => deletePartner(id))) await list.refresh(true);
 	}
 
 	const hours = (from?: string, to?: string) =>
@@ -36,7 +36,7 @@
 		'flex min-h-10 items-center gap-1.5 rounded-button border-[1.5px] border-line px-3 text-sm font-bold';
 </script>
 
-<AdminCard id="titik-mitra" title={t('admin.points.partners')}>
+<AdminCard icon="store" id="titik-mitra" title={t('admin.points.partners')}>
 	{#snippet aside()}
 		<button
 			type="button"
@@ -51,6 +51,7 @@
 	{/snippet}
 	{#if editor.form}
 		<AdminForm
+			dirty={editor.dirty}
 			title={editor.editingId ? t('admin.action.edit') : t('admin.points.addPartner')}
 			error={editor.error}
 			busy={editor.busy}

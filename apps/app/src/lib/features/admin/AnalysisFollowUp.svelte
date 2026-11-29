@@ -15,7 +15,7 @@
 	const list = $derived(board.actions);
 </script>
 
-<AdminCard id="tindak-lanjut" title={t('admin.analysis.actions')}>
+<AdminCard icon="check" id="tindak-lanjut" title={t('admin.analysis.actions')}>
 	<LoadBlock
 		load={list.load}
 		empty={list.items.length === 0}

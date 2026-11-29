@@ -26,8 +26,8 @@ export class PagedList<Item> {
 		await this.refresh();
 	}
 
-	async refresh(): Promise<void> {
-		this.load = 'loading';
+	async refresh(quiet = false): Promise<void> {
+		if (!quiet || this.items.length === 0) this.load = 'loading';
 		try {
 			const result = await this.#fetch({ page: this.page, size: this.#size });
 			this.items = result.items;

@@ -129,7 +129,12 @@ test('a companion withdraws consent for a vendor', async ({ page }) => {
 	const auth = await mockAuthApi(page, COMPANION);
 	await page.goto(`/pendamping/${DARTO_ID}`);
 	await page.getByRole('button', { name: messages['companion.consent.action'] }).click();
-	await page.getByRole('button', { name: messages['companion.consent.yes'] }).click();
+	const yes = page.getByRole('button', { name: messages['companion.consent.yes'] });
+	await expect(yes).toBeDisabled();
+	await page
+		.getByLabel(messages['companion.consent.acknowledge'].split('{{name}}')[0] ?? '')
+		.check();
+	await yes.click();
 	await page.waitForURL(/\/pendamping$/);
 	await expect(page.getByText(messages['companion.consent.done'])).toBeVisible();
 	expect(

@@ -32,7 +32,12 @@
 	}
 </script>
 
-<AdminCard id="buat-ulang" title={t('admin.replan.title')} lead={t('admin.replan.lead')}>
+<AdminCard
+	icon="refresh"
+	id="buat-ulang"
+	title={t('admin.replan.title')}
+	lead={t('admin.replan.lead')}
+>
 	<form class="flex flex-col gap-4" onsubmit={submit}>
 		<ChoiceChips
 			name="cakupan"

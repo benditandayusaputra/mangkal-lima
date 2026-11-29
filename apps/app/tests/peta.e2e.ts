@@ -8,8 +8,21 @@ import messages from '../src/lib/i18n/id.json' with { type: 'json' };
 const BLOCKING_IMPACTS = new Set(['serious', 'critical']);
 const TOP_ROWS = 10;
 
+const SIGNED_IN = {
+	id: 'u1',
+	role: 'COMPANION',
+	displayName: 'Rina',
+	hasPasskey: true,
+	passkeyRequired: false
+};
+
+async function signIn(page: Page): Promise<void> {
+	await page.route('**/api/v1/auth/me', (route) => route.fulfill({ json: SIGNED_IN }));
+}
+
 async function mockMapApi(page: Page): Promise<{ heatRequests: () => number }> {
 	let heatCount = 0;
+	await signIn(page);
 	await page.route('**/api/v1/map/meta', (route) => route.fulfill({ json: metaExample.body }));
 	await page.route('**/api/v1/map/heat?**', (route) => {
 		heatCount++;
@@ -70,7 +83,26 @@ test('moving the hour slider quickly loads the heat map once', async ({ page }) 
 	await expect.poll(() => api.heatRequests()).toBe(before + 1);
 });
 
+test('guests see a blurred map that asks them to sign in', async ({ page }) => {
+	await page.route('**/api/v1/auth/me', (route) =>
+		route.fulfill({
+			status: 401,
+			contentType: 'application/problem+json',
+			json: { status: 401, code: 'UNAUTHENTICATED' }
+		})
+	);
+	await page.goto('/peta');
+	await expect(
+		page.getByRole('heading', { level: 1, name: messages['map.locked.title'] })
+	).toBeVisible();
+	await page.getByRole('link', { name: messages['nav.signIn'] }).last().click();
+	await page.waitForURL('**/masuk?next=%2Fpeta');
+	const { violations } = await new AxeBuilder({ page }).analyze();
+	expect(violations.filter((v) => BLOCKING_IMPACTS.has(v.impact ?? ''))).toEqual([]);
+});
+
 test('map shows a retry action when the API fails', async ({ page }) => {
+	await signIn(page);
 	await page.route('**/api/v1/map/meta', (route) =>
 		route.fulfill({
 			status: 503,
