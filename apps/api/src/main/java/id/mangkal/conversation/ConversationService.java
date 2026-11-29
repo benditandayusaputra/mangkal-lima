@@ -50,7 +50,7 @@ public class ConversationService {
         ConversationRef current = conversations
                 .find(conversation.channel(), conversation.externalId())
                 .orElseThrow();
-        Command command = CommandParser.parse(inbound);
+        Command command = CommandParser.parse(interpret(current, inbound));
         Optional<Contact> contact = Optional.ofNullable(current.vendorId()).flatMap(vendors::contact);
         Step step = ConversationFlow.decide(current.state(), command, contact.isPresent());
         Reply reply = contact.map(found -> replyFor(
@@ -77,6 +77,23 @@ public class ConversationService {
 
     public void updateDeliveryStatus(String providerMessageId, String status) {
         conversations.updateStatus(providerMessageId, status);
+    }
+
+    private InboundMessage interpret(ConversationRef conversation, InboundMessage inbound) {
+        String payload = inbound.payload();
+        if (inbound.type() != InboundType.TEXT || payload == null) {
+            return inbound;
+        }
+        return NumberedChoices.resolve(payload, conversations.lastOfferedButtons(conversation.id()))
+                .map(buttonId -> new InboundMessage(
+                        inbound.channel(),
+                        inbound.externalId(),
+                        inbound.providerMessageId(),
+                        InboundType.BUTTON,
+                        buttonId,
+                        null,
+                        inbound.receivedAt()))
+                .orElse(inbound);
     }
 
     private Reply replyFor(Step step, Turn turn) {

@@ -9,21 +9,26 @@ import javax.crypto.spec.SecretKeySpec;
 
 public final class HmacSigner {
 
-    private static final String ALGORITHM = "HmacSHA256";
+    public static final String SHA256 = "HmacSHA256";
+    public static final String SHA512 = "HmacSHA512";
 
     private final SecretKeySpec key;
 
     public HmacSigner(String secret) {
-        this.key = new SecretKeySpec(secret.getBytes(StandardCharsets.UTF_8), ALGORITHM);
+        this(secret, SHA256);
+    }
+
+    public HmacSigner(String secret, String algorithm) {
+        this.key = new SecretKeySpec(secret.getBytes(StandardCharsets.UTF_8), algorithm);
     }
 
     public String signHex(byte[] message) {
         try {
-            Mac mac = Mac.getInstance(ALGORITHM);
+            Mac mac = Mac.getInstance(key.getAlgorithm());
             mac.init(key);
             return HexFormat.of().formatHex(mac.doFinal(message));
         } catch (GeneralSecurityException exception) {
-            throw new IllegalStateException("HmacSHA256 is required by the Java platform", exception);
+            throw new IllegalStateException(key.getAlgorithm() + " is required by the Java platform", exception);
         }
     }
 

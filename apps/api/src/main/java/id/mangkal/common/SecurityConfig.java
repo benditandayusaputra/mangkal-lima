@@ -31,6 +31,7 @@ class SecurityConfig {
     private static final int ARGON2_MEMORY_KIB = 19_456;
     private static final int ARGON2_ITERATIONS = 2;
     private static final String WEBHOOK_PATH = "/webhooks/whatsapp";
+    private static final String WAHA_WEBHOOK_PATH = "/webhooks/waha";
     private static final String RELYING_PARTY_NAME = "Mangkal";
     private static final String PERMISSIONS_POLICY = "geolocation=(self), camera=(), microphone=(), "
             + "publickey-credentials-create=(self), publickey-credentials-get=(self)";
@@ -39,7 +40,7 @@ class SecurityConfig {
     SecurityFilterChain securityFilterChain(
             HttpSecurity http, Problems problems, MangkalProperties properties, RateLimiter limiter) {
         return http.authorizeHttpRequests(SecurityConfig::authorize)
-                .csrf(csrf -> csrf.spa().ignoringRequestMatchers(WEBHOOK_PATH))
+                .csrf(csrf -> csrf.spa().ignoringRequestMatchers(WEBHOOK_PATH, WAHA_WEBHOOK_PATH))
                 .addFilterAfter(new CsrfCookieFilter(), CsrfFilter.class)
                 .addFilterAfter(new RateLimitFilter(problems, limiter), CsrfCookieFilter.class)
                 .exceptionHandling(errors -> errors.authenticationEntryPoint(
@@ -87,7 +88,7 @@ class SecurityConfig {
                 .permitAll()
                 .requestMatchers("/api/v1/map/**")
                 .authenticated()
-                .requestMatchers(WEBHOOK_PATH, "/media/**", "/actuator/health")
+                .requestMatchers(WEBHOOK_PATH, WAHA_WEBHOOK_PATH, "/media/**", "/actuator/health")
                 .permitAll()
                 .requestMatchers("/api/**", "/actuator/**", "/webhooks/**")
                 .denyAll()

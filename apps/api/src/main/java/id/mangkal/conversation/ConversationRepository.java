@@ -4,6 +4,7 @@ import id.mangkal.common.Ids;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.OffsetDateTime;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import org.jspecify.annotations.Nullable;
@@ -107,6 +108,21 @@ class ConversationRepository {
                 .param("since", since)
                 .query(Integer.class)
                 .single();
+    }
+
+    List<ChatButton> lastOfferedButtons(UUID conversationId) {
+        return jdbc.sql("""
+                        select (body -> 'message' -> 'buttons')::text from messages
+                        where conversation_id = :conversation and direction = 'OUT'
+                          and jsonb_array_length(coalesce(body -> 'message' -> 'buttons', '[]'::jsonb)) > 0
+                        order by created_at desc
+                        limit 1
+                        """)
+                .param("conversation", conversationId)
+                .query(String.class)
+                .optional()
+                .map(buttons -> List.of(json.readValue(buttons, ChatButton[].class)))
+                .orElse(List.of());
     }
 
     void updateStatus(String providerMessageId, String status) {

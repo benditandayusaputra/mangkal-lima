@@ -95,11 +95,17 @@ mangkal:
     signing-key: ${MEDIA_SIGNING_KEY}
     directory: ${MEDIA_DIRECTORY:/data/media}
   whatsapp:
+    provider: ${WA_PROVIDER:meta}
     phone-number-id: ${WA_PHONE_NUMBER_ID:}
     access-token: ${WA_ACCESS_TOKEN:}
     app-secret: ${WA_APP_SECRET:}
     verify-token: ${WA_VERIFY_TOKEN:}
     graph-version: v21.0
+    waha:
+      base-url: ${WAHA_URL:}
+      api-key: ${WAHA_API_KEY:}
+      session: ${WAHA_SESSION:default}
+      webhook-secret: ${WAHA_WEBHOOK_SECRET:}
   tts:
     credentials-file: ${GOOGLE_APPLICATION_CREDENTIALS:}
   llm:

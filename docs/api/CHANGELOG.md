@@ -2,6 +2,7 @@
 
 ## 2026-11-29
 
+- Tambahan (tidak memecah): `POST /webhooks/waha` menerima event WAHA (gateway WhatsApp yang dipasang sendiri). Body ditandatangani HMAC-SHA512 dengan `WAHA_WEBHOOK_SECRET` di header `X-Webhook-Hmac`; tanda tangan salah ditolak `401`. Hanya event `message` dari chat pribadi yang diproses. Pengiriman memakai WAHA bila `WA_PROVIDER=waha`; tombol dikirim sebagai pilihan bernomor dan balasan angka atau judul tombol dibaca sebagai tombol.
 - Perubahan akses: `GET /api/v1/map/heat` dan `GET /api/v1/map/cells/{cell}` kini perlu sesi masuk (peran apa saja) dan mengembalikan `401 UNAUTHENTICATED` untuk tamu. `GET /api/v1/map/meta` tetap publik karena dipakai simulator dan formulir pendamping.
 - Tambahan (tidak memecah): `PlanStopView` kini memuat `place` (nama tempat untuk judul) dan `whereabouts` (keterangan posisi, boleh kosong), keduanya wajib dan diturunkan dari `label`.
 - Tambahan (tidak memecah): `POST /api/v1/admin/maps-links/resolve` menerima `{ "url": "..." }` dan mengembalikan `GeoPoint`. Link Google Maps lengkap dibaca langsung; link pendek `maps.app.goo.gl` diikuti paling banyak tiga redirect, hanya ke host Google Maps. Link tanpa koordinat ditolak `422 VALIDATION_FAILED`. Hanya admin dan superadmin.

@@ -14,12 +14,14 @@ import org.testcontainers.utility.DockerImageName;
             "mangkal.media.signing-key=test-media-signing-key",
             "mangkal.media.directory=build/test-media",
             "mangkal.whatsapp.app-secret=" + PostgisContainerTest.WHATSAPP_SECRET,
-            "mangkal.whatsapp.verify-token=test-verify-token"
+            "mangkal.whatsapp.verify-token=test-verify-token",
+            "mangkal.whatsapp.waha.webhook-secret=" + PostgisContainerTest.WAHA_SECRET
         })
 @AutoConfigureMockMvc
 public abstract class PostgisContainerTest {
 
     protected static final String WHATSAPP_SECRET = "test-whatsapp-secret";
+    protected static final String WAHA_SECRET = "test-waha-secret";
 
     private static final PostgreSQLContainer POSTGIS = new PostgreSQLContainer(
             DockerImageName.parse("postgis/postgis:16-3.4").asCompatibleSubstituteFor("postgres"));

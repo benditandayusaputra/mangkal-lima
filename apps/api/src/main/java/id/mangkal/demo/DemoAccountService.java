@@ -24,10 +24,11 @@ class DemoAccountService {
 
     static final String COMPANION_EMAIL = "demo:pendamping";
     static final String ADMIN_EMAIL = "demo:admin";
-    static final String VENDOR_NICKNAME = "Pak Darto";
+    static final String VENDOR_NICKNAME = "Kevin";
 
-    private static final String COMPANION_NAME = "Rina (demo)";
+    private static final String COMPANION_NAME = "Vina";
     private static final String ADMIN_NAME = "Admin demo";
+    private static final String VENDOR_WHATSAPP = "+6285904312300";
     private static final GeoPoint VENDOR_HOME = new GeoPoint(-6.2297, 106.8532);
     private static final int VENDOR_LOOKUP_LIMIT = 100;
     private static final LocalTime MORNING_PLAN_TIME = LocalTime.of(4, 30);
@@ -73,12 +74,12 @@ class DemoAccountService {
                 VENDOR_NICKNAME,
                 ProductType.KOPI,
                 VehicleType.SEPEDA,
-                AgeGroup.AGE_60_PLUS,
+                AgeGroup.UNDER_60,
                 VENDOR_HOME,
                 "06:00",
                 "14:00",
                 List.of(DayOfWeek.values()),
-                null,
-                new NewVendor.Consents(false, false, false));
+                VENDOR_WHATSAPP,
+                new NewVendor.Consents(true, false, false));
     }
 }

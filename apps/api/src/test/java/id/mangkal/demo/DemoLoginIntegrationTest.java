@@ -52,7 +52,7 @@ class DemoLoginIntegrationTest extends PostgisContainerTest {
         baseScores.run();
         MvcResult first = signIn("VENDOR")
                 .andExpect(jsonPath("$.role").value("VENDOR"))
-                .andExpect(jsonPath("$.displayName").value("Pak Darto"))
+                .andExpect(jsonPath("$.displayName").value("Kevin"))
                 .andReturn();
         String vendorId = com.jayway.jsonpath.JsonPath.read(first.getResponse().getContentAsString(), "$.vendorId");
         Cookie session = first.getResponse().getCookie("MANGKAL_SESSION");
@@ -82,7 +82,7 @@ class DemoLoginIntegrationTest extends PostgisContainerTest {
 
         mvc.perform(get("/api/v1/companion/vendors").cookie(session))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.items[?(@.nickname == 'Pak Darto')]").exists());
+                .andExpect(jsonPath("$.items[?(@.nickname == 'Kevin')]").exists());
     }
 
     @Test

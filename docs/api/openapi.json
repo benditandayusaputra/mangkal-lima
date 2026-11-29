@@ -2114,6 +2114,35 @@
         "tags" : [ "media-controller" ]
       }
     },
+    "/webhooks/waha" : {
+      "post" : {
+        "operationId" : "receive_1",
+        "parameters" : [ {
+          "in" : "header",
+          "name" : "X-Webhook-Hmac",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "type" : "string"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "waha-webhook-controller" ]
+      }
+    },
     "/webhooks/whatsapp" : {
       "get" : {
         "operationId" : "verify",
