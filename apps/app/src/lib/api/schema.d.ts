@@ -180,6 +180,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/maps-links/resolve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["resolve"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/metrics": {
         parameters: {
             query?: never;
@@ -1254,6 +1270,9 @@ export interface components {
             products: components["schemas"]["ProductType"][];
             tileStyleUrl: string;
         };
+        MapsLinkRequest: {
+            url: string;
+        };
         /** @enum {string} */
         MessageDirection: "IN" | "OUT";
         MissedStop: {
@@ -1376,6 +1395,7 @@ export interface components {
             /** Format: double */
             lng: number;
             mapsUrl: string;
+            place: string;
             reasons: string[];
             /** Format: uuid */
             reportId?: string;
@@ -1384,6 +1404,7 @@ export interface components {
             /** Format: int32 */
             seq: number;
             start: string;
+            whereabouts: string[];
         };
         PlanView: {
             audioAvailable: boolean;
@@ -1962,6 +1983,30 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["JobStatusView"];
+                };
+            };
+        };
+    };
+    resolve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MapsLinkRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["GeoPoint"];
                 };
             };
         };

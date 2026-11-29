@@ -108,6 +108,18 @@ test('a new event is saved with Jakarta times', { tag: '@smoke' }, async ({ page
 	});
 });
 
+test('a short Google Maps link fills the location through the API', async ({ page }) => {
+	const auth = await mockAuthApi(page, ADMIN);
+	await page.goto('/admin/acara');
+	await page.getByRole('button', { name: messages['admin.events.add'] }).click();
+	await page.getByLabel(messages['admin.form.mapsLink']).fill('https://maps.app.goo.gl/AbCdEf');
+	await expect(page.getByText(messages['admin.form.mapsLinkRead'])).toBeVisible();
+	await expect(page.getByLabel(messages['admin.form.lat'])).toHaveValue('-6.2297');
+	expect(auth.calls.find((call) => call.path.endsWith('/maps-links/resolve'))?.body).toEqual({
+		url: 'https://maps.app.goo.gl/AbCdEf'
+	});
+});
+
 test('stop points can be edited and deleted', async ({ page }) => {
 	const auth = await mockAuthApi(page, ADMIN);
 	await page.goto('/admin/titik');

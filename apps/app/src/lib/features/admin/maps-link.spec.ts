@@ -25,6 +25,12 @@ describe('pointFromMapsLink', () => {
 		).toEqual({ lat: -6.2321, lng: 106.8497 });
 	});
 
+	it('reads a search link opened from a short link', () => {
+		expect(
+			pointFromMapsLink('https://www.google.com/maps/search/-6.2297,+106.8532?entry=tts')
+		).toEqual({ lat: -6.2297, lng: 106.8532 });
+	});
+
 	it('accepts a pasted coordinate pair', () => {
 		expect(pointFromMapsLink('-6.2297, 106.8532')).toEqual({ lat: -6.2297, lng: 106.8532 });
 	});

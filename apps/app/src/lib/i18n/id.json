@@ -703,6 +703,7 @@
 	"admin.form.mapsLink": "Google Maps link",
 	"admin.form.mapsLinkHint": "Tempel link Google Maps atau koordinat, lat dan long terisi otomatis.",
 	"admin.form.mapsLinkRead": "Lat dan long terisi dari link.",
+	"admin.form.mapsLinkResolving": "Membaca link pendek...",
 	"admin.form.mapsLinkShort": "Link pendek belum bisa dibaca. Buka link di browser, lalu salin URL lengkapnya.",
 	"admin.form.mapsLinkUnknown": "Koordinat tidak ditemukan di link ini.",
 	"admin.form.active": "Aktif",

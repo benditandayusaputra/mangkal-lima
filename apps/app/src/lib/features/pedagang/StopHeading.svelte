@@ -2,7 +2,6 @@
 	import Icon from '#lib/components/Icon.svelte';
 	import { t } from '#lib/i18n/messages.ts';
 	import { clockLabel } from './format';
-	import { splitStopLabel } from './stop-label';
 	import type { PlanStop } from './vendor-api';
 
 	interface Props {
@@ -13,7 +12,6 @@
 
 	const { stop, large = false, id }: Props = $props();
 
-	const name = $derived(splitStopLabel(stop.label));
 	const start = $derived(clockLabel(stop.start));
 	const end = $derived(clockLabel(stop.end));
 </script>
@@ -34,12 +32,12 @@
 			? 'text-lansia-title'
 			: 'text-[22px]'}"
 	>
-		{name.place}
+		{stop.place}
 	</h2>
-	{#if name.whereabouts.length > 0}
+	{#if stop.whereabouts.length > 0}
 		<p class="flex items-start gap-1.5 text-ink-muted">
 			<Icon name="pin" size="sm" class="mt-1.5" />
-			{t('vendor.stop.where', { where: name.whereabouts.join(', ') })}
+			{t('vendor.stop.where', { where: stop.whereabouts.join(', ') })}
 		</p>
 	{/if}
 </div>

@@ -1,0 +1,6 @@
+{
+  "method": "POST",
+  "path": "/api/v1/admin/maps-links/resolve",
+  "status": 200,
+  "body": { "lat": -6.2297, "lng": 106.8532 }
+}

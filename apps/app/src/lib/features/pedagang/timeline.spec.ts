@@ -8,6 +8,8 @@ function stop(id: string, seq: number, start: string, end: string): PlanStop {
 		seq,
 		route: 'MAIN',
 		label: id,
+		place: id,
+		whereabouts: [],
 		lat: 0,
 		lng: 0,
 		start,

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Icon from '#lib/components/Icon.svelte';
 	import { t } from '#lib/i18n/messages.ts';
+	import { resolveMapsLink } from './admin-api';
 	import { isShortMapsLink, pointFromMapsLink } from './maps-link';
 
 	interface Props {
@@ -12,7 +13,20 @@
 	let { lat = $bindable(), lng = $bindable(), ...rest }: Props = $props();
 
 	let link = $state('');
-	let linkState = $state<'idle' | 'read' | 'short' | 'unknown'>('idle');
+	let linkState = $state<'idle' | 'read' | 'resolving' | 'short' | 'unknown'>('idle');
+
+	async function resolveShort(text: string): Promise<void> {
+		linkState = 'resolving';
+		try {
+			const point = await resolveMapsLink(text);
+			if (link.trim() !== text) return;
+			lat = point.lat;
+			lng = point.lng;
+			linkState = 'read';
+		} catch {
+			if (link.trim() === text) linkState = 'short';
+		}
+	}
 
 	function readLink(): void {
 		const text = link.trim();
@@ -27,7 +41,8 @@
 			linkState = 'read';
 			return;
 		}
-		linkState = isShortMapsLink(text) ? 'short' : 'unknown';
+		if (isShortMapsLink(text)) void resolveShort(text);
+		else linkState = 'unknown';
 	}
 
 	const field =
@@ -35,6 +50,7 @@
 	const MESSAGES = {
 		idle: 'admin.form.mapsLinkHint',
 		read: 'admin.form.mapsLinkRead',
+		resolving: 'admin.form.mapsLinkResolving',
 		short: 'admin.form.mapsLinkShort',
 		unknown: 'admin.form.mapsLinkUnknown'
 	} as const;
@@ -59,11 +75,17 @@
 			aria-live="polite"
 			class="flex items-center gap-1.5 text-sm {linkState === 'read'
 				? 'font-bold text-success'
-				: linkState === 'idle'
+				: linkState === 'idle' || linkState === 'resolving'
 					? 'text-ink-muted'
 					: 'font-bold text-danger'}"
 		>
 			{#if linkState === 'read'}<Icon name="check" size="sm" />{/if}
+			{#if linkState === 'resolving'}
+				<span
+					aria-hidden="true"
+					class="size-3.5 animate-spin rounded-full border-2 border-brand border-t-transparent"
+				></span>
+			{/if}
 			{t(MESSAGES[linkState])}
 		</p>
 	</div>

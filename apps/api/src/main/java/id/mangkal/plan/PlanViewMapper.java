@@ -31,11 +31,14 @@ final class PlanViewMapper {
 
     private static PlanStopView toStop(StopRow stop, @Nullable StopReport report) {
         Optional<StopReport> reported = Optional.ofNullable(report);
+        StopName name = StopName.of(stop.label());
         return new PlanStopView(
                 stop.id(),
                 stop.seq(),
                 stop.route(),
                 stop.label(),
+                name.place(),
+                name.whereabouts(),
                 stop.location().lat(),
                 stop.location().lng(),
                 Jakarta.clockTime(stop.startsAt()),

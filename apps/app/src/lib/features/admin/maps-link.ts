@@ -4,6 +4,7 @@ const NUMBER = String.raw`(-?\d{1,3}(?:\.\d+)?)`;
 const PATTERNS: readonly RegExp[] = [
 	new RegExp(String.raw`!3d${NUMBER}!4d${NUMBER}`),
 	new RegExp(String.raw`@${NUMBER},${NUMBER}`),
+	new RegExp(String.raw`/(?:search|place)/${NUMBER},(?:\s|\+|%20)*${NUMBER}`),
 	new RegExp(String.raw`[?&](?:q|query|ll|destination|center)=${NUMBER}(?:,|%2C)\s*${NUMBER}`, 'i'),
 	new RegExp(String.raw`^\s*${NUMBER}\s*,\s*${NUMBER}\s*$`)
 ];
