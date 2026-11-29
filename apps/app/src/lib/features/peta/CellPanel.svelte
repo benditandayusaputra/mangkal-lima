@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Icon from '#lib/components/Icon.svelte';
-	import { t } from '#lib/i18n/messages.ts';
+	import { messageOr, t } from '#lib/i18n/messages.ts';
 	import { formatHour } from '#lib/time/hours.ts';
 	import type { CellExplanation, HeatCell, HeatFilter } from './map-api';
 	import type { LoadStatus } from './peta-state.svelte';
@@ -28,6 +28,11 @@
 	function barWidth(value: number): string {
 		return `${String((Math.abs(value) / largest) * PERCENT)}%`;
 	}
+
+	const number = new Intl.NumberFormat('id-ID', {
+		maximumFractionDigits: 2,
+		signDisplay: 'exceptZero'
+	});
 </script>
 
 <section aria-labelledby="sel-judul" aria-busy={status === 'loading'} class="flex flex-col gap-4">
@@ -99,9 +104,9 @@
 				{#each explanation.components as part (part.name)}
 					<li class="flex flex-col gap-1.5">
 						<span class="flex justify-between text-sm font-semibold">
-							<span>{part.name}</span>
+							<span>{messageOr(`map.component.${part.name}`, part.name)}</span>
 							<strong class={part.value < 0 ? 'text-danger' : 'text-info'}>
-								{part.value > 0 ? '+' : ''}{part.value}
+								{number.format(part.value)}
 							</strong>
 						</span>
 						<span aria-hidden="true" class="flex h-1.5 rounded-pill bg-line-soft">
