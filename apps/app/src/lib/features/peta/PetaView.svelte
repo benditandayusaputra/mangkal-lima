@@ -2,6 +2,7 @@
 	import { onMount } from 'svelte';
 	import Icon from '#lib/components/Icon.svelte';
 	import CellPanel from './CellPanel.svelte';
+	import PetaSignInPrompt from './PetaSignInPrompt.svelte';
 	import HeatControls from './HeatControls.svelte';
 	import HeatLegend from './HeatLegend.svelte';
 	import HeatMapCanvas from './HeatMapCanvas.svelte';
@@ -11,7 +12,14 @@
 	import { PetaState } from './peta-state.svelte.ts';
 	import { t } from '#lib/i18n/messages.ts';
 
+	interface Props {
+		readonly locked: boolean;
+		readonly prompt: boolean;
+	}
+
+	const { locked, prompt }: Props = $props();
 	const peta = new PetaState();
+	const hidden = 'pointer-events-none blur-md select-none';
 
 	onMount(() => {
 		void peta.init();
@@ -26,6 +34,7 @@
 	);
 
 	function select(cell: string): void {
+		if (locked) return;
 		void peta.selectCell(cell);
 	}
 </script>
@@ -37,14 +46,23 @@
 		<div
 			class="relative order-2 h-[62vh] min-h-[380px] overflow-hidden rounded-sheet bg-line-soft lg:static lg:order-none lg:h-auto lg:min-h-0 lg:rounded-none"
 		>
-			{#if peta.meta}
-				<HeatMapCanvas
-					meta={peta.meta}
-					cells={peta.cells}
-					selected={peta.selectedCell}
-					label={canvasLabel}
-					onselect={select}
-				/>
+			<div class="h-full w-full {locked ? hidden : ''}" inert={locked}>
+				{#if peta.meta}
+					<HeatMapCanvas
+						meta={peta.meta}
+						cells={peta.cells}
+						selected={peta.selectedCell}
+						label={canvasLabel}
+						onselect={select}
+					/>
+				{/if}
+			</div>
+			{#if prompt}
+				<div
+					class="absolute inset-0 z-10 flex items-center justify-center p-4 lg:pt-52 lg:pb-28"
+				>
+					<PetaSignInPrompt />
+				</div>
 			{/if}
 		</div>
 		<div
@@ -99,7 +117,11 @@
 	<div class="lg:hidden">
 		<HeatLegend />
 	</div>
-	<aside class="flex flex-col gap-6 rounded-sheet bg-surface p-5 shadow-card">
+	<aside
+		class="flex flex-col gap-6 rounded-sheet bg-surface p-5 shadow-card {locked ? hidden : ''}"
+		inert={locked}
+		aria-hidden={locked}
+	>
 		<CellPanel
 			explanation={peta.explanation}
 			status={peta.explanationStatus}

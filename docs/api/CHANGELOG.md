@@ -2,7 +2,7 @@
 
 ## 2026-11-29
 
-- Perubahan akses: `GET /api/v1/map/heat` dan `GET /api/v1/map/cells/{cell}` kini perlu sesi masuk (peran apa saja) dan mengembalikan `401 UNAUTHENTICATED` untuk tamu. `GET /api/v1/map/meta` tetap publik karena dipakai simulator dan formulir pendamping.
+- Perubahan akses: `GET /api/v1/map/cells/{cell}` (alasan per sel) kini perlu sesi masuk (peran apa saja) dan mengembalikan `401 UNAUTHENTICATED` untuk tamu. `GET /api/v1/map/meta` dan `GET /api/v1/map/heat` tetap publik; tamu melihat peta yang diburamkan.
 - Tambahan (tidak memecah): `PlanStopView` kini memuat `place` (nama tempat untuk judul) dan `whereabouts` (keterangan posisi, boleh kosong), keduanya wajib dan diturunkan dari `label`.
 - Tambahan (tidak memecah): `POST /api/v1/admin/maps-links/resolve` menerima `{ "url": "..." }` dan mengembalikan `GeoPoint`. Link Google Maps lengkap dibaca langsung; link pendek `maps.app.goo.gl` diikuti paling banyak tiga redirect, hanya ke host Google Maps. Link tanpa koordinat ditolak `422 VALIDATION_FAILED`. Hanya admin dan superadmin.
 

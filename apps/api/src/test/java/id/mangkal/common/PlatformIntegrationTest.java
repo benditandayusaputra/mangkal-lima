@@ -102,8 +102,8 @@ class PlatformIntegrationTest extends PostgisContainerTest {
     }
 
     @Test
-    void anonymousHeatMapRequestIsUnauthenticatedProblem() throws Exception {
-        mvc.perform(get("/api/v1/map/heat")
+    void anonymousCellExplanationIsUnauthenticatedProblem() throws Exception {
+        mvc.perform(get("/api/v1/map/cells/8966a0b2b1bffff")
                         .param("product", "KOPI")
                         .param("dayType", "WEEKDAY")
                         .param("hour", "10"))
@@ -117,7 +117,6 @@ class PlatformIntegrationTest extends PostgisContainerTest {
     }
 
     @Test
-    @WithMockUser(roles = "COMPANION")
     void invalidQueryParameterReturnsValidationProblem() throws Exception {
         mvc.perform(get("/api/v1/map/heat")
                         .param("product", "KOPI")

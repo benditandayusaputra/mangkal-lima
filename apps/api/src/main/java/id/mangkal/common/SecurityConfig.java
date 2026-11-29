@@ -83,7 +83,7 @@ class SecurityConfig {
                 .hasRole("SUPERADMIN")
                 .requestMatchers("/api/v1/admin/**")
                 .hasAnyRole("ADMIN", "SUPERADMIN")
-                .requestMatchers("/api/v1/map/meta", "/api/v1/sim/**", "/api/v1/openapi.json")
+                .requestMatchers("/api/v1/map/meta", "/api/v1/map/heat", "/api/v1/sim/**", "/api/v1/openapi.json")
                 .permitAll()
                 .requestMatchers("/api/v1/map/**")
                 .authenticated()

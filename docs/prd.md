@@ -249,7 +249,7 @@ Ada empat area: publik, pedagang, pendamping, dan admin. Semua rute di bawah dil
 | --- | --- | --- |
 | `/` | Publik | Masalah dalam satu kalimat, cara kerja tiga langkah, tombol "Lihat simulasi" dan "Lihat peta", cara validasi rekomendasi |
 | `/coba` | Publik | Simulator chat WhatsApp dalam bingkai HP; panel samping "Majukan jam" (04.30, 05.00, jam pindah, jam selesai titik) dan "Buka mode lansia" |
-| `/peta` | Perlu masuk (tamu melihat pratinjau buram dengan ajakan masuk) | Peta panas H3 per jam, pilihan jenis dagangan dan jenis hari, penggeser jam, laci penjelasan sel |
+| `/peta` | Publik; tamu melihat peta dan data penting yang diburamkan dengan ajakan masuk, alasan sel perlu masuk | Peta panas H3 per jam, pilihan jenis dagangan dan jenis hari, penggeser jam, laci penjelasan sel |
 | `/tentang-data` | Publik | Sumber data, lisensi, rumus skor dalam bahasa awam, keterbatasan |
 | `/privasi` | Publik | Data yang disimpan, alasan, masa simpan, cara mencabut persetujuan |
 | `/masuk`, `/daftar` | Publik | Tombol utama "Masuk dengan sidik jari" (passkey) untuk semua peran; cadangan: minta tautan WhatsApp (pedagang) atau email dan kata sandi (pendamping); daftar pendamping |

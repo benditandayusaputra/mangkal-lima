@@ -84,6 +84,8 @@ test('moving the hour slider quickly loads the heat map once', async ({ page }) 
 });
 
 test('guests see a blurred map that asks them to sign in', async ({ page }) => {
+	await mockMapApi(page);
+	await page.unroute('**/api/v1/auth/me');
 	await page.route('**/api/v1/auth/me', (route) =>
 		route.fulfill({
 			status: 401,
@@ -92,13 +94,16 @@ test('guests see a blurred map that asks them to sign in', async ({ page }) => {
 		})
 	);
 	await page.goto('/peta');
+	await expect(page.getByRole('heading', { level: 1, name: messages['map.title'] })).toBeVisible();
 	await expect(
-		page.getByRole('heading', { level: 1, name: messages['map.locked.title'] })
+		page.getByRole('heading', { level: 2, name: messages['map.locked.title'] })
 	).toBeVisible();
+	await expect(page.locator('aside')).toHaveAttribute('inert', '');
+	await expect(explainButton(page, 1)).toHaveCount(0);
+	const { violations } = await new AxeBuilder({ page }).exclude('.maplibregl-canvas').analyze();
+	expect(violations.filter((v) => BLOCKING_IMPACTS.has(v.impact ?? ''))).toEqual([]);
 	await page.getByRole('link', { name: messages['nav.signIn'] }).last().click();
 	await page.waitForURL('**/masuk?next=%2Fpeta');
-	const { violations } = await new AxeBuilder({ page }).analyze();
-	expect(violations.filter((v) => BLOCKING_IMPACTS.has(v.impact ?? ''))).toEqual([]);
 });
 
 test('map shows a retry action when the API fails', async ({ page }) => {
