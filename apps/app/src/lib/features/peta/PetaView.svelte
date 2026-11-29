@@ -58,9 +58,7 @@
 				{/if}
 			</div>
 			{#if prompt}
-				<div
-					class="absolute inset-0 z-10 flex items-center justify-center p-4 lg:pt-52 lg:pb-28"
-				>
+				<div class="absolute inset-0 z-10 flex items-center justify-center p-4 lg:pt-52 lg:pb-28">
 					<PetaSignInPrompt />
 				</div>
 			{/if}
