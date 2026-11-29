@@ -28,6 +28,7 @@ class WahaClient {
     WahaClient(WahaProperties properties) {
         this.properties = properties;
         HttpClient client = HttpClient.newBuilder()
+                .version(HttpClient.Version.HTTP_1_1)
                 .connectTimeout(CONNECT_TIMEOUT)
                 .followRedirects(HttpClient.Redirect.NEVER)
                 .build();
@@ -53,12 +54,7 @@ class WahaClient {
 
     Optional<String> sendVoice(String chatId, byte[] ogg) {
         Map<String, Object> file = Map.of(
-                "mimetype",
-                VOICE_TYPE,
-                "filename",
-                VOICE_FILE,
-                "data",
-                Base64.getEncoder().encodeToString(ogg));
+                "mimetype", VOICE_TYPE, "filename", VOICE_FILE, "data", Base64.getEncoder().encodeToString(ogg));
         return post(
                 "/api/sendVoice",
                 Map.of("session", properties.session(), "chatId", chatId, "file", file, "convert", false));
